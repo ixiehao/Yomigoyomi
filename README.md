@@ -1,6 +1,6 @@
 <p align="center"><img src="Assets/Logo.png" width="104" height="104" alt="Sunrise over an open book"></p>
 
-# Yomigoyomi · よみごよみ
+# Yomigoyomi · 読みごよみ · 日语每日一读
 
 English · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md)
 

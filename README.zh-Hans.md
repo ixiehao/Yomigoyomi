@@ -1,6 +1,6 @@
 <p align="center"><img src="Assets/Logo.png" width="104" height="104" alt="从摊开的书页上升起的朝阳"></p>
 
-# Yomigoyomi · よみごよみ · 日语每日一读
+# Yomigoyomi · 読みごよみ · 日语每日一读
 
 [English](README.md) · 简体中文 · [繁體中文](README.zh-Hant.md)
 
