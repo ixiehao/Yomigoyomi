@@ -1,0 +1,571 @@
+{
+  "song-sakura": {
+    "source": [
+      "桜さくら\n弥生の空は\n見渡すかぎり\n霞か雲か\nにほひぞいづる\nいざやいざや\n見にゆかむ"
+    ],
+    "zh-Hans": [
+      "樱花啊，樱花。\n暮春的天空下，\n放眼望去，\n像薄霞，又像轻云。\n花色明艳，铺展开来。\n来呀，来呀，\n我们去看樱花吧。"
+    ],
+    "zh-Hant": [
+      "櫻花啊，櫻花。\n暮春的天空下，\n放眼望去，\n像薄霞，又像輕雲。\n花色明豔，鋪展開來。\n來呀，來呀，\n我們去看櫻花吧。"
+    ],
+    "en": [
+      "Cherry blossoms, cherry blossoms,\nunder the late spring sky,\nas far as the eye can see.\nAre they mist or clouds?\nThe blossoms glow with color.\nCome now, come along.\nLet us go and see them."
+    ],
+    "ja": [
+      "桜が咲いている。\n春の空の下、\n遠くまで見渡すと、\nかすみか雲のように、\n桜の色があざやかに広がる。\nさあ、さあ、\n見に行こう。"
+    ]
+  },
+  "song-furusato": {
+    "source": [
+      "兎追ひしかの山\n小鮒釣りしかの川\n夢は今もめぐりて\n忘れがたき故郷",
+      "如何にいます、父母\n恙なしや、友がき\n雨に風につけても\n思ひいづる故郷",
+      "こころざしをはたして\nいつの日にか帰らん\n山はあをき故郷\n水は清き故郷"
+    ],
+    "zh-Hans": [
+      "那座山上，我追过兔子。\n那条河里，我钓过小鲫鱼。\n如今梦里还常回到那里。\n那是我难以忘怀的故乡。",
+      "父亲母亲，你们过得好吗？\n儿时的朋友们，你们可还平安？\n每逢刮风下雨，\n我就想起故乡。",
+      "等到实现了自己的志向，\n总有一天，我会回去。\n故乡的山青翠，\n故乡的水清澈。"
+    ],
+    "zh-Hant": [
+      "那座山上，我追過兔子。\n那條河裡，我釣過小鯽魚。\n如今夢裡還常回到那裡。\n那是我難以忘懷的故鄉。",
+      "父親母親，你們過得好嗎？\n兒時的朋友們，你們可還平安？\n每逢刮風下雨，\n我就想起故鄉。",
+      "等到實現了自己的志向，\n總有一天，我會回去。\n故鄉的山青翠，\n故鄉的水清澈。"
+    ],
+    "en": [
+      "On that hill, I chased rabbits.\nIn that river, I caught little crucian carp.\nEven now, I return there in my dreams.\nMy home, so hard to forget.",
+      "How are you, Mother and Father?\nAre you well, my childhood friends?\nWhenever rain falls or wind blows,\nmy thoughts return to home.",
+      "Once I have done what I set out to do,\nI will come back someday.\nHome, where the hills are green.\nHome, where the water is clear."
+    ],
+    "ja": [
+      "あの山でウサギを追いかけた。\nあの川で小さなフナを釣った。\n今も夢の中で、あの場所に帰る。\n忘れることのできないふるさと。",
+      "父さんも母さんも元気かな。\n子どものころの友だちも元気かな。\n雨の日も風の日も、\nふるさとのことを思い出す。",
+      "目標をかなえたら、\nいつか帰ろう。\n山が青々としたふるさと。\n水のきれいなふるさと。"
+    ]
+  },
+  "song-haru-ga-kita": {
+    "source": [
+      "春が来た、春が来た\nどこに来た\n山に来た、里に来た\n野にも来た",
+      "花が咲く、花が咲く\nどこに咲く\n山に咲く、里に咲く\n野にも咲く",
+      "鳥が鳴く、鳥が鳴く\nどこで鳴く\n山で鳴く、里で鳴く\n野でも鳴く"
+    ],
+    "zh-Hans": [
+      "春天来了，春天来了。\n来到哪儿了？\n来到山上，来到村里，\n也来到田野上。",
+      "花儿开了，花儿开了。\n在哪儿开呢？\n开在山上，开在村里，\n也开在田野上。",
+      "鸟儿叫了，鸟儿叫了。\n在哪儿叫呢？\n在山上叫，在村里叫，\n也在田野上叫。"
+    ],
+    "zh-Hant": [
+      "春天來了，春天來了。\n來到哪兒了？\n來到山上，來到村裡，\n也來到田野上。",
+      "花兒開了，花兒開了。\n在哪兒開呢？\n開在山上，開在村裡，\n也開在田野上。",
+      "鳥兒叫了，鳥兒叫了。\n在哪兒叫呢？\n在山上叫，在村裡叫，\n也在田野上叫。"
+    ],
+    "en": [
+      "Spring is here, spring is here.\nWhere has it come?\nTo the hills and to the village,\nand to the fields too.",
+      "Flowers bloom, flowers bloom.\nWhere do they bloom?\nOn the hills and in the village,\nand in the fields too.",
+      "Birds are singing, birds are singing.\nWhere do they sing?\nOn the hills and in the village,\nand in the fields too."
+    ],
+    "ja": [
+      "春がやって来た。\nどこにやって来たの？\n山にも、村にも、\n野原にも来たよ。",
+      "花が咲いている。\nどこに咲いているの？\n山にも、村にも、\n野原にも咲いているよ。",
+      "鳥が鳴いている。\nどこで鳴いているの？\n山でも、村でも、\n野原でも鳴いているよ。"
+    ]
+  },
+  "song-kojo-no-tsuki": {
+    "source": [
+      "春高楼の花の宴\n巡る盃影さして\n千代の松が枝分け出でし\n昔の光今いづこ",
+      "秋陣営の霜の色\n鳴きゆく雁の数見せて\n植うる剣に照り沿ひし\n昔の光今いづこ",
+      "今荒城の夜半の月\n変はらぬ光誰がためぞ\n垣に残るはただ葛\n松に歌ふはただ嵐",
+      "天上影は変はらねど\n栄枯は移る世の姿\n映さむとてか今も尚\nああ荒城の夜半の月"
+    ],
+    "zh-Hans": [
+      "春日城楼上，人们设宴赏花。\n月光映在传递的酒杯里，\n又从老松的枝间透出。\n当年的月光，如今何在？",
+      "秋日营地铺着一地白霜。\n月光照见鸣叫着飞过的雁群，\n也照在插入地中的刀剑上。\n当年的月光，如今何在？",
+      "如今，月亮在半夜照着荒城。\n依旧的月光，是为谁而照？\n墙上只剩藤蔓，\n松间只有狂风在呼啸。",
+      "天上的月光依旧，\n人世却有盛衰更迭。\n莫非它今夜仍要照见这般变迁？\n啊，荒城的半夜月。"
+    ],
+    "zh-Hant": [
+      "春日城樓上，人們設宴賞花。\n月光映在傳遞的酒杯裡，\n又從老松的枝間透出。\n當年的月光，如今何在？",
+      "秋日營地鋪著一地白霜。\n月光照見鳴叫著飛過的雁群，\n也照在插入地中的刀劍上。\n當年的月光，如今何在？",
+      "如今，月亮在半夜照著荒城。\n依舊的月光，是為誰而照？\n牆上只剩藤蔓，\n松間只有狂風在呼嘯。",
+      "天上的月光依舊，\n人世卻有盛衰更迭。\n莫非它今夜仍要照見這般變遷？\n啊，荒城的半夜月。"
+    ],
+    "en": [
+      "In spring, a feast in the castle tower amid blossoms.\nMoonlight fell on the cups as they passed from hand to hand,\nshining through the branches of an ancient pine.\nWhere is that light of long ago?",
+      "In autumn, frost lay white on the army camp.\nThe moon revealed a flock of wild geese calling as they flew,\nand shone on swords planted in the ground.\nWhere is that light of long ago?",
+      "Now the midnight moon shines on the ruined castle.\nFor whom does that unchanging light shine?\nOnly vines remain on the wall.\nOnly the storm sings through the pines.",
+      "The light in the sky has not changed,\nthough fortunes rise and fall here on earth.\nDoes it still shine to show us how the world changes?\nAh, the midnight moon over the ruined castle."
+    ],
+    "ja": [
+      "春、高い城の上で花を見ながら宴会をした。\nみんなで回す杯に月の光が当たり、\n古い松の枝の間からも光が差した。\n昔のあの月の光は、今どこにあるのだろう。",
+      "秋、兵士たちの陣地には白い霜が降りた。\n月の光で、鳴きながら飛ぶ雁の群れが見えた。\n地面に刺した剣にも月の光が当たった。\n昔のあの月の光は、今どこにあるのだろう。",
+      "今、真夜中の月が荒れた城を照らしている。\n昔と変わらないこの光は、誰のためにあるのだろう。\n塀に残っているのは、つる草だけ。\n松の間で鳴るのは、強い風の音だけ。",
+      "空の月の光は変わらないけれど、\n人の世では、栄える時も衰える時もある。\nその変化を映そうとして、今も光っているのだろうか。\nああ、荒れた城の上の真夜中の月。"
+    ]
+  },
+  "song-yuki": {
+    "source": [
+      "雪やこんこ 霰やこんこ。\n降っては降ってはずんずん積る。\n山も野原も綿帽子かぶり、\n枯れ木残らず花が咲く。",
+      "雪やこんこ 霰やこんこ。\n降っても降ってもまだ降りやまぬ。\n犬は喜び庭駆け回り、\n猫は火燵で丸くなる。"
+    ],
+    "zh-Hans": [
+      "雪呀，下吧！霰呀，下吧！\n下个不停，越积越厚。\n山岭和田野都戴上了棉帽，\n枯树也全都开出了雪花。",
+      "雪呀，下吧！霰呀，下吧！\n下了又下，还是不停。\n狗儿高兴得在院子里跑来跑去，\n猫儿在被炉里蜷成一团。"
+    ],
+    "zh-Hant": [
+      "雪呀，下吧！霰呀，下吧！\n下個不停，越積越厚。\n山嶺和田野都戴上了棉帽，\n枯樹也全都開出了雪花。",
+      "雪呀，下吧！霰呀，下吧！\n下了又下，還是不停。\n狗兒高興得在院子裡跑來跑去，\n貓兒在暖桌裡蜷成一團。"
+    ],
+    "en": [
+      "Come down, snow! Come down, snow pellets!\nDown they fall, piling higher and higher.\nThe hills and fields put on caps of cotton,\nand every bare tree blooms with snow.",
+      "Come down, snow! Come down, snow pellets!\nThey fall and fall, and still they do not stop.\nThe dog runs happily around the yard,\nand the cat curls up under the heated table."
+    ],
+    "ja": [
+      "雪よ降れ。あられも降れ。\nどんどん降って、積もっていく。\n山も野原も、綿の帽子をかぶったように白い。\n葉のない木にも、雪の花が咲いたようだ。",
+      "雪よ降れ。あられも降れ。\nいくら降っても、まだやまない。\n犬は喜んで庭を走り回り、\n猫はこたつの中で丸くなる。"
+    ]
+  },
+  "song-katatsumuri": {
+    "source": [
+      "でんでん虫虫 かたつむり、\nお前のあたまはどこにある。\n角だせ槍だせ あたまだせ。",
+      "でんでん虫虫 かたつむり、\nお前のめだまはどこにある。\n角だせ槍だせ めだま出せ。"
+    ],
+    "zh-Hans": [
+      "蜗牛呀，小蜗牛，\n你的脑袋在哪儿？\n伸出角，伸出小矛，把头伸出来。",
+      "蜗牛呀，小蜗牛，\n你的眼睛在哪儿？\n伸出角，伸出小矛，把眼睛露出来。"
+    ],
+    "zh-Hant": [
+      "蝸牛呀，小蝸牛，\n你的腦袋在哪兒？\n伸出角，伸出小矛，把頭伸出來。",
+      "蝸牛呀，小蝸牛，\n你的眼睛在哪兒？\n伸出角，伸出小矛，把眼睛露出來。"
+    ],
+    "en": [
+      "Little snail, little snail,\nwhere is your head?\nPut out your horns, your little spears, and your head.",
+      "Little snail, little snail,\nwhere are your eyes?\nPut out your horns, your little spears, and your eyes."
+    ],
+    "ja": [
+      "カタツムリさん、\n頭はどこにあるの？\n角や槍のような触角を出して、頭を見せて。",
+      "カタツムリさん、\n目はどこにあるの？\n角や槍のような触角を出して、目を見せて。"
+    ]
+  },
+  "song-chatsumi": {
+    "source": [
+      "夏も近づく八十八夜、\n野にも山にも若葉が茂る。\n「あれに見えるは茶摘じゃないか。\nあかねだすきに菅の笠。」",
+      "日和続きの今日この頃を\n心のどかに摘みつつ歌う。\n「摘めよ摘め摘め摘まねばならぬ。\n摘まにゃ日本の茶にならぬ。」"
+    ],
+    "zh-Hans": [
+      "立春后的第八十八天，夏天近了。\n田野和山间都长满了嫩叶。\n「瞧，那边不是有人在采茶吗？\n系着红色的束袖带，戴着莎草编的斗笠。」",
+      "近来天天都是好天气，\n人们一边悠闲地采茶，一边歌唱。\n「采呀，采呀，可得采下这些叶子。\n采了叶子，才做得成日本茶。」"
+    ],
+    "zh-Hant": [
+      "立春後的第八十八天，夏天近了。\n田野和山間都長滿了嫩葉。\n「瞧，那邊不是有人在採茶嗎？\n繫著紅色的束袖帶，戴著莎草編的斗笠。」",
+      "近來天天都是好天氣，\n人們一邊悠閒地採茶，一邊歌唱。\n「採呀，採呀，可得採下這些葉子。\n採了葉子，才做得成日本茶。」"
+    ],
+    "en": [
+      "On the eighty-eighth day of spring, summer is near.\nTender leaves fill the hills and fields.\n“Look over there. Aren’t those tea pickers?\nThey wear red cords to hold back their sleeves, and sedge hats.”",
+      "The weather has been fine day after day lately.\nWe pick the leaves at ease and sing as we work.\n“Pick them, pick them, we must gather the leaves.\nOnly then can we make Japanese tea.”"
+    ],
+    "ja": [
+      "立春から数えて八十八日目。夏が近い。\n野原でも山でも、若い葉がたくさん出ている。\n「あそこでお茶の葉を摘んでいるのが見えるね。\n赤いひもで袖をまとめ、草で編んだ笠をかぶっているよ。」",
+      "このところ、いい天気が続いている。\nゆったりした気持ちで、歌いながら茶の葉を摘む。\n「摘もう、摘もう。葉を摘まなくちゃ。\nまず葉を摘んで、それで日本のお茶ができるんだ。」"
+    ]
+  },
+  "song-mushi-no-koe": {
+    "source": [
+      "あれ松虫が鳴いている。\nちんちろちんちろちんちろりん。\nあれ鈴虫も鳴き出した。\nりんりんりんりんりいんりん。\n秋の夜長を鳴き通す\nああおもしろい虫のこえ。",
+      "きりきりきりきりきりぎりす。\nがちゃがちゃがちゃがちゃくつわ虫。\nあとから馬おいおいついて\nちょんちょんちょんちょんすいっちょん。\n秋の夜長を鳴き通す\nああおもしろい虫のこえ。"
+    ],
+    "zh-Hans": [
+      "听，松虫在叫。\n叮铃，叮铃，叮铃铃。\n听，铃虫也叫起来了。\n铃铃，铃铃，铃铃铃。\n在漫长的秋夜里，虫儿叫个不停。\n啊，多有趣的虫鸣。",
+      "唧唧、唧唧，蝈蝈在叫。\n咔嚓、咔嚓，大螽斯在叫。\n随后，会发出赶马声的螽斯也叫了。\n啾啾、啾啾，啾啾啾。\n在漫长的秋夜里，虫儿叫个不停。\n啊，多有趣的虫鸣。"
+    ],
+    "zh-Hant": [
+      "聽，松蟲在叫。\n叮鈴，叮鈴，叮鈴鈴。\n聽，鈴蟲也叫起來了。\n鈴鈴，鈴鈴，鈴鈴鈴。\n在漫長的秋夜裡，蟲兒叫個不停。\n啊，多有趣的蟲鳴。",
+      "唧唧、唧唧，蟈蟈在叫。\n喀嚓、喀嚓，大螽斯在叫。\n隨後，會發出趕馬聲的螽斯也叫了。\n啾啾、啾啾，啾啾啾。\n在漫長的秋夜裡，蟲兒叫個不停。\n啊，多有趣的蟲鳴。"
+    ],
+    "en": [
+      "Listen, a pine cricket is calling.\nChin-chiro, chin-chiro, chin-chiro-rin.\nListen, a bell cricket has started calling too.\nRing-ring, ring-ring, ring-ring-ring.\nThey call all through the long autumn night.\nAh, what lovely sounds the insects make.",
+      "Kiri-kiri, kiri-kiri, calls a katydid.\nClatter-clatter, goes the large katydid.\nThen a horse-chaser katydid joins in.\nChon-chon, chon-chon, sui-chon.\nThey call all through the long autumn night.\nAh, what lovely sounds the insects make."
+    ],
+    "ja": [
+      "ほら、マツムシが鳴いている。\nチンチロ、チンチロ、チンチロリン。\nほら、スズムシも鳴き始めた。\nリンリン、リンリン、リーンリン。\n長い秋の夜の間、鳴き続ける。\nああ、虫の声はいろいろあって楽しいな。",
+      "キリキリ、キリキリ、キリギリスの声。\nガチャガチャ、ガチャガチャ、クツワムシの声。\nあとからウマオイも鳴き始める。\nチョンチョン、チョンチョン、スイッチョン。\n長い秋の夜の間、鳴き続ける。\nああ、虫の声はいろいろあって楽しいな。"
+    ]
+  },
+  "song-haru-no-ogawa": {
+    "source": [
+      "春の小川はさらさら流る\n岸のすみれやれんげの花に\nにおいめでたく色うつくしく\n咲けよ咲けよとささやく如く",
+      "春の小川はさらさら流る\n蝦やめだかや小鮒の群に\n今日も一日ひなたに出でて\n遊べ遊べとささやく如く",
+      "この小川はさらさら流る\n歌の上手よいとしき子ども\n声をそろえて小川の歌を\nうたえうたえとささやく如く"
+    ],
+    "zh-Hans": [
+      "春天的小溪潺潺流过。\n它对岸边的堇菜和紫云英，\n说着花儿香，花色美，\n仿佛在轻声说「开吧，开吧」。",
+      "春天的小溪潺潺流过。\n它对溪里的小虾、青鳉和一群小鲫鱼，\n邀它们今天也到阳光下，\n仿佛在轻声说「玩吧，玩吧」。",
+      "这条小溪潺潺流过。\n它对爱唱歌的可爱孩子们，\n邀他们齐声唱起小溪的歌，\n仿佛在轻声说「唱吧，唱吧」。"
+    ],
+    "zh-Hant": [
+      "春天的小溪潺潺流過。\n它對岸邊的堇菜和紫雲英，\n說著花兒香，花色美，\n彷彿在輕聲說「開吧，開吧」。",
+      "春天的小溪潺潺流過。\n它對溪裡的小蝦、青鱂和一群小鯽魚，\n邀牠們今天也到陽光下，\n彷彿在輕聲說「玩吧，玩吧」。",
+      "這條小溪潺潺流過。\n它對愛唱歌的可愛孩子們，\n邀他們齊聲唱起小溪的歌，\n彷彿在輕聲說「唱吧，唱吧」。"
+    ],
+    "en": [
+      "The spring brook babbles on.\nTo the violets and milk vetch on its banks,\nso sweetly scented and bright with color,\nit seems to whisper, “Bloom, bloom.”",
+      "The spring brook babbles on.\nTo the shrimp, rice fish, and schools of little carp,\nout in the sunshine all day again today,\nit seems to whisper, “Play, play.”",
+      "This little brook babbles on.\nTo the dear children who sing so well,\nto raise their voices together in the brook’s own song,\nit seems to whisper, “Sing, sing.”"
+    ],
+    "ja": [
+      "春の小川が、さらさらと流れている。\n岸に咲くスミレやレンゲの花に、\nいい香りで、きれいな色の花を、\n「咲かせてね、咲かせてね」とささやくように。",
+      "春の小川が、さらさらと流れている。\nエビやメダカや小さなフナたちに、\n「今日も一日、日の当たるところに出て、\n遊んでね、遊んでね」とささやくように。",
+      "この小川が、さらさらと流れている。\n歌の上手な、かわいい子どもたちに、\n「声をそろえて、小川の歌を、\n歌ってね、歌ってね」とささやくように。"
+    ]
+  },
+  "song-oborozukiyo": {
+    "source": [
+      "菜の花畠に 入日薄れ\n見わたす山の端 霞ふかし\n春風そよふく空を見れば\n夕月かかりてにおい淡し",
+      "里わの火影も 森の色も\n田中の小路をたどる人も\n蛙のなくねもかねの音も\nさながら霞める 朧月夜"
+    ],
+    "zh-Hans": [
+      "油菜花田里的夕阳渐渐淡去。\n放眼望去，山脊笼着浓浓的霞霭。\n春风轻拂，抬头望天，\n一轮初升的月亮挂在天边，光色淡淡。",
+      "村里的灯火、树林的颜色，\n沿着田间小路走过的人，\n青蛙的叫声、远处的钟声，\n仿佛都笼在薄雾里。这朦胧的月夜。"
+    ],
+    "zh-Hant": [
+      "油菜花田裡的夕陽漸漸淡去。\n放眼望去，山脊籠著濃濃的霞靄。\n春風輕拂，抬頭望天，\n一輪初升的月亮掛在天邊，光色淡淡。",
+      "村裡的燈火、樹林的顏色，\n沿著田間小路走過的人，\n青蛙的叫聲、遠處的鐘聲，\n彷彿都籠在薄霧裡。這朦朧的月夜。"
+    ],
+    "en": [
+      "The setting sun fades over a field of rapeseed blossoms.\nA deep haze lies along the outline of the distant hills.\nI look up into the sky as a spring breeze stirs,\nand see the evening moon hanging pale in the sky.",
+      "The village lights and the colors of the woods,\nthe people on the narrow path through the fields,\nthe frogs calling and the bell ringing,\nall seem wrapped in haze on this misty moonlit night."
+    ],
+    "ja": [
+      "菜の花畑を照らす夕日の光が弱くなる。\n見渡すと、遠くの山の形がかすみでぼんやりしている。\n春の風がそよぐ中で空を見上げると、\n夕方の月が、淡い光を放っている。",
+      "村の明かりも、森の色も、\n田んぼの中の細い道を歩く人も、\nカエルの声も、鐘の音も、\nみんなかすみの中にあるようだ。月がぼんやり見える夜。"
+    ]
+  },
+  "song-usagi-to-kame": {
+    "source": [
+      "もしもし亀よ 亀さんよ\n世界の中に お前ほど\n歩みののろい ものはない\nどうしてそんなに のろいのか。",
+      "何とおっしゃる 兎さん\nそんならお前と かけくらべ\n向こうの小山の 麓まで\nどちらがさきに かけつくか。",
+      "どんなに亀が いそいでも\nどうせばんまで かかるだろう\nここらでちょっと 一ねむり\nぐーぐーぐーぐー ぐーぐーぐー。",
+      "これはねすぎた しくじった\nぴょんぴょんぴょんぴょん ぴょんぴょんぴょん\nあんまりおそい 兎さん\nさっきの自慢は どうしたの。"
+    ],
+    "zh-Hans": [
+      "喂，乌龟，乌龟先生。\n这世上就数你\n走路最慢了。\n你怎么走得那么慢呀？",
+      "你说什么呀，兔子先生？\n那咱们就来赛跑吧。\n跑到对面那座小山的山脚，\n看看谁先到。",
+      "乌龟再怎么赶，\n也得跑到晚上吧。\n我就在这儿小睡一会儿。\n呼噜噜，呼噜噜。",
+      "糟了，睡过头了！\n蹦蹦跳，蹦蹦跳。\n兔子先生，你来得太晚啦。\n刚才吹的牛，哪儿去了？"
+    ],
+    "zh-Hant": [
+      "喂，烏龜，烏龜先生。\n這世上就數你\n走路最慢了。\n你怎麼走得那麼慢呀？",
+      "你說什麼呀，兔子先生？\n那咱們就來賽跑吧。\n跑到對面那座小山的山腳，\n看看誰先到。",
+      "烏龜再怎麼趕，\n也得跑到晚上吧。\n我就在這兒小睡一會兒。\n呼嚕嚕，呼嚕嚕。",
+      "糟了，睡過頭了！\n蹦蹦跳，蹦蹦跳。\n兔子先生，你來得太晚啦。\n剛才吹的牛，哪兒去了？"
+    ],
+    "en": [
+      "Hello, hello, Mr. Tortoise.\nIn the whole wide world,\nno one walks as slowly as you.\nWhy are you so slow?",
+      "What was that, Mr. Hare?\nThen let us have a race.\nWe will run to the foot of that little hill\nand see which of us gets there first.",
+      "However hard the tortoise hurries,\nhe will take till evening anyway.\nI will take a little nap here.\nSnore, snore, snore.",
+      "Oh no, I slept too long!\nHop, hop, hop, hop, hop.\nYou are much too late, Mr. Hare.\nWhat happened to all that boasting?"
+    ],
+    "ja": [
+      "ねえ、カメさん。\n世界中を探しても、\n君ほど歩くのが遅いものはいないよ。\nどうしてそんなに遅いの？",
+      "何を言うんだい、ウサギさん。\nそれなら、かけっこで勝負しよう。\nあの小さな山のふもとまで、\nどちらが先に着くか競争しよう。",
+      "カメがいくら急いでも、\n着くのは夜になるだろう。\nここでちょっと眠ろう。\nぐうぐう、ぐうぐう。",
+      "しまった、寝すぎた！\nぴょんぴょんと、ウサギは走る。\nウサギさん、ずいぶん遅かったね。\nさっきはあんなに自慢していたのに。"
+    ]
+  },
+  "song-momotaro": {
+    "source": [
+      "桃太郎さん 桃太郎さん、\nお腰につけた黍団子、\n一つわたしに下さいな。",
+      "やりましょう やりましょう、\nこれから鬼の征伐に、\nついて行くならやりましょう。",
+      "行きましょう 行きましょう、\nあなたについて何処までも、\n家来になって行きましょう。",
+      "そりゃ進め そりゃ進め、\n一度に攻めて攻めやぶり、\nつぶしてしまえ鬼が島。",
+      "おもしろい おもしろい、\nのこらず鬼を攻めふせて、\n分捕物をえんやらや。",
+      "万々歳 万々歳、\nお伴の犬や猿 雉子は、\n勇んで車をえんやらや。"
+    ],
+    "zh-Hans": [
+      "桃太郎呀，桃太郎，\n你腰间挂着的小米团子，\n能给我一个吗？",
+      "给你，给你。\n我这就要去讨伐鬼怪，\n你跟我来，我就给你。",
+      "走吧，走吧。\n不论去哪里，我都跟着你，\n做你的随从，一起去吧。",
+      "冲呀，冲呀。\n一起攻进去，突破防守，\n把鬼岛拿下来！",
+      "真痛快，真痛快。\n鬼怪全被打败了，\n一起拉走缴获的东西吧。",
+      "万岁！万岁！\n随行的狗、猴和雉鸡，\n兴高采烈地拉着车，嗨哟，嗨哟。"
+    ],
+    "zh-Hant": [
+      "桃太郎呀，桃太郎，\n你腰間掛著的小米糰子，\n能給我一個嗎？",
+      "給你，給你。\n我這就要去討伐鬼怪，\n你跟我來，我就給你。",
+      "走吧，走吧。\n不論去哪裡，我都跟著你，\n做你的隨從，一起去吧。",
+      "衝呀，衝呀。\n一起攻進去，突破防守，\n把鬼島拿下來！",
+      "真痛快，真痛快。\n鬼怪全被打敗了，\n一起拉走繳獲的東西吧。",
+      "萬歲！萬歲！\n隨行的狗、猴和雉雞，\n興高采烈地拉著車，嗨喲，嗨喲。"
+    ],
+    "en": [
+      "Momotarō, Momotarō,\nthose millet dumplings tied at your waist,\ncould you give me one, please?",
+      "I will give you one, I will.\nI am going to subdue the ogres now.\nCome along with me and you can have one.",
+      "Let us go, let us go.\nI will follow you wherever you go.\nI will come along as your retainer.",
+      "Forward, forward!\nAttack together and break through.\nTake down the ogres’ island!",
+      "What a thrill, what a thrill!\nWe have defeated every last ogre.\nHeave-ho, let us haul away the spoils.",
+      "Hurrah, hurrah!\nThe dog, the monkey, and the pheasant who came along\npull the cart eagerly. Heave-ho!"
+    ],
+    "ja": [
+      "桃太郎さん、桃太郎さん。\n腰につけている、きびで作った団子を、\n一つ、わたしにください。",
+      "あげよう、あげよう。\nこれから鬼を退治しに行くよ。\n一緒についてくるなら、一つあげよう。",
+      "行こう、行こう。\nどこまでもあなたについて行くよ。\nあなたの家来になって、一緒に行こう。",
+      "さあ進め、さあ進め！\nみんなで一気に攻めて、守りを破ろう。\n鬼ヶ島を攻め落とそう！",
+      "楽しいな、楽しいな。\n鬼を一人残らずやっつけた。\n戦いで手に入れた品を運ぼう。えんやらや。",
+      "ばんざい、ばんざい！\n一緒に来た犬、猿、キジは、\nはりきって車を引く。えんやらや。"
+    ]
+  },
+  "song-hato": {
+    "source": [
+      "ぽっぽっぽ、\n鳩ぽっぽ、\n豆がほしいか、\nそらやるぞ。\nみんなで仲善く\n食べに来い。",
+      "ぽっぽっぽ、\n鳩ぽっぽ、\n豆はうまいか、\n食べたなら、\n一度にそろって\n飛んで行け。"
+    ],
+    "zh-Hans": [
+      "咕咕咕，\n鸽子咕咕叫。\n想吃豆子吗？\n来，豆子给你们。\n大家和和气气，\n一起来吃吧。",
+      "咕咕咕，\n鸽子咕咕叫。\n豆子好吃吗？\n吃完以后，\n就整整齐齐地，\n一起飞走吧。"
+    ],
+    "zh-Hant": [
+      "咕咕咕，\n鴿子咕咕叫。\n想吃豆子嗎？\n來，豆子給你們。\n大家和和氣氣，\n一起來吃吧。",
+      "咕咕咕，\n鴿子咕咕叫。\n豆子好吃嗎？\n吃完以後，\n就整整齊齊地，\n一起飛走吧。"
+    ],
+    "en": [
+      "Coo, coo, coo,\nthe pigeons are cooing.\nWould you like some beans?\nHere, I'll give you some.\nCome together and get along,\ncome and eat.",
+      "Coo, coo, coo,\nthe pigeons are cooing.\nDo you like the beans?\nOnce you've finished eating,\nall of you together,\nfly away."
+    ],
+    "ja": [
+      "ぽっぽっぽ。\n鳩がぽっぽと鳴く。\n豆が食べたいの？\nほら、あげるよ。\nみんなで仲良く、\n食べにおいで。",
+      "ぽっぽっぽ。\n鳩がぽっぽと鳴く。\n豆はおいしい？\n食べ終わったら、\nみんなそろって、\n飛んでいきなさい。"
+    ]
+  },
+  "song-ike-no-koi": {
+    "source": [
+      "出て来い出て来い池の鯉。\n底の松藻のしげった中で、\n手のなる音を聞いたら来い、聞いたら来い。",
+      "出て来い出て来い池の鯉。\n岸の柳のしだれた陰へ、\n投げた焼き麩が見えたら来い、見えたら来い。"
+    ],
+    "zh-Hans": [
+      "出来吧，出来吧，池里的鲤鱼。\n在池底茂密的水草间，\n听到拍手声就游过来，游过来。",
+      "出来吧，出来吧，池里的鲤鱼。\n朝着岸边垂柳的阴影，\n看到我抛下的烤面筋就游过来，游过来。"
+    ],
+    "zh-Hant": [
+      "出來吧，出來吧，池裡的鯉魚。\n在池底茂密的水草間，\n聽到拍手聲就游過來，游過來。",
+      "出來吧，出來吧，池裡的鯉魚。\n朝著岸邊垂柳的陰影，\n看到我拋下的烤麵筋就游過來，游過來。"
+    ],
+    "en": [
+      "Come out, come out, carp in the pond.\nDown among the thick water weeds,\nwhen you hear me clap, come, come.",
+      "Come out, come out, carp in the pond.\nToward the shade of the weeping willow on the bank,\nwhen you see the toasted wheat gluten I've tossed in, come, come."
+    ],
+    "ja": [
+      "池の鯉よ、出ておいで。\n池の底の水草がたくさん生えているところから、\n手をたたく音がしたら、おいで、おいで。",
+      "池の鯉よ、出ておいで。\n岸辺に枝を垂らす柳の陰へ、\n投げた焼き麩が見えたら、おいで、おいで。"
+    ]
+  },
+  "song-fujisan": {
+    "source": [
+      "あたまを雲の上に出し、\n四方の山を見おろして、\nかみなりさまを下に聞く、\n富士は日本一の山。",
+      "青空高くそびえ立ち、\nからだに雪の着物着て、\n霞のすそを遠く曳く、\n富士は日本一の山。"
+    ],
+    "zh-Hans": [
+      "山巅探出云端，\n俯瞰四面群山，\n雷声也从脚下传来，\n富士是日本第一高山。",
+      "高高耸立在蓝天之下，\n披着白雪做的衣裳，\n云霞的衣摆曳向远方，\n富士是日本第一高山。"
+    ],
+    "zh-Hant": [
+      "山巔探出雲端，\n俯瞰四面群山，\n雷聲也從腳下傳來，\n富士是日本第一高山。",
+      "高高聳立在藍天之下，\n披著白雪做的衣裳，\n雲霞的衣擺曳向遠方，\n富士是日本第一高山。"
+    ],
+    "en": [
+      "Its summit rises above the clouds,\nlooking down on the mountains all around.\nEven the thunder rumbles below.\nFuji is the highest mountain in Japan.",
+      "It soars high into the blue sky,\ndressed in a kimono of snow.\nThe hem of its garment, made of mist, trails far away.\nFuji is the highest mountain in Japan."
+    ],
+    "ja": [
+      "頂上を雲の上に出し、\n周りの山を高いところから見て、\n雷の音を足もとに聞く。\n富士は日本で一番高い山。",
+      "青空に向かって高く立ち、\n雪を着物のようにまとい、\n霞が着物のすそみたいに遠くまで広がる。\n富士は日本で一番高い山。"
+    ]
+  },
+  "song-fuyugeshiki": {
+    "source": [
+      "さ霧消ゆる湊江の\n舟に白し、朝の霜。\nただ水鳥の声はして、\nいまだ覚めず、岸の家。",
+      "烏啼きて木に高く、\n人は畑に麦を踏む。\nげに小春日ののどけしや、\nかえり咲きの花も見ゆ。",
+      "嵐吹きて雲は落ち、\n時雨降りて日は暮れぬ。\n若し灯火の漏れ来ずば、\nそれと分かじ、野辺の里。"
+    ],
+    "zh-Hans": [
+      "港湾上薄雾散去，\n清晨的霜把小船染白。\n只听见水鸟啼鸣，\n岸边的人家还没醒来。",
+      "乌鸦在高高的树上啼叫，\n田里的人踩压着麦苗。\n初冬的暖日真是宁静，\n还能看见几朵不合时节又开的花。",
+      "风暴刮来，乌云低垂，\n阵雨落下，夜色已临。\n若没有点点灯光透出来，\n便辨不出田野里的村落。"
+    ],
+    "zh-Hant": [
+      "港灣上薄霧散去，\n清晨的霜把小船染白。\n只聽見水鳥啼鳴，\n岸邊的人家還沒醒來。",
+      "烏鴉在高高的樹上啼叫，\n田裡的人踩壓著麥苗。\n初冬的暖日真是寧靜，\n還能看見幾朵不合時節又開的花。",
+      "風暴刮來，烏雲低垂，\n陣雨落下，夜色已臨。\n若沒有點點燈光透出來，\n便辨不出田野裡的村落。"
+    ],
+    "en": [
+      "Mist lifts from the harbor inlet,\nand morning frost whitens the boats.\nOnly the calls of waterbirds are heard.\nThe houses on the shore have yet to wake.",
+      "Crows call from high in the trees.\nPeople tread the young wheat in the fields.\nHow peaceful this warm day in early winter is.\nEven a few flowers have come back into bloom.",
+      "A storm blows in and the clouds hang low.\nA shower falls and daylight fades.\nIf no lamplight shone through,\nthe village out in the fields would be hidden from view."
+    ],
+    "ja": [
+      "入り江を包む霧が消えていく。\n朝の霜で舟が白くなっている。\n水鳥の鳴き声だけが聞こえる。\n岸辺の家々はまだ眠っている。",
+      "カラスが高い木の上で鳴いている。\n畑では人が麦の若い芽を踏んでいる。\n冬の初めの暖かな日は、なんとのどかなことだろう。\n季節を外れてもう一度咲いた花も見える。",
+      "強い風が吹き、雲が低く垂れこめる。\nにわか雨が降り、日が暮れた。\nもし家の明かりが漏れていなければ、\n野原に村があることは分からないだろう。"
+    ]
+  },
+  "song-mura-no-kajiya": {
+    "source": [
+      "暫時もやまずに 槌うつ響き、\n飛び散る火の花、はしる湯玉。\n鞴の風さえ 息をもつがず、\n仕事に精出す 村の鍛冶屋。",
+      "あるじは名高き いっこく老爺、\n早起き早寝の 病知らず、\n鉄より堅しと ほこれる腕に、\n勝りて堅きは 彼がこころ。",
+      "刀はうたねど、大鎌小鎌、\n馬鍬に作鍬、鋤よ鉈よ、\n平和のうち物 休まずうちて、\n日毎に戦う 懶惰の敵と。",
+      "かせぐにおいつく 貧乏なくて、\n名物鍛冶屋は 日々に繁昌。\nあたりに類なき 仕事のほまれ、\n槌うつ響きに まして高し。"
+    ],
+    "zh-Hans": [
+      "铁锤的敲击声片刻不停，\n火星四溅，滚烫的水珠飞散。\n连风箱送出的风也不曾喘息，\n村里的铁匠正埋头干活。",
+      "店主人是出了名的倔老头，\n早睡早起，一向无病无痛。\n他以比铁还结实的臂膀为傲，\n而比臂膀更坚韧的是他的心志。",
+      "他不打刀剑，只打大镰、小镰，\n也打耙子、锄头、铁锹和柴刀。\n他不停敲打，为太平日子造工具，\n天天与懒惰这个敌手较量。",
+      "勤奋做工，贫困便追不上他，\n有名的铁匠铺一天比一天兴旺。\n他的手艺在这一带无可比拟，\n好名声比锤声还响亮。"
+    ],
+    "zh-Hant": [
+      "鐵鎚的敲擊聲片刻不停，\n火星四濺，滾燙的水珠飛散。\n連風箱送出的風也不曾喘息，\n村裡的鐵匠正埋頭幹活。",
+      "店主人是出了名的倔老頭，\n早睡早起，一向無病無痛。\n他以比鐵還結實的臂膀為傲，\n而比臂膀更堅韌的是他的心志。",
+      "他不打刀劍，只打大鐮、小鐮，\n也打耙子、鋤頭、鐵鍬和柴刀。\n他不停敲打，為太平日子造工具，\n天天與懶惰這個敵手較量。",
+      "勤奮做工，貧困便追不上他，\n有名的鐵匠鋪一天比一天興旺。\n他的手藝在這一帶無可比擬，\n好名聲比鎚聲還響亮。"
+    ],
+    "en": [
+      "The ringing of the hammer never lets up.\nSparks scatter and droplets of hot water fly.\nEven the wind from the bellows never pauses for breath.\nThe village blacksmith is hard at work.",
+      "The master is a famously stubborn old man.\nEarly to bed and early to rise, he never falls ill.\nHe takes pride in arms as firm as iron.\nHis resolve is firmer still.",
+      "He forges no swords, but sickles large and small,\nharrows, hoes, spades, and billhooks.\nHe keeps at his forge, making tools for times of peace,\nfighting laziness, his enemy, day after day.",
+      "Poverty cannot catch up with his hard work.\nThe famous smithy does better business every day.\nHis craftsmanship has no equal in these parts,\nand his good name rings louder than his hammer."
+    ],
+    "ja": [
+      "休む間もなく、槌を打つ音が響く。\n火花が散り、熱い湯のしぶきが飛ぶ。\nふいごが送る風もとぎれることがない。\n村の鍛冶屋は仕事に精を出す。",
+      "店の主人は、頑固で名が知られた年寄りだ。\n早寝早起きで、病気を知らない。\n鉄より丈夫な腕を自慢しているが、\n意志の強さはその腕にも勝る。",
+      "刀は作らないが、大きな鎌や小さな鎌、\n畑をならす馬鍬や鍬、鋤や鉈を作る。\n休まず槌を打ち、平和な暮らしに役立つ道具を作る。\n怠け心という敵と、毎日戦っている。",
+      "よく働くので、貧乏が追いつく暇もない。\n評判の鍛冶屋は、日ごとに栄えていく。\nこの辺りに並ぶもののない仕事ぶりは、\n槌の響きよりも遠くまで知られている。"
+    ]
+  },
+  "song-tsuki": {
+    "source": [
+      "出た出た月が、\n丸い丸い まんまるい\n盆のような 月が。",
+      "隠れた雲に、\n黒い黒い まっくろい\n墨のような 雲に。",
+      "また出た月が、\n丸い丸い まんまるい\n盆のような 月が。"
+    ],
+    "zh-Hans": [
+      "出来了，出来了，月亮出来了。\n圆圆的，圆圆的，滚圆滚圆的，\n月亮像一个圆托盘。",
+      "月亮躲进了云里，\n黑黑的，黑黑的，漆黑漆黑的，\n云朵就像墨一样。",
+      "月亮又出来了，\n圆圆的，圆圆的，滚圆滚圆的，\n月亮像一个圆托盘。"
+    ],
+    "zh-Hant": [
+      "出來了，出來了，月亮出來了。\n圓圓的，圓圓的，滾圓滾圓的，\n月亮像一個圓托盤。",
+      "月亮躲進了雲裡，\n黑黑的，黑黑的，漆黑漆黑的，\n雲朵就像墨一樣。",
+      "月亮又出來了，\n圓圓的，圓圓的，滾圓滾圓的，\n月亮像一個圓托盤。"
+    ],
+    "en": [
+      "It’s out, it’s out, the moon is out.\nRound and round and perfectly round,\nthe moon is like a round tray.",
+      "It hid behind a cloud,\ndark and dark and black as can be,\na cloud as black as ink.",
+      "The moon has come back out.\nRound and round and perfectly round,\nthe moon is like a round tray."
+    ],
+    "ja": [
+      "月が出た。月が出たよ。\n丸くて丸くて、まん丸の、\nお盆にそっくりな月だね。",
+      "月は雲の後ろに隠れた。\n黒くて黒くて、真っ黒な、\n墨にそっくりな雲の後ろだね。",
+      "月がまた出てきたよ。\n丸くて丸くて、まん丸の、\nお盆にそっくりな月だね。"
+    ]
+  },
+  "song-ichigetsu-ichijitsu": {
+    "source": [
+      "年のはじめの　例とて\n終わりなき世の　めでたさを\n松竹たてて　門ごとに\n祝う今日こそ　楽しけれ",
+      "初日のひかり　さしいでて\n四方に輝く　今朝の空\n君がみかげに　比えつつ\n仰ぎ見るこそ　尊けれ"
+    ],
+    "zh-Hans": [
+      "每逢新年，依照旧俗，\n祝愿世道兴盛长久。\n家家门前立起松竹，\n庆祝的今天多么欢喜。",
+      "元旦的朝阳露出光芒，\n今天清晨的天空四方明亮。\n它让人想起天皇的光辉，\n抬头仰望，心生敬意。"
+    ],
+    "zh-Hant": [
+      "每逢新年，依照舊俗，\n祝願世道興盛長久。\n家家門前立起松竹，\n慶祝的今天多麼歡喜。",
+      "元旦的朝陽露出光芒，\n今天清晨的天空四方明亮。\n它讓人想起天皇的光輝，\n抬頭仰望，心生敬意。"
+    ],
+    "en": [
+      "At the year's beginning, we keep the old custom,\ncelebrating a world of lasting good fortune.\nAt every gate, pine and bamboo stand upright.\nWhat joy there is in celebrating today.",
+      "The New Year's first sun sends out its rays,\nlighting the morning sky in all directions.\nIt recalls the emperor's radiance,\nand we lift our eyes in reverence."
+    ],
+    "ja": [
+      "新しい年のはじめには、昔からのならわしで、\n世の中がいつまでも栄えるようにと願う。\n家の門に松や竹を立て、\nみんなでお祝いする今日は楽しい。",
+      "元日の朝日がさし、\n今朝の空はどこを見ても輝いている。\nその光を天皇の輝きに重ね、\n敬う気持ちで空を見上げる。"
+    ]
+  },
+  "song-momiji": {
+    "source": [
+      "秋の夕日に照る山紅葉\n濃いも薄いも数ある中に\n松をいろどる楓や蔦は\n山のふもとの裾模様",
+      "谷の流れに散り浮く紅葉\n波にゆられて離れて寄って\n赤や黄色の色さまざまに\n水の上にも織る錦"
+    ],
+    "zh-Hans": [
+      "秋日的夕阳照亮满山红叶，\n层层叶色，有浓有淡。\n枫叶和藤蔓点缀着松林，\n为山脚绣出一圈花边。",
+      "落叶浮在溪谷的流水上，\n随波摇曳，时散时聚。\n红色与黄色，种种色彩，\n在水面也织成一匹锦缎。"
+    ],
+    "zh-Hant": [
+      "秋日的夕陽照亮滿山紅葉，\n層層葉色，有濃有淡。\n楓葉和藤蔓點綴著松林，\n為山腳繡出一圈花邊。",
+      "落葉浮在溪谷的流水上，\n隨波搖曳，時散時聚。\n紅色與黃色，種種色彩，\n在水面也織成一匹錦緞。"
+    ],
+    "en": [
+      "Autumn sunset lights the hillside leaves,\nin countless shades both rich and pale.\nMaples and ivy brighten the pines,\nlike a patterned hem along the mountain's foot.",
+      "Fallen leaves float on the valley stream,\nswaying, drifting apart and coming together.\nWith red and yellow in so many shades,\nthey weave a brocade upon the water, too."
+    ],
+    "ja": [
+      "秋の夕日を浴び、山の紅葉が輝いている。\n葉の色には、濃いものも薄いものもある。\nカエデやツタが松の緑に色を添え、\n山のふもとが着物のすその模様のように見える。",
+      "散った紅葉が谷川に浮かんでいる。\n葉は波に揺れ、離れたり集まったりする。\n赤や黄色のさまざまな色が、\n水の上にも美しい織物のような模様を作る。"
+    ]
+  },
+  "song-umi-matsubara": {
+    "source": [
+      "松原遠く消ゆるところ\n白帆の影は浮かぶ\n干網浜に高くして\n鴎は低く波に飛ぶ\n見よ　昼の海\n見よ　昼の海",
+      "島山闇に著きあたり\n漁火光淡し\n寄る波岸に緩くして\n浦風軽く沙吹く\n見よ　夜の海\n見よ　夜の海"
+    ],
+    "zh-Hans": [
+      "松林消失在远方的地方，\n白帆的身影浮在水面。\n渔网高高挂在沙滩上晾晒，\n海鸥贴着浪面低飞。\n看吧，白昼的大海。\n看吧，白昼的大海。",
+      "岛上的山在夜色中仍有轮廓，\n渔火透出微微光亮。\n波浪缓缓涌向岸边，\n海湾的微风轻轻吹起细沙。\n看吧，夜晚的大海。\n看吧，夜晚的大海。"
+    ],
+    "zh-Hant": [
+      "松林消失在遠方的地方，\n白帆的身影浮在水面。\n漁網高高掛在沙灘上晾曬，\n海鷗貼著浪面低飛。\n看吧，白晝的大海。\n看吧，白晝的大海。",
+      "島上的山在夜色中仍有輪廓，\n漁火透出微微光亮。\n波浪緩緩湧向岸邊，\n海灣的微風輕輕吹起細沙。\n看吧，夜晚的大海。\n看吧，夜晚的大海。"
+    ],
+    "en": [
+      "Where the pine grove fades into the distance,\nwhite sails float upon the water.\nFishing nets hang high to dry on the beach,\nand gulls fly low over the waves.\nLook at the sea by day.\nLook at the sea by day.",
+      "Where the island hills stand out in the dark,\nthe fishing lights glow faintly.\nWaves roll gently toward the shore,\nand a breeze from the bay stirs up fine sand.\nLook at the sea by night.\nLook at the sea by night."
+    ],
+    "ja": [
+      "松林が遠くに見えなくなるあたりに、\n白い帆の船が浮かんでいる。\n浜には干した漁の網が高くかかり、\nカモメが波の上を低く飛ぶ。\n昼の海を見てごらん。\n昼の海を見てごらん。",
+      "暗い中にも島の山の形が見え、\n漁船の明かりがかすかに光る。\n波は岸へゆっくりと寄せ、\n入り江からの風が砂を軽く吹き上げる。\n夜の海を見てごらん。\n夜の海を見てごらん。"
+    ]
+  },
+  "song-urashimataro": {
+    "source": [
+      "昔々浦島は\n助けた亀に連れられて\n竜宮城へ来て見れば\n絵にもかけない美しさ",
+      "乙姫様のご馳走に\n鯛やひらめの舞踊り\nただ珍しく面白く\n月日のたつも夢のうち",
+      "遊びにあきて気がついて\nお暇乞いもそこそこに\n帰る途中の楽しみは\n土産にもらった玉手箱",
+      "帰って見ればこはいかに\n元いた家も村もなく\n道に行き会う人々は\n顔も知らない者ばかり",
+      "心細さに蓋とれば\nあけて悔しき玉手箱\n中からぱっと白けむり\nたちまち太郎はおじいさん"
+    ],
+    "zh-Hans": [
+      "很久很久以前，浦岛太郎\n被自己救过的海龟带着，\n来到龙宫一看，\n美得连画都画不出来。",
+      "乙姬公主备下盛宴，\n鲷鱼和比目鱼翩翩起舞。\n样样新奇，样样有趣，\n日子像在梦里一样过去。",
+      "玩够之后，他才回过神来，\n匆匆向众人告别。\n归途上令他欢喜的，\n是获赠的玉手箱。",
+      "回去一看，这是怎么了？\n原来的房屋和村庄都已不见，\n路上遇到的行人，\n个个都是陌生面孔。",
+      "他心上没有着落，便揭开盒盖。\n这只玉手箱，一打开就让他后悔。\n一股白烟从里面猛然冒出，\n太郎一下子成了老翁。"
+    ],
+    "zh-Hant": [
+      "很久很久以前，浦島太郎\n被自己救過的海龜帶著，\n來到龍宮一看，\n美得連畫都畫不出來。",
+      "乙姬公主備下盛宴，\n鯛魚和比目魚翩翩起舞。\n樣樣新奇，樣樣有趣，\n日子像在夢裡一樣過去。",
+      "玩夠之後，他才回過神來，\n匆匆向眾人告別。\n歸途上令他歡喜的，\n是獲贈的玉手箱。",
+      "回去一看，這是怎麼了？\n原來的房屋和村莊都已不見，\n路上遇到的行人，\n個個都是陌生面孔。",
+      "他心上沒有著落，便揭開盒蓋。\n這只玉手箱，一打開就讓他後悔。\n一股白煙從裡面猛然冒出，\n太郎一下子成了老翁。"
+    ],
+    "en": [
+      "Long, long ago, Urashima\nwas taken by a turtle he had saved.\nWhen he arrived at the Dragon Palace,\nits beauty was beyond anything a picture could show.",
+      "Princess Otohime laid out a feast,\nand sea bream and flounder danced.\nEverything was new and delightful,\nand the days passed as in a dream.",
+      "When he tired of playing and came to his senses,\nhe said a hurried farewell.\nWhat cheered him on the way home\nwas the jeweled box he had been given.",
+      "Back home, he wondered what had happened.\nHis old house and village were gone,\nand everyone he passed along the road\nhad a face he had never seen.",
+      "Feeling lost, he took off the lid.\nHe regretted opening that jeweled box.\nWhite smoke burst out from inside,\nand Taro became an old man in an instant."
+    ],
+    "ja": [
+      "ずっと昔、浦島太郎は、\n自分が助けた亀に連れられて、\n竜宮城へやって来た。\nそこは絵にも描けないほど美しかった。",
+      "乙姫がごちそうでもてなしてくれた。\nタイやヒラメが踊った。\n何もかも珍しく、おもしろかったので、\n夢のように時間が過ぎた。",
+      "遊びにあきて、ようやく気がついた。\n太郎は急いで別れを告げた。\n帰り道に楽しみにしていたのは、\nおみやげにもらった玉手箱だった。",
+      "帰ってみると、何かがおかしい。\n前に住んでいた家も村もない。\n道で出会う人たちも、\n見たことのない人ばかりだった。",
+      "不安になって、ふたを開けた。\n箱を開けたことを後悔した。\n中から白い煙が急に出て、\n太郎はすぐにおじいさんになった。"
+    ]
+  }
+}

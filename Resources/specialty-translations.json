@@ -1,0 +1,130 @@
+{
+  "tech-regenerative-braking": {
+    "source": [
+      "電気自動車やハイブリッド車では、減速する際に車輪の回転でモーターを回します。このとき、モーターは発電機として働きます。",
+      "車の動きから生まれた電気をバッテリーに蓄え、再び走るときに使えます。この仕組みを回生ブレーキと呼びます。",
+      "普通のブレーキでは、車の動きのエネルギーの多くが熱に変わります。回生ブレーキでは、その一部を電気として取り戻すことができます。",
+      "ただし、いつも同じ量の電気を回収できるわけではありません。車の速さやバッテリーの状態によって変わります。必要なときには、車輪に付いた普通のブレーキも働きます。"
+    ],
+    "zh-Hans": [
+      "电动汽车和混合动力汽车减速时，车轮的转动会带动电机。这时，电机就像发电机一样工作。",
+      "车辆运动产生的电能可以存入电池，供车辆再次行驶时使用。这种机制叫作再生制动。",
+      "用普通制动时，汽车运动的能量大部分转化为热。再生制动则能以电能的形式回收其中一部分。",
+      "不过，能回收的电量并非总是一样，会随车速和电池状态变化。需要时，装在车轮上的普通制动器也会工作。"
+    ],
+    "zh-Hant": [
+      "電動汽車和油電混合動力車減速時，車輪的轉動會帶動馬達。此時，馬達就像發電機一樣運作。",
+      "車輛運動產生的電能可以存入電池，供車輛再次行駛時使用。這種機制叫作再生煞車。",
+      "用一般煞車時，汽車運動的能量大部分轉化為熱。再生煞車則能以電能的形式回收其中一部分。",
+      "不過，能回收的電量並非總是一樣，會隨車速和電池狀態變化。需要時，裝在車輪上的一般煞車也會運作。"
+    ],
+    "en": [
+      "When an electric or hybrid vehicle slows down, its turning wheels drive the motor. The motor then acts as a generator.",
+      "The electricity generated from the vehicle’s motion can be stored in the battery and used the next time the vehicle drives. This is called regenerative braking.",
+      "With conventional brakes, much of the energy of the moving car turns into heat. Regenerative braking can recover some of that energy as electricity.",
+      "The amount of electricity recovered is not always the same. It varies with vehicle speed and the condition of the battery. When needed, the conventional wheel brakes also operate."
+    ],
+    "ja": [
+      "電気で走る車などでは、車がゆっくりになると、車輪がモーターを回します。モーターは電気を作ります。",
+      "できた電気はバッテリーにためて、また走るときに使えます。この仕組みが回生ブレーキです。",
+      "ふつうのブレーキを使うと、車が走っていた力の多くは熱になります。回生ブレーキなら、その一部を電気にして取り戻せます。",
+      "取り戻せる電気の量は、いつも同じではありません。車がどのくらい速いか、バッテリーがどんな状態かで変わります。必要なら、ふつうのブレーキも使います。"
+    ]
+  },
+  "tech-gear-ratio": {
+    "source": [
+      "二つの歯車がかみ合うと、一方の回転がもう一方に伝わります。外側に歯がある歯車を二つ、直接かみ合わせると、反対の向きに回ります。",
+      "例えば、歯数が二十の歯車で、歯数が四十の歯車を回すとします。小さい歯車が二回転する間に、大きい歯車は一回転します。",
+      "回す側の歯車を入力、回される側を出力とします。入力側が何回回るかが分かれば、歯の数の比から出力側の回転数を計算できます。",
+      "先ほどの例で、今度は歯が四十ある大きな歯車を回します。すると、小さな歯車は、大きな歯車が一回転する間に二回転します。どちらを回すかで、結果が変わるのです。"
+    ],
+    "zh-Hans": [
+      "两个齿轮啮合时，一个齿轮的转动会传给另一个。两个齿在外侧的齿轮直接啮合时，转动方向相反。",
+      "例如，用一个有二十个齿的齿轮带动一个有四十个齿的齿轮。小齿轮转两圈时，大齿轮转一圈。",
+      "把主动转动的齿轮看成输入端，被带动的齿轮看成输出端。知道输入端转多少圈，就能用齿数之比算出输出端的转数。",
+      "还是刚才的例子，这次转动有四十个齿的大齿轮。这样大齿轮转一圈时，小齿轮转两圈。先转哪一个，结果就会不同。"
+    ],
+    "zh-Hant": [
+      "兩個齒輪嚙合時，一個齒輪的轉動會傳給另一個。兩個齒在外側的齒輪直接嚙合時，轉動方向相反。",
+      "例如，用一個有二十個齒的齒輪帶動一個有四十個齒的齒輪。小齒輪轉兩圈時，大齒輪轉一圈。",
+      "把主動轉動的齒輪看成輸入端，被帶動的齒輪看成輸出端。知道輸入端轉多少圈，就能用齒數之比算出輸出端的轉數。",
+      "還是剛才的例子，這次轉動有四十個齒的大齒輪。這樣大齒輪轉一圈時，小齒輪轉兩圈。先轉哪一個，結果就會不同。"
+    ],
+    "en": [
+      "When two gears mesh, one gear’s rotation is transmitted to the other. If two externally toothed gears mesh directly, they turn in opposite directions.",
+      "Suppose a gear with twenty teeth drives a gear with forty teeth. The larger gear makes one full turn for every two turns of the smaller gear.",
+      "Call the gear that does the driving the input and the gear that is driven the output. If you know how many turns the input gear makes, the ratio of the tooth counts tells you how many turns the output makes.",
+      "In the earlier example, turn the large gear with forty teeth instead. For every one turn of the large gear, the small gear turns twice. Which gear you drive changes the result."
+    ],
+    "ja": [
+      "歯車と歯車の歯が合うと、一つを回したときにもう一つも回ります。外側に歯がある二つなら、回る向きは反対です。",
+      "歯が二十ある小さい歯車と、歯が四十ある大きい歯車を合わせます。小さい方が二周すると、大きい方は一周します。",
+      "自分で回す歯車が入力、その力で回る歯車が出力です。入力の歯車が何回回るかが分かれば、歯の数の比を使って出力の歯車が何回回るかを計算できます。",
+      "今度は、さっきの例で歯が四十ある大きな歯車を回します。それが一回回ると、小さい歯車は二回回ります。どちらから回すかで結果が変わります。"
+    ]
+  },
+  "tech-blood-circulation": {
+    "source": [
+      "心臓の右側は、全身から戻った血液を肺へ送ります。肺では、血液が酸素を受け取ると同時に、二酸化炭素を放出します。",
+      "肺を通った血液は心臓の左側に戻り、そこから全身に送られます。心臓から肺を通って心臓に戻る流れを肺循環と呼びます。",
+      "息を吸うと、空気が肺の奥にある小さな袋に届きます。袋の周りには細い血管があり、そこで空気と血液の間で酸素などのやり取りが起こります。",
+      "酸素を含んだ血液は、体のいろいろな場所へ運ばれます。肺での呼吸と、心臓が血液を送る働きがつながって、全身に酸素が届きます。"
+    ],
+    "zh-Hans": [
+      "心脏右侧把从全身流回的血液送往肺部。在肺里，血液吸收氧气，同时释放二氧化碳。",
+      "流过肺部的血液回到心脏左侧，再由心脏送往全身。血液从心脏出发、经过肺部再回到心脏的流动过程称为肺循环。",
+      "吸气时，空气进入肺部深处的小囊。小囊周围有细小的血管，空气与血液就在这里交换氧气等气体。",
+      "含氧的血液会被送到身体各处。肺部的呼吸与心脏输送血液的功能相配合，让氧气到达全身。"
+    ],
+    "zh-Hant": [
+      "心臟右側把從全身流回的血液送往肺部。在肺裡，血液吸收氧氣，同時釋放二氧化碳。",
+      "流過肺部的血液回到心臟左側，再由心臟送往全身。血液從心臟出發、經過肺部再回到心臟的流動過程稱為肺循環。",
+      "吸氣時，空氣進入肺部深處的小囊。小囊周圍有細小的血管，空氣與血液就在這裡交換氧氣等氣體。",
+      "含氧的血液會被送到身體各處。肺部的呼吸與心臟輸送血液的功能相配合，讓氧氣到達全身。"
+    ],
+    "en": [
+      "The right side of the heart sends blood returning from the body to the lungs. In the lungs, the blood picks up oxygen and releases carbon dioxide.",
+      "After passing through the lungs, the blood returns to the left side of the heart, which sends it around the body. The flow from the heart through the lungs and back to the heart is called pulmonary circulation.",
+      "As you breathe in, air reaches tiny sacs deep in the lungs. Small blood vessels surround the sacs, where oxygen and other gases can pass between the air and the blood.",
+      "The oxygenated blood travels to different parts of the body. Breathing through the lungs and pumping blood through the heart work together to deliver oxygen throughout the body."
+    ],
+    "ja": [
+      "体を回った血液は、心臓の右側に戻ります。心臓はその血液を肺に送ります。肺で血液は酸素を取り入れ、二酸化炭素を出します。",
+      "肺を出た血液は、心臓の左側に戻ります。そこから体のすみずみへ行きます。心臓から肺を回って心臓に戻るまでが、肺循環です。",
+      "息を吸うと、空気が肺の中の小さな袋に入ります。袋の周りの細い血管で、空気と血の間を酸素などが移動します。",
+      "酸素を受け取った血は、体のいろいろな所へ行きます。肺で息をすることと、心臓が血を送ることの両方で、酸素が体じゅうに届きます。"
+    ]
+  },
+  "tech-satellite-positioning": {
+    "source": [
+      "衛星測位では、人工衛星が送る信号を地上の受信機で受け取ります。信号には、衛星の位置と、信号を送った時刻の情報が含まれます。",
+      "信号が届くまでの時間をもとに、衛星までのおおよその距離を求めます。単独測位では、四つ以上の衛星の情報を使って受信機の位置を計算します。",
+      "受信機は、衛星の時計と同じように正確な時計を持っているとは限りません。そのため、位置だけでなく、受信機の時計がどれだけずれているかも、信号から一緒に計算します。",
+      "空が広く見える場所では、いろいろな方向から信号を受け取りやすくなります。高い建物の間などでは、一部の信号が届きにくくなります。"
+    ],
+    "zh-Hans": [
+      "卫星定位用地面上的接收机接收人造卫星发出的信号。信号包含卫星的位置和信号发出的时刻。",
+      "根据接收到信号所用的时间，可以估算到卫星的距离。单点定位利用至少四颗卫星的信息来计算接收机的位置。",
+      "接收机的时钟未必和卫星上的时钟一样准确。因此，利用信号一起计算位置和接收机时钟的偏差。",
+      "在视野开阔的地方，更容易从不同方向接收到信号。在高楼之间等地方，有些信号则不容易到达。"
+    ],
+    "zh-Hant": [
+      "衛星定位用地面上的接收器接收人造衛星發出的訊號。訊號包含衛星的位置和訊號發出的時刻。",
+      "根據接收到訊號所用的時間，可以估算到衛星的距離。單點定位利用至少四顆衛星的資訊來計算接收器的位置。",
+      "接收器的時鐘未必和衛星上的時鐘一樣準確。因此，利用訊號一起計算位置和接收器時鐘的偏差。",
+      "在視野開闊的地方，更容易從不同方向接收到訊號。在高樓之間等地方，有些訊號則不容易到達。"
+    ],
+    "en": [
+      "In satellite positioning, a receiver on the ground picks up signals from artificial satellites. Each signal contains information about the satellite’s position and when the signal was sent.",
+      "The signal’s travel time is used to estimate the distance to the satellite. Single-point positioning uses information from at least four satellites to calculate the receiver’s position.",
+      "The receiver’s clock may not be as accurate as the clocks on the satellites. The signals are therefore used to calculate both the position and how far the receiver’s clock is off.",
+      "With an open view of the sky, it is easier to receive signals from different directions. Between tall buildings, for example, some signals may have trouble reaching the receiver."
+    ],
+    "ja": [
+      "地上の機械が、空にある人工衛星の信号を受け取ります。信号を見れば、衛星がどこにいたか、いつ信号を送ったかが分かります。",
+      "信号が来るまでの時間から、衛星までのおよその長さが分かります。一台で位置を知る方法では、四つ以上の衛星の信号を使います。",
+      "地上の機械の時計は、衛星の時計ほど正確ではないことがあります。信号を使って、機械の場所と時計のずれを一緒に調べます。",
+      "空がよく見える場所では、いろいろな方向から信号が来ます。高い建物に囲まれた場所では、届かない信号もあります。"
+    ]
+  }
+}
