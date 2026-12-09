@@ -16,7 +16,7 @@
 
 ### 扩充书目
 
-本批新增 320 部不同作品的短读，来自 38 位作者，包括小说、随笔和纪行。筛选使用青空文库官方书目中的作品、作者版权状态及初出信息。作品和作者均标记「著作権なし」，初出有可查的年份且不晚于 1930 年，作者于 1948 年或更早去世。使用新字新假名版本，排除了译作和多人署名条目。可从每篇的来源链接查看全文、底本和志愿录入校订记录。[青空文库文件规则](https://www.aozora.gr.jp/guide/kijyunn.html) · [日本文化厅保护期说明](https://www.bunka.go.jp/seisaku/chosakuken/hokaisei/kantaiheiyo_chosakuken/1411890.html)
+青空文库节选包括小说、随笔和纪行。筛选使用青空文库官方书目中的作品、作者版权状态及初出信息。作品和作者均标记「著作権なし」，初出有可查的年份且不晚于 1930 年，作者于 1948 年或更早去世。使用新字新假名版本，排除了译作和多人署名条目。可从每篇的来源链接查看全文、底本和志愿录入校订记录。[青空文库文件规则](https://www.aozora.gr.jp/guide/kijyunn.html) · [日本文化厅保护期说明](https://www.bunka.go.jp/seisaku/chosakuken/hokaisei/kantaiheiyo_chosakuken/1411890.html)
 
 新增篇目保留来源注音，其余按 JMdict 核对补注。部分难以确定读音的字词留待查证。排版保留节选内的段落和句子，省略卷首标题等版式内容。原始版本、初出、输入者和校对者记录在每篇 `provenance` 字段。上线到具有不同保护期的地区前，按目的地规则复核。
 
@@ -56,7 +56,7 @@ swiftc -enable-bare-slash-regex -parse-as-library Sources/Furigana.swift Tools/A
 | 海 | 词曲作者不详，采用以松原开头的 1913 年《尋常小学唱歌》第五学年用版本，与 1923 年教材数字谱交叉校核。[1913 年原书扫描](https://pub-376a97e98fdb4be69b3f7c9814318a9a.r2.dev/reshoka/jinjo_shogaku_shoka/grade_5_4100/6_umi/P015.jpg) · [1923 年册数字谱](https://tmdlang.github.io/reshoka/shoka_kyozai_shu_1923/grade_5_6/08_umi/) |
 | 浦島太郎 | 词曲作者不详，采用 1911 年《尋常小学唱歌》第二学年用的五节词。[广岛大学馆藏](https://dc.lib.hiroshima-u.ac.jp/da/ja/4102) · [原书扫描与数字谱](https://tmdlang.github.io/reshoka/jinjo_shogaku_shoka/grade_2_4102/10_urashimataro/) |
 
-出版年份及底本链接见上表与单曲来源。随包的 35 首曲目均使用 1923 年或更早的底本，数字转录按相应许可归属。新收录曲目沿用底本的歌词与单声部旋律，将旧字、旧假名和重文号按现代阅读习惯呈现。数字谱参考采用 MIT 许可的 Re:shōka 主旋律转录，许可声明随 App 分发。[Re:shōka 授权](https://github.com/TMDLang/reshoka#專案定位與授權) · [许可声明](../Resources/ReShoka-NOTICE.txt)
+出版年份及底本链接见上表与单曲来源。随包曲目使用 1923 年或更早的底本，数字转录按相应许可归属。新收录曲目沿用底本的歌词与单声部旋律，将旧字、旧假名和重文号按现代阅读习惯呈现。数字谱参考采用 MIT 许可的 Re:shōka 主旋律转录，许可声明随 App 分发。[Re:shōka 授权](https://github.com/TMDLang/reshoka#專案定位與授權) · [许可声明](../Resources/ReShoka-NOTICE.txt)
 
 前 22 首内置歌曲附よみごよみ撰写的简体中文、繁体中文、英语逐句译文与简明日语，保留底本的分节与分行，供对照理解。译文按歌曲 ID 和当前歌词匹配，随 App 离线提供。0.1.14 新收录的唱歌沿用系统设备端翻译。[歌曲译文](../Resources/song-translations.json)
 

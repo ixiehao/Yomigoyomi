@@ -1,0 +1,47 @@
+<p align="center"><img src="Assets/Logo.png" width="104" height="104" alt="从摊开的书页上升起的朝阳"></p>
+
+# Yomigoyomi · よみごよみ
+
+[English](README.md) · 简体中文 · [繁體中文](README.zh-Hant.md)
+
+一款仅供日语学习使用的 Mac 应用。阅读带假名的日语原文，听一句、跟读一句，再结合原句复习生词。
+
+## 安装
+
+下载对应的 Apple 芯片版或 Intel 版 DMG，打开后将 Yomigoyomi 拖到「应用程序」。两个版本均要求 macOS 14 或更高版本。[下载最新版](https://github.com/ixiehao/Yomigoyomi/releases/latest)
+
+## 开始使用
+
+- **阅读与跟读。** 从「文库」挑选青空文库节选或短文，按需开启假名和译文，使用「朗读」或「跟读」。右键词语可加入生词本。
+- **练习跟唱。** 在「歌词」中选择经典日语歌曲，或导入自己的歌词和乐谱。在「设置」中连接 VOICEVOX 后即可使用合成演唱。[VOICEVOX](https://voicevox.hiroshiba.jp/)
+- **导入自己的材料。** 通过「文件 → 导入文章」添加 PDF、图片、纯文本或 HTML。阅读记录、生词和导入资料都保存在本机。
+
+## 工具条截图
+
+**朗读**
+
+![朗读工具条，带语速、假名注音和译文控制](Assets/screenshots/reading-zh-Hans.jpg)
+
+**歌曲播放**
+
+![歌曲播放工具条和演唱音色选择](Assets/screenshots/song-zh-Hans.jpg)
+
+**声音选择**
+
+![设置中的日语朗读声音和试听按钮](Assets/screenshots/voice-zh-Hans.jpg)
+
+## 从源码构建
+
+使用 Xcode 命令行工具构建。
+
+```sh
+./scripts/check.sh
+./scripts/build-mac.sh
+open .build/Yomigoyomi.app
+```
+
+参见[开发文档](docs/README.md)和 [macOS 打包指南](docs/macos-packaging.md)。
+
+## 许可
+
+代码、原创图标和文档采用 MIT 许可。阅读材料、乐谱和词典各有对应的出处和许可说明。[MIT 许可](LICENSE) · [内容与署名](docs/content.md) · [词典许可](docs/dictionary.md)
