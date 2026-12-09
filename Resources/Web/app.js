@@ -42,6 +42,8 @@
   let voiceVoxInstall = null;
   let version = "";
   let update = null;
+  let availableRelease = null;
+  let showUpdateBanner = false;
   let storageIssue = "";
   let edited = null;
   let editedCategory = "";
@@ -158,6 +160,7 @@
     if (view === "calendar") renderCalendar();
     if (view === "words") renderWords();
     if (view === "settings") renderSettings();
+    renderUpdateBanner();
     const readable = visibleReader() ? activeArticle() : null;
     window.ReaderTranslation?.update({ article: readable?.paragraphs.length ? readable : null, locale });
   }
@@ -658,11 +661,26 @@
     renderVoiceVox();
     $("settings-frequency").value = state.frequency;
     $("settings-size").value = String(state.fontSize ?? 26);
-    if (document.activeElement !== $("settings-repository")) $("settings-repository").value = state.repository;
-    $("update-version").textContent = update ? t(update.key, update.version ?? "") : (version ? `v${version}` : "");
+    renderUpdateSettings();
+  }
+
+  function renderUpdateSettings() {
+    const status = update ?? availableRelease;
+    $("update-version").textContent = status ? t(status.key, status.version ?? "") : (version ? `v${version}` : "");
     $("check-updates").disabled = update?.key === "updateWorking";
-    $("update-link").hidden = !update?.url;
-    if (update?.url) $("update-link").href = update.url;
+    setReleaseLink($("update-link"));
+  }
+
+  function setReleaseLink(link) {
+    link.hidden = !availableRelease?.url;
+    if (availableRelease?.url) link.href = availableRelease.url;
+    else link.removeAttribute("href");
+  }
+
+  function renderUpdateBanner() {
+    $("update-banner").hidden = !showUpdateBanner || !availableRelease;
+    $("update-banner-message").textContent = availableRelease ? t("updateAvailable", availableRelease.version) : "";
+    setReleaseLink($("update-banner-link"));
   }
 
   function renderVoiceVox() {
@@ -1102,12 +1120,14 @@
       else if (event.name === "follow") { if (!visibleReader()) setView("today"); $("follow").click(); }
       else if (event.name === "stop") stopAudio();
       else if (event.name === "newArticle") { setView("library"); editArticle(); }
-      else if (event.name === "checkUpdates") { setView("settings"); $("check-updates").click(); }
       else if (pages.includes(event.name)) setView(event.name);
       break;
     case "update":
-      update = event;
-      if (view === "settings") renderSettings();
+      update = event.status;
+      availableRelease = event.release;
+      showUpdateBanner = event.showBanner;
+      renderUpdateBanner();
+      if (view === "settings") renderUpdateSettings();
       break;
     case "legacyPDFProgress":
       legacyPDFProgress = event.finished ? null : event;
@@ -1363,13 +1383,13 @@
   $("settings-frequency").addEventListener("change", event => { state.frequency = event.target.value; save(); });
   $("settings-size").addEventListener("change", event => changeFont(Number(event.target.value)));
   $("voice-preview").addEventListener("click", () => sayWord({ word: "今日は、日本語で短い物語を読んでみましょう。" }, "preview"));
-  $("settings-repository").addEventListener("change", event => { state.repository = event.target.value.trim(); save(); });
   $("check-updates").addEventListener("click", () => {
-    state.repository = $("settings-repository").value.trim();
-    save();
     update = { key: "updateWorking" };
-    renderSettings();
-    send("checkUpdates", { repository: state.repository });
+    renderUpdateSettings();
+    send("checkUpdates");
+  });
+  $("update-banner-dismiss").addEventListener("click", () => {
+    if (availableRelease) send("dismissUpdate", { version: availableRelease.version });
   });
   $("export-settings").addEventListener("click", () => send("exportSettings", { preferences: Reading.preferences(state) }));
   $("import-settings").addEventListener("click", () => send("importSettings"));

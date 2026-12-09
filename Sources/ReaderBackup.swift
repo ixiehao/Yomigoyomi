@@ -45,10 +45,6 @@ enum ReaderBackup {
            value.isEmpty || Int(value).map({ $0 >= 0 && String($0) == value }) == true {
             result["singerStyle"] = value
         }
-        if let value = source["repository"] as? String,
-           value.isEmpty || ReleaseCheck.normalizedRepository(value) != nil {
-            result["repository"] = value
-        }
         return result
     }
 

@@ -108,10 +108,22 @@ final class ReaderApp: NSObject, NSApplicationDelegate, NSWindowDelegate, WKScri
     private var ready = false
     private var language = "system"
     private var locale = "en"
+    private weak var aboutWindow: NSWindow?
     private var updateTask: Task<Void, Never>?
-    private var checkingRepository: String?
-    private var updateRequestID: UUID?
+    private var startupUpdateChecked = false
+    private var updateStatus: [String: String]?
+    private var availableRelease: [String: String]?
+    private var showMenuUpdateResult = false
     private let releaseBackoffKey = "YomigoyomiReleaseCheckRetryAt"
+    private let dismissedReleaseKey = "YomigoyomiDismissedRelease"
+    private var dependencyTask: Task<Void, Never>?
+    private var dependencyReport: DependencyReport?
+    private struct DependencyReport {
+        var speaking: Bool
+        var singing: Bool
+        var voiceVoxVersion: String?
+        var scanner: Bundle?
+    }
     private let localization = Localization()
     private let articleTranslation = ArticleTranslation()
     private let wordTranslation = ArticleTranslation()
@@ -124,7 +136,7 @@ final class ReaderApp: NSObject, NSApplicationDelegate, NSWindowDelegate, WKScri
     private var voiceVoxProgress: (id: UUID, percent: Int)?
 
     private var currentVersion: String {
-        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0.1.13"
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
     }
 
     private func localized(_ key: String) -> String {
@@ -217,6 +229,7 @@ final class ReaderApp: NSObject, NSApplicationDelegate, NSWindowDelegate, WKScri
         voiceVoxInstall?.cancel()
         voiceVoxConnection?.task.cancel()
         updateTask?.cancel()
+        dependencyTask?.cancel()
         for task in feedTasks.values { task.cancel() }
         NotificationCenter.default.removeObserver(self)
         webView?.configuration.userContentController.removeScriptMessageHandler(forName: "reader")
@@ -309,8 +322,12 @@ final class ReaderApp: NSObject, NSApplicationDelegate, NSWindowDelegate, WKScri
         case "cancelVoiceVoxInstall":
             voiceVoxInstall?.cancel()
         case "checkUpdates":
-            let repository = (body["repository"] as? String ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
-            checkUpdates(repository: repository.isEmpty ? ReleaseCheck.defaultRepository : repository)
+            checkUpdates()
+        case "dismissUpdate":
+            if let tag = availableRelease?["version"], body["version"] as? String == tag {
+                UserDefaults.standard.set(tag, forKey: dismissedReleaseKey)
+                publishUpdate()
+            }
         case "translate":
             guard let host = window?.contentView else { return }
             articleTranslation.translate(body, host: host) { [weak self] event in self?.send(event) }
@@ -525,6 +542,11 @@ final class ReaderApp: NSObject, NSApplicationDelegate, NSWindowDelegate, WKScri
             "error": issue.map(localized) as Any? ?? NSNull(),
             "key": issue as Any? ?? NSNull(),
         ])
+        publishUpdate()
+        if !startupUpdateChecked {
+            startupUpdateChecked = true
+            checkUpdates(automatically: true)
+        }
         if issue == nil { migrateLegacyPDF() }
     }
 
@@ -548,6 +570,7 @@ final class ReaderApp: NSObject, NSApplicationDelegate, NSWindowDelegate, WKScri
         locale = resolved
         configureMenu()
         refreshNavigation()
+        if aboutWindow?.isVisible == true { showAbout() }
         if ready { publishLocale() }
     }
 
@@ -792,11 +815,18 @@ final class ReaderApp: NSObject, NSApplicationDelegate, NSWindowDelegate, WKScri
     }
 
     private func scoreImageExecutable() -> URL? {
+        scoreImageScanner()?.executable
+    }
+
+    private func scoreImageScanner() -> (bundle: Bundle, executable: URL)? {
         let savedPath = UserDefaults.standard.string(forKey: ScoreImageImport.applicationKey)
         let application = FileManager.default.urls(for: .applicationDirectory, in: [.localDomainMask, .userDomainMask])
             .map { $0.appending(path: "Audiveris.app") }
         return ((savedPath.map { [URL(fileURLWithPath: $0, isDirectory: true)] } ?? []) + application)
-            .lazy.compactMap(ScoreImageImport.executable).first
+            .lazy.compactMap { path in
+                guard let executable = ScoreImageImport.executable(in: path), let bundle = Bundle(url: path) else { return nil }
+                return (bundle, executable)
+            }.first
     }
 
     private func chooseScoreImageScanner(for images: [URL], id: String) {
@@ -1400,41 +1430,121 @@ final class ReaderApp: NSObject, NSApplicationDelegate, NSWindowDelegate, WKScri
         send(["type": "notice", "key": key])
     }
 
-    private func checkUpdates(repository: String) {
-        guard let normalized = ReleaseCheck.normalizedRepository(repository) else {
-            updateTask?.cancel()
-            updateTask = nil
-            updateRequestID = nil
-            checkingRepository = nil
-            send(["type": "update", "key": "updateMissing"])
-            return
+    private func checkUpdates(automatically: Bool = false) {
+        if !automatically {
+            updateStatus = ["key": "updateWorking"]
+            publishUpdate()
         }
-        if updateTask != nil && checkingRepository == normalized { return }
-        updateTask?.cancel()
+        guard updateTask == nil else { return }
         let backoff = UserDefaults.standard.double(forKey: releaseBackoffKey)
-        guard backoff <= Date().timeIntervalSince1970 else {
-            updateTask = nil
-            updateRequestID = nil
-            checkingRepository = nil
-            send(["type": "update", "key": "updateError", "retryAt": String(backoff)])
+        if backoff > Date().timeIntervalSince1970 {
+            finishUpdate(["key": "updateRateLimited"])
             return
         }
-        let request = UUID()
-        updateRequestID = request
-        checkingRepository = normalized
         updateTask = Task {
-            let result = await ReleaseCheck.latest(repository: normalized, current: currentVersion)
-            guard updateRequestID == request else { return }
-            updateTask = nil
-            updateRequestID = nil
-            checkingRepository = nil
-            if let value = result["retryAt"], let time = Double(value) {
-                UserDefaults.standard.set(time, forKey: releaseBackoffKey)
+            let result = await ReleaseCheck.latest(current: currentVersion)
+            guard !Task.isCancelled else { return }
+            finishUpdate(result)
+        }
+    }
+
+    private func finishUpdate(_ result: [String: String]) {
+        updateTask = nil
+        if let value = result["retryAt"], let time = Double(value) {
+            UserDefaults.standard.set(time, forKey: releaseBackoffKey)
+        }
+        let previous = availableRelease
+        switch result["key"] {
+        case "updateAvailable": availableRelease = result
+        case "updateCurrent", "updateNone": availableRelease = nil
+        default: break
+        }
+        if previous != availableRelease { configureMenu() }
+        if updateStatus?["key"] == "updateWorking" { updateStatus = result }
+        publishUpdate()
+        presentMenuUpdateResult()
+    }
+
+    private func publishUpdate() {
+        let dismissed = UserDefaults.standard.string(forKey: dismissedReleaseKey)
+        send(["type": "update", "status": updateStatus as Any? ?? NSNull(),
+              "release": availableRelease as Any? ?? NSNull(),
+              "showBanner": availableRelease.map { $0["version"] != dismissed } ?? false])
+    }
+
+    @objc private func checkUpdatesFromMenu() {
+        guard canUseReaderCommands else { return }
+        showMenuUpdateResult = true
+        checkUpdates()
+    }
+
+    private func presentMenuUpdateResult() {
+        guard showMenuUpdateResult, let window, window.attachedSheet == nil,
+              let key = updateStatus?["key"], key != "updateWorking" else { return }
+        showMenuUpdateResult = false
+        let alert = NSAlert()
+        alert.messageText = localized("updates")
+        alert.informativeText = localized(key).replacingOccurrences(of: "{0}", with: updateStatus?["version"] ?? "")
+        let releaseURL = availableRelease?["url"].flatMap(URL.init(string:))
+        if releaseURL != nil { alert.addButton(withTitle: localized("updateLink")) }
+        alert.addButton(withTitle: localized("done"))
+        alert.beginSheetModal(for: window) { result in
+            if result == .alertFirstButtonReturn, let releaseURL { NSWorkspace.shared.open(releaseURL) }
+        }
+    }
+
+    func windowDidEndSheet(_ notification: Notification) {
+        presentMenuUpdateResult()
+        presentDependencyReport()
+    }
+
+    @objc private func viewAvailableRelease() {
+        if let link = availableRelease?["url"], let url = URL(string: link) { NSWorkspace.shared.open(url) }
+    }
+
+    @objc private func checkDependencies() {
+        guard canUseReaderCommands, dependencyTask == nil, dependencyReport == nil else { return }
+        dependencyTask = Task {
+            async let voices = try? VoiceVox.voices()
+            async let singers = try? VoiceVox.singingStyles()
+            async let version = try? VoiceVox.version()
+            let (speaking, singing, engineVersion) = await (voices, singers, version)
+            guard !Task.isCancelled else { return }
+            dependencyTask = nil
+            dependencyReport = DependencyReport(speaking: !(speaking ?? []).isEmpty, singing: !(singing ?? []).isEmpty,
+                                                voiceVoxVersion: engineVersion, scanner: scoreImageScanner()?.bundle)
+            presentDependencyReport()
+        }
+    }
+
+    private func presentDependencyReport() {
+        guard let report = dependencyReport, let window, window.attachedSheet == nil else { return }
+        dependencyReport = nil
+        let voiceVersion = report.voiceVoxVersion.map { "VOICEVOX \($0)" } ?? "VOICEVOX"
+        let voiceStatus = if report.speaking && report.singing { "dependenciesVoiceBoth" }
+            else if report.speaking { "dependenciesVoiceRead" }
+            else if report.singing { "dependenciesVoiceSing" }
+            else { "dependenciesVoiceUnavailable" }
+        let scoreStatus: String
+        if let scanner = report.scanner {
+            let version = scanner.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String
+            scoreStatus = ["Audiveris", version, localized("dependenciesScoreFound")].compactMap { $0 }.joined(separator: " ")
+        } else {
+            scoreStatus = "Audiveris · \(localized("dependenciesScoreMissing"))"
+        }
+        let alert = NSAlert()
+        alert.messageText = localized("dependenciesTitle")
+        alert.informativeText = "\(voiceVersion) · \(localized(voiceStatus))\n\n\(scoreStatus)"
+        alert.addButton(withTitle: localized("done"))
+        let needsVoiceSettings = !report.speaking || !report.singing
+        if needsVoiceSettings { alert.addButton(withTitle: localized("nativeSettings")) }
+        if report.scanner == nil { alert.addButton(withTitle: localized("scoreScannerGet")) }
+        alert.beginSheetModal(for: window) { [weak self] response in
+            if response == .alertSecondButtonReturn, needsVoiceSettings {
+                self?.send(["type": "command", "name": "settings"])
+            } else if report.scanner == nil, response == (needsVoiceSettings ? .alertThirdButtonReturn : .alertSecondButtonReturn) {
+                NSWorkspace.shared.open(ScoreImageImport.download)
             }
-            var event: [String: Any] = result
-            event["type"] = "update"
-            event["repository"] = normalized
-            send(event)
         }
     }
 
@@ -1613,10 +1723,41 @@ final class ReaderApp: NSObject, NSApplicationDelegate, NSWindowDelegate, WKScri
     }
 
     @objc private func showAbout() {
-        NSApplication.shared.orderFrontStandardAboutPanel(options: [
-            .credits: NSAttributedString(string: localized("learningUseOnly")),
+        let paragraph = NSMutableParagraphStyle()
+        paragraph.alignment = .center
+        paragraph.paragraphSpacing = 4
+        let style: [NSAttributedString.Key: Any] = [.font: NSFont.systemFont(ofSize: 12), .paragraphStyle: paragraph]
+        let credits = NSMutableAttributedString()
+        func append(_ text: String, link: URL? = nil) {
+            var attributes = style
+            if let link {
+                attributes[.link] = link
+                attributes[.foregroundColor] = NSColor.linkColor
+                attributes[.underlineStyle] = NSUnderlineStyle.single.rawValue
+            }
+            credits.append(NSAttributedString(string: text, attributes: attributes))
+        }
+        let project = ReleaseCheck.projectURL
+        append("\(localized("aboutSummary"))\n\(localized("learningUseOnly"))\n\n")
+        append("\(localized("aboutDeveloper")) · ixiehao\n")
+        append(localized("aboutWebsite") + "\n", link: ReleaseCheck.website(for: locale))
+        append(localized("aboutSource") + "\n", link: project)
+        append(localized("aboutFeedback") + "\n", link: project.appending(path: "issues"))
+        append(localized("aboutLicense") + "\n\n", link: project.appending(path: "blob/main/LICENSE"))
+        append(localized("aboutPrivacy"))
+
+        let app = NSApplication.shared
+        let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? ""
+        app.orderFrontStandardAboutPanel(options: [
+            .applicationName: "Yomigoyomi · よみごよみ",
+            .applicationVersion: currentVersion,
+            .version: currentVersion == build ? "" : build,
+            .credits: credits,
         ])
+        if let panel = app.keyWindow, panel !== window { aboutWindow = panel }
     }
+
+    @objc private func openProjectWebsite() { NSWorkspace.shared.open(ReleaseCheck.website(for: locale)) }
 
     private var canUseReaderCommands: Bool {
         ready && window?.attachedSheet == nil
@@ -1691,7 +1832,13 @@ final class ReaderApp: NSObject, NSApplicationDelegate, NSWindowDelegate, WKScri
         windows.addItem(withTitle: localized("bringAllToFront"), action: #selector(NSApplication.arrangeInFront(_:)), keyEquivalent: "")
 
         let help = submenu(localized("help"), in: menu)
-        addCommand("checkUpdates", command: "checkUpdates", shortcut: "", to: help)
+        help.addItem(withTitle: localized("checkUpdates"), action: #selector(checkUpdatesFromMenu), keyEquivalent: "").target = self
+        help.addItem(withTitle: localized("checkDependencies"), action: #selector(checkDependencies), keyEquivalent: "").target = self
+        if availableRelease != nil {
+            help.addItem(withTitle: localized("updateLink"), action: #selector(viewAvailableRelease), keyEquivalent: "").target = self
+        }
+        help.addItem(.separator())
+        help.addItem(withTitle: localized("aboutWebsite"), action: #selector(openProjectWebsite), keyEquivalent: "").target = self
         NSApplication.shared.mainMenu = menu
         NSApplication.shared.servicesMenu = services
         NSApplication.shared.windowsMenu = windows
@@ -1742,6 +1889,10 @@ final class ReaderApp: NSObject, NSApplicationDelegate, NSWindowDelegate, WKScri
             return canUseReaderCommands && !importing
         case #selector(selectLanguage(_:)), #selector(importLibraryFromMenu), #selector(exportLibraryFromMenu):
             return canUseReaderCommands
+        case #selector(checkUpdatesFromMenu):
+            return canUseReaderCommands && !showMenuUpdateResult
+        case #selector(checkDependencies):
+            return canUseReaderCommands && dependencyTask == nil && dependencyReport == nil
         default:
             return true
         }

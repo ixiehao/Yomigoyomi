@@ -9,8 +9,9 @@ import UniformTypeIdentifiers
 @main
 struct NativeChecks {
     @MainActor
-    static func main() throws {
+    static func main() async throws {
         let fixtures = URL(fileURLWithPath: CommandLine.arguments[1], isDirectory: true)
+        try await checkOfficialUpdates()
         let voiceVoxSample = Data("""
             [{"name":"テスト音声","styles":[
               {"id":1,"name":"旧版"},
@@ -272,8 +273,9 @@ struct NativeChecks {
         let preferences = ReaderBackup.preferences(["language": "ja", "fontSize": 30, "words": ["private"],
                                                   "repository": "owner/repo", "singerStyle": "3003"])
         check(preferences["language"] as? String == "ja" && preferences["fontSize"] as? Int == 30
-                && preferences["singerStyle"] as? String == "3003" && preferences["words"] == nil,
-              "preferences backup includes the singing choice and excludes private study state")
+                && preferences["singerStyle"] as? String == "3003" && preferences["words"] == nil
+                && preferences["repository"] == nil,
+              "preferences preserve the singer and ignore the obsolete update repository")
         let oldSongID = "import-test-legacy-song-ruby"
         let savedTimes = [0.0, 1.0]
         let scoreMIDI = accompaniment.base64EncodedString()
@@ -295,6 +297,50 @@ struct NativeChecks {
                 && fixedTiming?["lyrics"] as? [String] == Array(ScoreLyricAlignment.lyrics(in: correctedVerses).prefix(2).map(\.text)),
               "the spelling upgrade retains MIDI and existing lyric alignment")
         print("Article extraction, automatic ruby, SQLite, and persistence passed.")
+    }
+
+    private static func checkOfficialUpdates() async throws {
+        let release = ReleaseCheck.projectURL.appending(path: "releases/tag/v0.1.18")
+        let foreign = "https://github.com/another/project/releases/tag/v0.1.18"
+        func response(_ request: URLRequest, _ code: Int, headers: [String: String] = [:],
+                      body: Data = Data()) -> (Data, URLResponse) {
+            (body, HTTPURLResponse(url: request.url!, statusCode: code, httpVersion: nil, headerFields: headers)!)
+        }
+
+        let newer = await ReleaseCheck.latest(current: "0.1.9") { request in
+            check(request.url == ReleaseCheck.latestURL && request.httpMethod == "HEAD", "update uses the official release URL")
+            return response(request, 302, headers: ["Location": release.absoluteString])
+        }
+        check(newer == ["key": "updateAvailable", "version": "v0.1.18", "url": release.absoluteString],
+              "numeric version check accepts the official stable tag")
+        let current = await ReleaseCheck.latest(current: "0.1.18") { request in
+            response(request, 302, headers: ["Location": release.absoluteString])
+        }
+        check(current["key"] == "updateCurrent", "matching package version is current")
+
+        for prerelease in [false, true] {
+            let fallback = await ReleaseCheck.latest(current: "0.1.9") { request in
+                if request.httpMethod == "HEAD" { return response(request, 302, headers: ["Location": foreign]) }
+                check(request.url?.host == "api.github.com", "invalid redirect falls back to the official API")
+                let body = try JSONSerialization.data(withJSONObject: ["draft": false, "prerelease": prerelease,
+                    "tag_name": "v0.1.18", "html_url": release.absoluteString])
+                return response(request, 200, body: body)
+            }
+            check(fallback["key"] == (prerelease ? "updateError" : "updateAvailable"), "API rejects prereleases")
+        }
+        let noRelease = await ReleaseCheck.latest(current: "0.1.9") { request in response(request, 404) }
+        check(noRelease["key"] == "updateNone", "no stable release is reported separately")
+        let offline = await ReleaseCheck.latest(current: "0.1.9") { _ in throw URLError(.notConnectedToInternet) }
+        check(offline["key"] == "updateOffline", "offline status is reported separately")
+        let limited = await ReleaseCheck.latest(current: "0.1.9") { request in
+            check(request.httpMethod == "HEAD", "rate limiting avoids a second request")
+            return response(request, 429, headers: ["Retry-After": "120"])
+        }
+        check(limited["key"] == "updateRateLimited" && (Double(limited["retryAt"] ?? "") ?? 0) > Date().timeIntervalSince1970 + 100,
+              "rate limit honors the retry time")
+        check(ReleaseCheck.website(for: "zh-Hans").absoluteString == "https://ixiehao.github.io/Yomigoyomi/zh-hans/"
+              && ReleaseCheck.website(for: "en").absoluteString == "https://ixiehao.github.io/Yomigoyomi/",
+              "about links target the selected website language")
     }
 
     private static func midiFixture() -> Data {

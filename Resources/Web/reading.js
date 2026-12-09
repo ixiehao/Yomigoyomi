@@ -36,7 +36,6 @@
       voice: "",
       singerStyle: "",
       frequency: "standard",
-      repository: "",
       translation: false,
       days: Object.create(null),
       words: [],
@@ -53,7 +52,6 @@
       state.singerStyle = saved.singerStyle;
     }
     if (Object.hasOwn(intervals, saved.frequency)) state.frequency = saved.frequency;
-    if (typeof saved.repository === "string") state.repository = saved.repository.trim().slice(0, 140);
     if (typeof saved.translation === "boolean") state.translation = saved.translation;
     if (typeof saved.ruby === "boolean") state.ruby = saved.ruby;
     if (speeds.includes(saved.speed)) state.speed = saved.speed;
@@ -203,8 +201,8 @@
   }
 
   function preferences(state) {
-    const { ruby, speed, language, voice, singerStyle, frequency, repository, translation, fontSize } = state;
-    return { ruby, speed, language, voice, singerStyle, frequency, repository, translation, fontSize };
+    const { ruby, speed, language, voice, singerStyle, frequency, translation, fontSize } = state;
+    return { ruby, speed, language, voice, singerStyle, frequency, translation, fontSize };
   }
 
   window.Reading = Object.freeze({

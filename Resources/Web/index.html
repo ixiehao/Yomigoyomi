@@ -36,6 +36,13 @@
   </header>
   <main>
     <p id="storage-error" class="notice" role="alert" hidden></p>
+    <div id="update-banner" class="notice" hidden>
+      <span id="update-banner-message" role="status"></span>
+      <div class="settings-actions">
+        <a id="update-banner-link" class="review-button" data-i18n="updateLink"></a>
+        <button id="update-banner-dismiss" class="plain-button" type="button" data-i18n="updateLater"></button>
+      </div>
+    </div>
     <section id="today-page" aria-labelledby="article-title" hidden>
       <button id="back-library" class="plain-button back-button" type="button" hidden>‹ 返回文库</button>
       <div class="reading-masthead">
@@ -293,12 +300,9 @@
       </div>
       <div class="settings-card">
         <div class="settings-row">
-          <div><label for="settings-repository" data-i18n="updateRepo"></label><p id="settings-repository-help" data-i18n="updateRepoHint"></p></div>
-          <input id="settings-repository" class="form-field" aria-describedby="settings-repository-help" placeholder="owner/repo" autocomplete="off" spellcheck="false">
-        </div>
-        <div class="settings-row">
           <div>
-            <span id="update-version" aria-live="polite"></span>
+            <span data-i18n="updates">软件更新</span>
+            <p id="update-version" role="status"></p>
             <p data-i18n="learningUseOnly">本软件仅供日语学习使用。</p>
           </div>
           <div class="settings-actions">

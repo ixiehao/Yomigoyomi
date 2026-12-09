@@ -99,6 +99,15 @@ enum VoiceVox {
         return try speakingVoices(from: await send(request))
     }
 
+    static func version() async throws -> String {
+        let data = try await send(URLRequest(url: endpoint("version"), timeoutInterval: 3))
+        let version = try JSONDecoder().decode(String.self, from: data)
+        guard version.utf8.count <= 64, version.rangeOfCharacter(from: .controlCharacters) == nil else {
+            throw URLError(.cannotParseResponse)
+        }
+        return version
+    }
+
     static func speakingVoices(from data: Data) throws -> [[String: String]] {
         let speakers = try JSONDecoder().decode([Speaker].self, from: data)
         return speakers.flatMap { speaker in

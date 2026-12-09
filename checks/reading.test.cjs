@@ -58,6 +58,9 @@ const locales = JSON.parse(fs.readFileSync("Resources/localizations.json", "utf8
 for (const strings of Object.values(locales)) {
   assert.deepEqual(Object.keys(strings).sort(), Object.keys(locales.en).sort());
   assert(Object.values(strings).every(value => value.length > 0));
+  for (const [key, value] of Object.entries(strings)) {
+    assert.deepEqual((value.match(/\{\d+\}/g) ?? []).sort(), (locales.en[key].match(/\{\d+\}/g) ?? []).sort(), key);
+  }
 }
 assert.equal(Reading.monthDays(2026, 11, 1).slice(0, 3).join(), ",2026-12-01,2026-12-02");
 assert.equal(Reading.monthDays(2026, 11, 0).slice(0, 3).join(), ",,2026-12-01");

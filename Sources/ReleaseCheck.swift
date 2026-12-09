@@ -1,7 +1,16 @@
 import Foundation
 
 struct ReleaseCheck {
-    static let defaultRepository = "ixiehao/Yomigoyomi"
+    static let repository = "ixiehao/Yomigoyomi"
+    static let projectURL = URL(string: "https://github.com/\(repository)")!
+    static let latestURL = projectURL.appending(path: "releases/latest")
+    private static let apiURL = URL(string: "https://api.github.com/repos/\(repository)/releases/latest")!
+
+    static func website(for locale: String) -> URL {
+        let base = URL(string: "https://ixiehao.github.io/Yomigoyomi/")!
+        let routes = ["zh-Hans": "zh-hans", "zh-Hant": "zh-hant", "ja": "ja"]
+        return routes[locale].map { base.appending(path: $0, directoryHint: .isDirectory) } ?? base
+    }
 
     private final class NoRedirects: NSObject, URLSessionTaskDelegate {
         func urlSession(_ session: URLSession, task: URLSessionTask, willPerformHTTPRedirection response: HTTPURLResponse,
@@ -10,36 +19,28 @@ struct ReleaseCheck {
         }
     }
 
-    static func normalizedRepository(_ input: String) -> String? {
-        let value = input.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard value.wholeMatch(of: /[A-Za-z0-9][A-Za-z0-9-]{0,38}\/[A-Za-z0-9_.-]{1,100}/) != nil,
-              !value.hasSuffix("/."), !value.hasSuffix("/..") else { return nil }
-        return value
-    }
-
-    static func latest(repository: String, current: String) async -> [String: String] {
-        guard let repo = normalizedRepository(repository),
-              let latest = URL(string: "https://github.com/\(repo)/releases/latest"),
-              let api = URL(string: "https://api.github.com/repos/\(repo)/releases/latest") else {
-            return ["key": "updateMissing"]
-        }
+    static func latest(current: String, load: ((URLRequest) async throws -> (Data, URLResponse))? = nil) async -> [String: String] {
+        guard version(current) != nil else { return ["key": "updateError"] }
         let config = URLSessionConfiguration.ephemeral
         config.timeoutIntervalForRequest = 8
         config.timeoutIntervalForResource = 12
         config.httpShouldSetCookies = false
+        config.urlCredentialStorage = nil
+        config.urlCache = nil
         let session = URLSession(configuration: config, delegate: NoRedirects(), delegateQueue: nil)
         defer { session.finishTasksAndInvalidate() }
+        let fetch = load ?? { request in try await session.data(for: request) }
 
-        var head = URLRequest(url: latest)
+        var head = URLRequest(url: latestURL)
         head.httpMethod = "HEAD"
         head.setValue("Yomigoyomi/\(current)", forHTTPHeaderField: "User-Agent")
         do {
-            let (_, response) = try await session.data(for: head)
+            let (_, response) = try await fetch(head)
             if let http = response as? HTTPURLResponse {
                 if let limited = rateLimit(http) { return limited }
                 if (300..<400).contains(http.statusCode), let location = http.value(forHTTPHeaderField: "Location"),
-                   let target = URL(string: location, relativeTo: latest)?.absoluteURL,
-                   let tag = releaseTag(target, repository: repo) {
+                   let target = URL(string: location, relativeTo: latestURL)?.absoluteURL,
+                   let tag = releaseTag(target) {
                     return classify(tag: tag, url: target, current: current)
                 }
             }
@@ -47,11 +48,11 @@ struct ReleaseCheck {
             if Task.isCancelled { return ["key": "updateError"] }
         }
 
-        var request = URLRequest(url: api)
+        var request = URLRequest(url: apiURL)
         request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
         request.setValue("Yomigoyomi/\(current)", forHTTPHeaderField: "User-Agent")
         do {
-            let (data, response) = try await session.data(for: request)
+            let (data, response) = try await fetch(request)
             guard let http = response as? HTTPURLResponse else { return ["key": "updateError"] }
             if let limited = rateLimit(http) { return limited }
             if http.statusCode == 404 { return ["key": "updateNone"] }
@@ -60,21 +61,23 @@ struct ReleaseCheck {
                   release["draft"] as? Bool == false, release["prerelease"] as? Bool == false,
                   let tag = release["tag_name"] as? String,
                   let link = release["html_url"] as? String, let url = URL(string: link),
-                  releaseTag(url, repository: repo) == tag else {
+                  releaseTag(url) == tag else {
                 return ["key": "updateError"]
             }
             return classify(tag: tag, url: url, current: current)
+        } catch let error as URLError where error.code == .notConnectedToInternet || error.code == .networkConnectionLost {
+            return ["key": "updateOffline"]
         } catch {
             return ["key": "updateError"]
         }
     }
 
-    static func releaseTag(_ url: URL, repository: String) -> String? {
+    static func releaseTag(_ url: URL) -> String? {
         let parts = url.pathComponents
         let repo = repository.split(separator: "/")
         guard url.scheme == "https", url.host?.lowercased() == "github.com",
               url.user == nil, url.password == nil, url.port == nil, url.query == nil, url.fragment == nil,
-              repo.count == 2, parts.count == 6,
+              parts.count == 6,
               parts[1].lowercased() == repo[0].lowercased(), parts[2].lowercased() == repo[1].lowercased(),
               parts[3] == "releases", parts[4] == "tag", version(parts[5]) != nil else { return nil }
         return parts[5]
@@ -93,10 +96,16 @@ struct ReleaseCheck {
             (http.value(forHTTPHeaderField: "X-RateLimit-Remaining") == "0" ||
              http.value(forHTTPHeaderField: "Retry-After") != nil)) else { return nil }
         let now = Date().timeIntervalSince1970
-        let delay = http.value(forHTTPHeaderField: "Retry-After").flatMap(Double.init)
+        let retry = http.value(forHTTPHeaderField: "Retry-After")
+        let dateFormat = DateFormatter()
+        dateFormat.locale = Locale(identifier: "en_US_POSIX")
+        dateFormat.dateFormat = "EEE, dd MMM yyyy HH:mm:ss zzz"
+        let retryAt = retry.flatMap { value in
+            Double(value).map { now + $0 } ?? dateFormat.date(from: value)?.timeIntervalSince1970
+        }
         let reset = http.value(forHTTPHeaderField: "X-RateLimit-Reset").flatMap(Double.init)
-        let expires = [now + 60, delay.map { now + $0 }, reset].compactMap { $0 }.max() ?? now + 60
-        return ["key": "updateError", "retryAt": String(min(expires, now + 86400))]
+        let expires = [retryAt, reset].compactMap { $0 }.filter { $0.isFinite && $0 > now }.max() ?? now + 60
+        return ["key": "updateRateLimited", "retryAt": String(expires)]
     }
 
     private static func version(_ value: String) -> [Int]? {

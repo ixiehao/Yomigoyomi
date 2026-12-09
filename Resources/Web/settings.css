@@ -34,6 +34,16 @@
   opacity: 1;
 }
 #update-version { color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; }
+#update-banner:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  margin-block: 0 18px;
+}
+#update-banner-message { color: var(--ink); }
+#update-banner a { color: var(--ink); text-decoration: none; }
 
 @media (max-width: 600px) {
   .settings-row { grid-template-columns: minmax(0, 1fr); gap: 8px; }
