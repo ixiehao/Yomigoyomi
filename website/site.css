@@ -176,29 +176,57 @@ h2 { font: 600 clamp(1.8rem, 3.6vw, 2.85rem)/1.12 var(--display); letter-spacing
 #monthly-library { padding-block: 3rem 3.5rem; }
 .monthly-issues {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-  gap: .75rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+  gap: 1.4rem;
   padding: 0;
   margin: 0;
   list-style: none;
 }
+.monthly-issues li { max-width: 15rem; }
 .monthly-issues a {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  min-height: 5rem;
-  padding: 1rem 1.15rem;
-  border: 1px solid var(--line);
-  border-radius: .7rem;
-  background: var(--paper);
+  flex-direction: column;
+  align-items: stretch;
+  gap: .65rem;
   color: var(--ink);
   text-decoration: none;
 }
-.monthly-issues a:hover { border-color: #aac2e1; background: #f3f7fc; }
-.monthly-issues strong, .monthly-issues small { display: block; }
-.monthly-issues small { color: var(--muted); }
-.monthly-action { color: var(--accent); font-size: .9rem; font-weight: 700; text-align: end; }
+.issue-cover {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: 17rem;
+  overflow: hidden;
+  padding: 1.15rem;
+  border: 1px solid #c6d6e7;
+  background: #e7eff6;
+  box-shadow: 0 .5rem 1.25rem #203c5c16;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.issue-cover::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 12rem;
+  aspect-ratio: 1;
+  right: -3.8rem;
+  bottom: -3.7rem;
+  border: 1.4rem solid #c9dce9;
+  border-radius: 50%;
+  background: #d5e5ec;
+}
+.monthly-issues li:nth-child(3n+2) .issue-cover { background: #f5eddf; border-color: #e7d8bf; }
+.monthly-issues li:nth-child(3n+3) .issue-cover { background: #ebf1e8; border-color: #d7e3d0; }
+.monthly-issues a:hover .issue-cover { transform: translateY(-3px); box-shadow: 0 .8rem 1.6rem #203c5c24; }
+.issue-brand { font-size: .67rem; letter-spacing: .04em; font-weight: 700; }
+.issue-number { margin-top: 1.45rem; color: #476b8b; font: 400 3.3rem/1 var(--display); }
+.issue-title { margin-top: .65rem; font: 600 1.65rem/1.25 var(--display); letter-spacing: .04em; }
+.issue-year { margin-top: auto; padding-top: 1rem; font-size: .75rem; font-weight: 700; letter-spacing: .12em; }
+.issue-info strong, .issue-info small { display: block; }
+.issue-info small { color: var(--muted); }
+.monthly-action { color: var(--accent); font-size: .88rem; font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { .issue-cover { transition: none; } }
 
 .faq { padding-bottom: 3.65rem; }
 .faq h2 { margin-bottom: .8rem; }

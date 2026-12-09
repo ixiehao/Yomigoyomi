@@ -1,8 +1,8 @@
 {
-  "version": "0.1.20",
+  "version": "0.1.21",
   "minimumMacOS": "14",
   "installers": {
-    "AppleSilicon": 8229205,
-    "Intel": 8279225
+    "AppleSilicon": 9784040,
+    "Intel": 9838315
   }
 }

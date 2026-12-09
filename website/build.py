@@ -127,8 +127,15 @@ def build(output):
             label = f"{month_name[month]} {year}" if lang == "en" else f"{year} 年 {month} 月"
             monthly_links.append(
                 f'<li><a href="{prefix}library/{filename}" download>'
-                f'<span><strong>{escape(label)}</strong><small>{count} {escape(copy["monthlyCount"])}</small></span>'
-                f'<span class="monthly-action">{escape(copy["monthlyDownload"])} <span aria-hidden="true">↓</span></span>'
+                f'<span class="issue-cover">'
+                f'<span class="issue-brand">読みごよみ <span aria-hidden="true">·</span> Yomigoyomi</span>'
+                f'<span class="issue-number" aria-hidden="true">{month:02}</span>'
+                f'<span class="issue-title">日本語の<br>時間</span>'
+                f'<span class="issue-year">{year} <span aria-hidden="true">/</span> {month:02}</span>'
+                f'</span>'
+                f'<span class="issue-info"><strong>{escape(label)}</strong>'
+                f'<small>{count} {escape(copy["monthlyCount"])}</small></span>'
+                f'<span class="monthly-action">{escape(copy["monthlyDownload"])} <span aria-hidden="true">↗</span></span>'
                 f'</a></li>'
             )
         page.update(
