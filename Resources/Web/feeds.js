@@ -1,6 +1,12 @@
 (() => {
   "use strict";
   const $ = id => document.getElementById(id);
+  const recommended = [
+    { title: "NHK NEWS", description: "feedPresetNHK", url: "https://news.web.nhk/n-data/conf/na/rss/cat0.xml",
+      aliases: ["https://www3.nhk.or.jp/rss/news/cat0.xml", "https://www.nhk.or.jp/rss/news/cat0.xml"] },
+    { title: "ITmedia NEWS", description: "feedPresetITmedia", url: "https://rss.itmedia.co.jp/rss/2.0/news_bursts.xml" },
+    { title: "GIGAZINE", description: "feedPresetGigazine", url: "https://gigazine.net/news/rss_atom/" },
+  ];
   let feeds = [];
   let options;
   let address = "";
@@ -14,11 +20,16 @@
     options = config;
     const { t, escape, articleIDs } = options;
     if (!feeds.some(feed => feed.url === address)) address = feeds[0]?.url ?? "";
+    $("feed-recommended").innerHTML = recommended.map((preset, index) => {
+      const subscribed = feeds.some(feed => feed.url === preset.url || preset.aliases?.includes(feed.url));
+      return `<li><div><strong>${escape(preset.title)}</strong><p>${escape(t(preset.description))}</p></div>
+        <button class="review-button" type="button" data-feed-preset="${index}"${fetching || subscribed ? " disabled" : ""}>${escape(t(subscribed ? "feedSubscribed" : "feedAdd"))}</button></li>`;
+    }).join("");
     $("feed-controls").hidden = !feeds.length;
     $("feed-select").innerHTML = feeds.map(feed =>
       `<option value="${escape(feed.url)}">${escape(feed.title)}</option>`).join("");
     $("feed-select").value = address;
-    $("feed-status").textContent = status ? t(status) : loaded === address && address ? (entries.length ? "" : t("feedEmpty")) : t("feedHint");
+    $("feed-status").textContent = status ? t(status) : loaded === address && address ? (entries.length ? "" : t("feedEmpty")) : t(feeds.length ? "feedHint" : "feedStartHint");
     for (const id of ["feed-add", "feed-refresh", "feed-remove", "feed-select"]) $(id).disabled = fetching;
     $("feed-entries").innerHTML = (loaded === address ? entries : []).map(entry => {
       const saved = articleIDs.has(entry.id);
@@ -61,6 +72,12 @@
   $("feed-add-form").addEventListener("submit", event => {
     event.preventDefault();
     if (!fetching) options.send("addFeed", { url: $("feed-url").value.trim() });
+  });
+  $("feed-recommended").addEventListener("click", event => {
+    const button = event.target.closest("[data-feed-preset]");
+    if (!button || button.disabled || fetching) return;
+    const preset = recommended[Number(button.dataset.feedPreset)];
+    if (preset) options.send("addFeed", { url: preset.url });
   });
   $("feed-select").addEventListener("change", event => { address = event.target.value; status = ""; render(options); });
   $("feed-refresh").addEventListener("click", () => { if (address && !fetching) options.send("refreshFeed", { url: address }); });

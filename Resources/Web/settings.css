@@ -1,18 +1,20 @@
-#settings-title { margin-block-end: 20px; }
-.settings-card { margin-block-start: 14px; padding: 3px 18px; }
+#settings-title { margin: 0 0 18px; }
+.settings-card { margin: 0; padding: 4px clamp(14px, 2.5vw, 20px); }
+.settings-card + .settings-card { margin-block-start: 14px; }
 .settings-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 44%);
   align-items: center;
   gap: 12px 22px;
-  min-height: 56px;
+  min-block-size: calc(var(--control-height) + 20px);
   padding-block: 10px;
 }
-.settings-row > :first-child { font-weight: 550; overflow-wrap: anywhere; }
-.settings-row p { max-width: none; font-weight: 400; line-height: 1.45; }
+.settings-row > :first-child { font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+.settings-row p { max-width: none; font-weight: 400; line-height: 1.5; }
+.settings-row > .form-field { inline-size: 100%; }
 
 .settings-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; min-width: 0; }
-.settings-voice-controls { display: grid; grid-template-columns: minmax(0, 1fr) max-content; }
+.settings-voice-controls { display: grid; grid-template-columns: minmax(0, 1fr) max-content; align-items: center; }
 #settings-page :is(a, button).review-button { text-decoration: none; font-weight: 550; color: var(--ink); }
 .settings-link {
   display: inline-block;
@@ -46,6 +48,6 @@
 #update-banner a { color: var(--ink); text-decoration: none; }
 
 @media (max-width: 600px) {
-  .settings-row { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .settings-row { grid-template-columns: minmax(0, 1fr); gap: 8px; padding-block: 12px; }
   .settings-actions { justify-content: flex-start; }
 }

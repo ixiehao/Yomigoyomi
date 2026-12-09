@@ -31,15 +31,17 @@ swift -module-cache-path "$build/module-cache" scripts/render-icon.swift "$icons
 cp "$icons/Logo.png" "$app/Contents/Resources/Web/Logo.png"
 cp "$icons/Yomigoyomi.icns" "$app/Contents/Resources/Yomigoyomi.icns"
 cp Resources/Info.plist "$app/Contents/Info.plist"
-cp Resources/Tabler-LICENSE.txt Resources/ReShoka-NOTICE.txt Resources/articles.json Resources/classics.json Resources/songs.json Resources/localizations.json Resources/translations.json Resources/specialty-translations.json Resources/JMdict-readings.sqlite Resources/JMdict-LICENSE.html Resources/JMdict-DOCUMENTATION.html LICENSE docs/content.md docs/dictionary.md "$app/Contents/Resources/"
-cp Resources/song-translations.json Resources/word-glosses.sqlite Resources/word-glosses-NOTICE.txt "$app/Contents/Resources/"
+node scripts/prepare-content.cjs "$app/Contents/Resources"
+cp Resources/Tabler-LICENSE.txt Resources/ReShoka-NOTICE.txt Resources/localizations.json Resources/JMdict-readings.sqlite Resources/JMdict-LICENSE.html Resources/JMdict-DOCUMENTATION.html LICENSE docs/content.md docs/dictionary.md "$app/Contents/Resources/"
+cp Resources/word-glosses.sqlite Resources/word-glosses-NOTICE.txt "$app/Contents/Resources/"
+ditto Resources/Translation "$app/Contents/Resources/Translation"
 ditto Resources/Web "$app/Contents/Resources/Web"
 sdk="$(xcrun --sdk macosx --show-sdk-path)"
 version="$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' Resources/Info.plist)"
 symbols="$build/symbols/$version-$architecture"
 mkdir -p "$stage/symbols" "$symbols"
 swiftc -module-cache-path "$build/module-cache" -enable-bare-slash-regex -parse-as-library -O -g \
-  -target "$arch-apple-macos14.0" -sdk "$sdk" Sources/*.swift -lsqlite3 -o "$app/Contents/MacOS/Yomigoyomi"
+  -target "$arch-apple-macos14.0" -sdk "$sdk" Sources/*.swift -lsqlite3 -lz -o "$app/Contents/MacOS/Yomigoyomi"
 swiftc -module-cache-path "$build/module-cache" -parse-as-library -O -g \
   -target "$arch-apple-macos14.0" -sdk "$sdk" Tools/SpeechWorker.swift Sources/VoiceVox.swift Sources/SingingScore.swift -o "$app/Contents/Helpers/YomigoyomiSpeech"
 for binary in MacOS/Yomigoyomi Helpers/YomigoyomiSpeech; do

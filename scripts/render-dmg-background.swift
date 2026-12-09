@@ -37,7 +37,7 @@ NSGradient(starting: color(0.99, 0.84, 0.68, 0.38), ending: color(0.99, 0.84, 0.
 
 let ink = color(0.16, 0.21, 0.28)
 let muted = color(0.29, 0.33, 0.38)
-label("よみごよみ", y: 307, size: 29, weight: .semibold, ink: ink)
+label("読みごよみ", y: 307, size: 29, weight: .semibold, ink: ink)
 label("\(platform) · macOS 14+", y: 283, size: 12, ink: muted)
 
 let arrow = NSBezierPath()

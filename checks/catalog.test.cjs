@@ -10,6 +10,8 @@ const originals = load("articles");
 const classics = load("classics");
 const songs = load("songs");
 const songTranslations = load("song-translations");
+const { bundledContent, checkTranslations } = require("../scripts/prepare-content.cjs");
+const articleTranslations = { ...load("translations"), ...load("specialty-translations") };
 const locales = Object.keys(load("localizations"));
 const catalog = [...originals, ...classics, ...songs];
 assert.equal(new Set(catalog.map(item => item.id)).size, catalog.length);
@@ -33,30 +35,36 @@ assert(songs.length >= 12);
 assert.equal(new Set(songs.map(song => Reading.plainText(song.title).normalize("NFKC"))).size, songs.length);
 const addedShoka = songs.filter(song => song.id.startsWith("song-shoka-"));
 assert.equal(addedShoka.length, 13);
-assert.deepEqual(Object.keys(songTranslations).sort(), songs.filter(song => !addedShoka.includes(song)).map(song => song.id).sort());
+const starter = bundledContent();
+assert.equal(starter.articles.length, 5);
+checkTranslations(originals, articleTranslations);
+checkTranslations(songs, songTranslations, "\n");
+
+const monthlyFiles = fs.readdirSync("library").filter(name => /^Yomigoyomi-Library-20\d{2}-(0[1-9]|1[0-2])\.json$/u.test(name));
+assert(monthlyFiles.length > 0, "monthly catalog is empty");
+for (const file of monthlyFiles) {
+  const issue = JSON.parse(fs.readFileSync(`library/${file}`, "utf8"));
+  assert.equal(issue.format, "yomigoyomi-monthly");
+  assert.equal(issue.version, 1);
+  assert.equal(`Yomigoyomi-Library-${issue.issue}.json`, file);
+  assert(Number.isInteger(issue.revision) && issue.revision >= 1);
+  assert(issue.articles.length >= 1 && issue.articles.length <= 120);
+  const issues = new Set(issue.articles.map(article => article.id));
+  assert.equal(issues.size, issue.articles.length);
+  assert(starter.articles.every(article => !issues.has(article.id)));
+  checkTranslations(issue.articles, Object.fromEntries(issue.articles.map(article => [article.id, article.passageTranslation])));
+}
+
 for (const song of songs) {
   const score = ReaderSongs.scoreFor(song);
   assert(score, song.id);
   assert.equal(new URL(song.sourceURL).protocol, "https:");
   assert.equal(new URL(score.scoreURL).protocol, "https:");
   assert(song.paragraphs.flat().every(line => Reading.plainText(line).length > 0));
-  const translation = songTranslations[song.id];
   if (addedShoka.includes(song)) {
     assert.equal(new URL(song.sourceURL).hostname, "tmdlang.github.io", song.id);
     assert.equal(song.scoreLicense.name, "MIT", song.id);
     assert.equal(new URL(song.scoreLicense.url).pathname, "/TMDLang/reshoka", song.id);
-    assert.equal(translation, undefined, song.id);
-    continue;
-  }
-  assert.deepEqual(translation.source, song.paragraphs.map(verse => verse.map(Reading.plainText).join("\n").trim()), song.id);
-  for (const locale of locales) {
-    const verses = translation[locale];
-    assert.equal(verses.length, song.paragraphs.length, `${song.id} ${locale}`);
-    for (const [index, stanza] of verses.entries()) {
-      const lines = stanza.split("\n");
-      assert.equal(lines.length, song.paragraphs[index].length, `${song.id} ${locale}`);
-      assert(lines.every(line => line.trim() && !line.includes("\uFFFD")));
-    }
   }
 }
 const sample = songs[0];
@@ -67,4 +75,4 @@ const partial = Reading.replaceRubyRange("回転数《かいてんすう》", { 
 assert.equal(partial, "〔回転｜かいてん〕〔数｜すう〕");
 assert.equal(Reading.spokenText(partial), "かいてんすう");
 
-console.log(`Catalog passed: ${classics.length} source-verified excerpts and ${songs.length} synchronized songs.`);
+console.log(`Catalog passed: ${classics.length} source-verified excerpts and ${songs.length} synchronized songs. Offline translations verified for the starter readings, bundled songs, and ${monthlyFiles.length} monthly issues.`);

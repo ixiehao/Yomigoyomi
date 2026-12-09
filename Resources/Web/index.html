@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file: data:">
-  <title>よみごよみ</title>
+  <title>読みごよみ</title>
   <link rel="stylesheet" href="reader.css">
   <link rel="stylesheet" href="translation.css">
   <link rel="stylesheet" href="library.css">
@@ -14,7 +14,7 @@
   <script defer src="library.js"></script>
   <script defer src="feeds.js"></script>
   <script defer src="songs.js"></script>
-  <script defer src="pop-songs.js"></script>
+  <script defer src="midi-lyrics.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -22,7 +22,7 @@
     <div class="header-inner">
       <div class="brand">
         <img src="Logo.png" alt="">
-        <div><div class="brand-name" lang="ja">よみごよみ</div><div class="brand-subtitle" data-i18n="subtitle">日语每日一读</div></div>
+        <div><div class="brand-name" lang="ja">読みごよみ</div><div class="brand-subtitle" data-i18n="subtitle">日语每日一读</div></div>
       </div>
       <nav data-i18n-label="nav">
         <button id="today-tab" class="tab" type="button" aria-current="page"><span data-i18n="today">今日阅读</span></button>
@@ -157,6 +157,7 @@
         <h1 id="library-title" class="chinese-title" data-i18n="library">文库</h1>
         <div class="action-row">
           <button id="open-feeds" class="review-button" type="button" data-i18n="feedSubscriptions"></button>
+          <button id="import-monthly" class="review-button" type="button" data-i18n="importMonthly">导入月刊…</button>
           <button id="new-article" class="review-button" type="button"><span data-i18n="newArticle">新建文章</span></button>
           <button id="import-file" class="primary" type="button"><svg class="button-glyph" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5l0 14"/><path d="M5 12l14 0"/></svg><span data-i18n="importArticles">导入文章</span></button>
         </div>
@@ -176,7 +177,7 @@
             <span data-i18n="categoryPicker"></span>
             <button id="new-category" class="icon-button" type="button" data-i18n-label="newCategory" data-i18n-title="newCategory"><img class="icon" src="icons/plus.svg" alt=""></button>
           </div>
-          <nav id="library-categories" data-i18n-label="programTopics"></nav>
+          <nav id="library-categories" class="category-navigation" data-i18n-label="programTopics"></nav>
         </aside>
         <div class="library-content">
           <div class="library-results-header"><h2 id="library-results-title"></h2><p id="library-results-count"></p></div>
@@ -207,23 +208,33 @@
       <div class="library-heading">
         <h1 id="lyrics-title" class="chinese-title" data-i18n="lyrics">歌词</h1>
         <div class="action-row">
-          <button id="open-pop-songs" class="review-button" type="button" data-i18n="popSongs">流行与动漫</button>
+          <button id="import-midi" class="review-button" type="button" data-i18n="midiImport">导入本机 MIDI…</button>
           <button id="new-lyrics" class="review-button" type="button" data-i18n="newLyrics">添加歌词</button>
           <button id="import-lyrics" class="primary" type="button">
             <img class="icon" src="icons/plus.svg" alt=""><span data-i18n="importLyrics">导入歌词</span>
           </button>
         </div>
       </div>
-      <div class="library-search">
-        <input id="lyrics-query" class="form-field" type="search" maxlength="160" data-i18n-label="lyricsSearch" data-i18n-placeholder="lyricsSearch">
-      </div>
+      <p class="library-intro" data-i18n="lyricsImportHelp"></p>
       <p class="import-status" id="lyrics-import-status" role="status" hidden></p>
-      <section id="midi-shelf" aria-labelledby="midi-shelf-title" hidden>
-        <h2 id="midi-shelf-title" data-i18n="midiShelf">MIDI 跟唱</h2>
-        <ul id="midi-references"></ul>
-      </section>
-      <ul id="lyrics-list" class="article-list"></ul>
-      <p id="lyrics-empty" class="library-empty" hidden></p>
+      <div class="library-layout">
+        <aside class="library-sidebar">
+          <div class="library-sidebar-heading"><span data-i18n="categoryPicker"></span></div>
+          <nav id="lyrics-categories" class="category-navigation" data-i18n-label="categoryPicker"></nav>
+        </aside>
+        <div class="library-content">
+          <div class="library-results-header"><h2 id="lyrics-results-title"></h2><p id="lyrics-results-count"></p></div>
+          <div class="library-search">
+            <input id="lyrics-query" class="form-field" type="search" maxlength="160" data-i18n-label="lyricsSearch" data-i18n-placeholder="lyricsSearch">
+          </div>
+          <section id="midi-shelf" aria-labelledby="midi-shelf-title" hidden>
+            <h3 id="midi-shelf-title" data-i18n="midiShelf">MIDI 跟唱</h3>
+            <ul id="midi-references"></ul>
+          </section>
+          <ul id="lyrics-list" class="article-list"></ul>
+          <p id="lyrics-empty" class="library-empty" hidden></p>
+        </div>
+      </div>
     </section>
     <section id="calendar-page" aria-labelledby="calendar-title" hidden>
       <div class="edition" id="calendar-meta"></div>
@@ -301,6 +312,14 @@
       <div class="settings-card">
         <div class="settings-row">
           <div>
+            <span data-i18n="localTranslationLabel">本地翻译</span>
+            <p id="translation-local-hint" data-i18n="translationLocalHint">文字只在这台 Mac 上处理。</p>
+          </div>
+        </div>
+      </div>
+      <div class="settings-card">
+        <div class="settings-row">
+          <div>
             <span data-i18n="updates">软件更新</span>
             <p id="update-version" role="status"></p>
             <p data-i18n="learningUseOnly">本软件仅供日语学习使用。</p>
@@ -323,6 +342,7 @@
     </section>
   </main>
   <div id="word-menu" class="word-menu" role="menu" data-i18n-label="wordMenu" hidden>
+    <button id="word-copy" type="button" role="menuitem" data-i18n="copy">复制</button>
     <button id="word-speak" type="button" role="menuitem" data-i18n="play">朗读</button>
     <button id="word-add" type="button" role="menuitem"></button>
     <button id="word-edit" type="button" role="menuitem" data-i18n="editRuby">修改假名</button>
@@ -342,6 +362,8 @@
   </dialog>
   <dialog id="feeds-dialog" aria-labelledby="feeds-heading">
     <div class="feeds-header"><h2 id="feeds-heading" data-i18n="feedSubscriptions"></h2><button id="close-feeds" class="icon-button" type="button" data-i18n-label="cancel"><img class="icon" src="icons/x.svg" alt=""></button></div>
+    <h3 id="feed-recommended-heading" data-i18n="feedRecommended">推荐订阅源</h3>
+    <ul id="feed-recommended" aria-labelledby="feed-recommended-heading"></ul>
     <form id="feed-add-form" class="feeds-form">
       <label class="sr-only" for="feed-url" data-i18n="feedURL"></label>
       <input id="feed-url" class="form-field" type="url" required maxlength="4096" data-i18n-placeholder="feedURL">
@@ -370,17 +392,6 @@
         <button id="category-save" class="primary" type="submit" data-i18n="save"></button>
       </div>
     </form>
-  </dialog>
-  <dialog id="pop-songs" aria-labelledby="pop-title">
-    <h2 id="pop-title" data-i18n="popSongs">流行与动漫</h2>
-    <p class="setting-hint" data-i18n="popSourceHint"></p>
-    <input id="pop-search" class="form-field" type="search" maxlength="160" data-i18n-label="lyricsSearch" data-i18n-placeholder="lyricsSearch">
-    <ul id="pop-tracks"></ul>
-    <p id="pop-empty" class="notice" data-i18n="libraryNoMatch" hidden></p>
-    <div class="action-row">
-      <button id="pop-import-midi" class="primary" type="button" data-i18n="midiImport">导入本机 MIDI…</button>
-      <button id="pop-close" class="review-button" type="button" data-i18n="midiDone">完成</button>
-    </div>
   </dialog>
   <dialog id="midi-practice" aria-labelledby="midi-title">
     <h2 id="midi-title"></h2>
@@ -432,7 +443,8 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6l-6 6"/></svg>
       </span>
       <label for="editor-body" id="editor-body-label" data-i18n="articleBody">日文正文</label>
-      <textarea id="editor-body" class="form-textarea" rows="10" maxlength="180000" lang="ja" required></textarea>
+      <p id="editor-lyrics-help" class="settings-help" data-i18n="lyricsEditorHelp" hidden></p>
+      <textarea id="editor-body" aria-describedby="editor-lyrics-help" class="form-textarea" rows="10" maxlength="180000" lang="ja" required></textarea>
       <p id="editor-error" class="notice" role="alert" hidden></p>
       <div class="review-actions">
         <button id="editor-cancel" class="review-button" type="button" data-i18n="cancel">取消</button>

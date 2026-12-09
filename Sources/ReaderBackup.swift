@@ -95,6 +95,32 @@ enum ReaderBackup {
         return entries
     }
 
+    static func monthlyIssue(_ envelope: [String: Any]) throws -> [[String: Any]] {
+        guard envelope["format"] as? String == "yomigoyomi-monthly", envelope["version"] as? Int == 1,
+              let issue = envelope["issue"] as? String, issue.wholeMatch(of: /20[0-9]{2}-(0[1-9]|1[0-2])/) != nil,
+              let revision = envelope["revision"] as? Int, (1...9999).contains(revision),
+              let items = envelope["articles"] as? [[String: Any]], (1...120).contains(items.count) else { throw invalid }
+        return try articles(items).map { item in
+            guard let category = item["category"] as? String, ["classic", "news", "technical"].contains(category),
+                  item["facsimilePage"] == nil, item["song"] == nil,
+                  let paragraphs = item["paragraphs"] as? [[String]],
+                  let translation = item["passageTranslation"] as? [String: Any] else { throw invalid }
+            let source = paragraphs.map {
+                $0.map { Furigana.renderedText($0) }.joined().trimmingCharacters(in: .whitespacesAndNewlines)
+            }
+            guard translation["source"] as? [String] == source,
+                  ["zh-Hans", "zh-Hant", "en", "ja"].allSatisfy({ locale in
+                      guard let values = translation[locale] as? [String], values.count == source.count else { return false }
+                      return values.allSatisfy { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+                  }) else { throw invalid }
+            var entry = item
+            entry.removeValue(forKey: "localRevision")
+            entry["monthlyIssue"] = issue
+            entry["monthlyRevision"] = revision
+            return entry
+        }
+    }
+
     private static func isSourceLink(_ input: String) -> Bool {
         if input.isEmpty { return true }
         guard let parts = URLComponents(string: input) else { return false }

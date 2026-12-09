@@ -1,6 +1,12 @@
 # 文章、语音与素材
 
-首批书目位于 [Resources/articles.json](../Resources/articles.json)，新增文学节选和歌曲分别见 [classics.json](../Resources/classics.json) 和 [songs.json](../Resources/songs.json)。应用在阅读页保留作者、内容类型和对应来源。内置短读约 140–320 个日文字符，适合用几分钟做一轮朗读和复述。首批经典篇章附有浅显日语导读。新增的青空文库节选保留原文。
+首批书目位于 [Resources/articles.json](../Resources/articles.json)，扩充文学节选的原文资料和歌曲分别见 [classics.json](../Resources/classics.json) 和 [songs.json](../Resources/songs.json)。应用在阅读页保留作者、内容类型和对应来源。内置短读约 140–320 个日文字符，适合用几分钟做一轮朗读和复述。首批经典篇章附有浅显日语导读。新增的青空文库节选保留原文。
+
+## 安装包和文章月刊
+
+安装包随附精选经典示例、经典歌曲和对应的简体中文、繁体中文、英语与简明日语译文。扩充文库以独立月刊提供。学习者下载月刊后，在「文库 → 导入月刊」添加，原文、译文、来源和学习记录都保存在本机。升级会保留旧版已入库的文章。
+
+月刊按 `library/Yomigoyomi-Library-YYYY-MM.json` 命名。每篇保留来源、稳定的篇目 ID 和与原文段落对应的完整译文。修订同一期时递增 `revision`，不要改变原有篇目 ID。提交新月刊前检查来源、许可和译文。官网构建会收集并按月份列出文件，文库发布可以独立于应用发布。[2026 年 12 月号](../library/Yomigoyomi-Library-2026-12.json)
 
 ## 青空文库经典
 
@@ -58,7 +64,7 @@ swiftc -enable-bare-slash-regex -parse-as-library Sources/Furigana.swift Tools/A
 
 出版年份及底本链接见上表与单曲来源。随包曲目使用 1923 年或更早的底本，数字转录按相应许可归属。新收录曲目沿用底本的歌词与单声部旋律，将旧字、旧假名和重文号按现代阅读习惯呈现。数字谱参考采用 MIT 许可的 Re:shōka 主旋律转录，许可声明随 App 分发。[Re:shōka 授权](https://github.com/TMDLang/reshoka#專案定位與授權) · [许可声明](../Resources/ReShoka-NOTICE.txt)
 
-前 22 首内置歌曲附よみごよみ撰写的简体中文、繁体中文、英语逐句译文与简明日语，保留底本的分节与分行，供对照理解。译文按歌曲 ID 和当前歌词匹配，随 App 离线提供。0.1.14 新收录的唱歌沿用系统设备端翻译。[歌曲译文](../Resources/song-translations.json)
+内置歌曲均附読みごよみ整理的简体中文、繁体中文、英语逐句译文与简明日语。译文保留曲库使用的分节与分行，按歌曲 ID 和歌词匹配，随 App 离线提供。[歌曲译文](../Resources/song-translations.json)
 
 应用用本机 VOICEVOX 歌声引擎演唱。曲库保存逐音节的歌词、音高和时值，歌声随播放位置高亮，逐句跟唱会插入练习停顿。「听旋律」可独立使用，也能在歌声引擎不可用时继续练习。安装包随附公版原词、旋律与练习标注，歌声在用户的 Mac 上合成。导出或发布音频时遵循相应角色使用条款。[VOICEVOX 演唱接口](https://github.com/VOICEVOX/voicevox_engine#歌声合成)
 
@@ -82,19 +88,9 @@ swiftc -enable-bare-slash-regex -parse-as-library Sources/Furigana.swift Tools/A
 | 梅に鶯 | [尋常小学唱歌（1911）](https://tmdlang.github.io/reshoka/jinjo_shogaku_shoka/grade_2_4102/18_ume_ni_uguisu/) |
 | 夜の梅 | [尋常小学唱歌（1914）](https://tmdlang.github.io/reshoka/jinjo_shogaku_shoka/grade_6_4078/17_yoru_no_ume/) |
 
-## 流行与动漫歌曲来源
+## 本机歌词导入与 MIDI 跟唱
 
-曲目入口链接到正版歌词、出版乐谱与提供歌词显示的 MIDI 商品。MIDI 跟唱读取学习者选取的本机文件，播放伴奏并同步显示歌词。应用包只收录曲名、演唱者和来源链接。雅马哈数字商品限日本地区，使用以提供方条款为准。[雅马哈数据服务条款](https://sheetmusic.jp.yamaha.com/policies/terms-of-service)
-
-| 歌曲 | 正版歌词 | 带歌词的 MIDI | 出版乐谱 |
-| --- | --- | --- | --- |
-| 紅蓮華 · LiSA ·《鬼灭之刃》片头 | [歌ネット](https://www.uta-net.com/song/270036/) | [雅马哈](https://sheetmusic.jp.yamaha.com/products/xc00143788gtapl) | [雅马哈钢琴弹唱谱](https://www.print-gakufu.com/score/detail/500455/) |
-| すずめ feat. 十明 · RADWIMPS ·《铃芽之旅》主题曲 | [歌ネット](https://www.uta-net.com/song/325723/) | [雅马哈](https://sheetmusic.jp.yamaha.com/products/xc00222704gtapl) | [カノン钢琴弹唱谱](https://www.canon-score.com/scores/6047) |
-| 君が好きだと叫びたい · BAAD ·《灌篮高手》片头 | [歌ネット](https://www.uta-net.com/song/6697/) | 待核实当前供货 | [河合出版社电视版谱](https://www.at-elise.com/elise/JPDPKA00172/) |
-| 世界が終るまでは… · WANDS ·《灌篮高手》片尾 | [歌ネット](https://www.uta-net.com/song/7634/) | [雅马哈](https://sheetmusic.jp.yamaha.com/products/xc00284097krk_mid) | [ドレミ楽譜出版社旋律谱](https://www.at-elise.com/elise/JPDPDO03106/) |
-| マリーゴールド · あいみょん | [歌ネット](https://www.uta-net.com/song/251631/) | [雅马哈](https://yamahamusicdata.jp/data/66181) | [全音楽譜出版社旋律谱](https://www.at-elise.com/elise/JPDPZO14135/) |
-
-出版乐谱用于核对词曲与版本。MIDI 跟唱需要带同步歌词的 MIDI。现有的歌声合成入口支持带逐音符假名的 MusicXML。未取得单曲的再分发授权时，学习者根据相应条款使用个人文件。
+「歌词」支持手动录入，以及从 TXT、HTML、PDF 和图片导入。扫描版 PDF 和图片的文字在本机识别。带同步歌词的 MIDI 可通过「导入本机 MIDI」打开，播放伴奏并同步显示歌词。歌声合成支持带逐音符假名的 MusicXML。
 
 ## 新闻短读
 

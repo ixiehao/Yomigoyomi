@@ -1,43 +1,9 @@
 (() => {
   "use strict";
 
-  const tracks = [
-    { title: "紅蓮華", artist: "LiSA", work: "鬼滅の刃", aliases: ["红莲华", "ぐれんげ", "Gurenge", "鬼灭之刃", "Demon Slayer"],
-      lyrics: "https://www.uta-net.com/song/270036/",
-      midi: "https://sheetmusic.jp.yamaha.com/products/xc00143788gtapl", score: "https://www.print-gakufu.com/score/detail/500455/",
-      karaoke: "https://www.karafun.com/karaoke/demon-slayer-kimetsu-no-yaiba/gurenge/" },
-    { title: "すずめ feat. 十明", artist: "RADWIMPS", work: "すずめの戸締まり",
-      aliases: ["铃芽之旅", "鈴芽之旅", "Suzume", "すずめ"], lyrics: "https://www.uta-net.com/song/325723/",
-      midi: "https://sheetmusic.jp.yamaha.com/products/xc00222704gtapl", score: "https://www.canon-score.com/scores/6047",
-      karaoke: "https://www.karafun.fr/karaoke/suzume/suzume/" },
-    { title: "君が好きだと叫びたい", artist: "BAAD", work: "SLAM DUNK · OP",
-      aliases: ["灌篮高手", "灌籃高手", "好想大声说喜欢你", "スラムダンク", "Kimi ga suki da to sakebitai"],
-      lyrics: "https://www.uta-net.com/song/6697/",
-      score: "https://www.at-elise.com/elise/JPDPKA00172/" },
-    { title: "世界が終るまでは…", artist: "WANDS", work: "SLAM DUNK · ED",
-      aliases: ["灌篮高手", "灌籃高手", "直到世界尽头", "スラムダンク", "世界が終わるまでは", "Sekai ga owaru made wa"],
-      lyrics: "https://www.uta-net.com/song/7634/", midi: "https://sheetmusic.jp.yamaha.com/products/xc00284097krk_mid",
-      score: "https://www.at-elise.com/elise/JPDPDO03106/" },
-    { title: "マリーゴールド", artist: "あいみょん", work: "J-POP",
-      aliases: ["金盏花", "金盞花", "Marigold", "Aimyon"], lyrics: "https://www.uta-net.com/song/251631/",
-      midi: "https://yamahamusicdata.jp/data/66181", score: "https://www.at-elise.com/elise/JPDPZO14135/" },
-  ];
   const $ = id => document.getElementById(id);
   const key = text => text.normalize("NFKC").toLowerCase()
     .replaceAll("红", "紅").replaceAll("莲", "蓮").replaceAll("华", "華").replace(/[^\p{L}\p{N}]/gu, "");
-
-  function find(query) {
-    const queryKey = key(query);
-    if (!queryKey) return tracks;
-    return tracks.filter(track => [track.title, track.artist, track.work, ...track.aliases]
-      .some(value => key(value).includes(queryKey) || (key(value).length >= 3 && queryKey.startsWith(key(value)))));
-  }
-
-  function sourceLinks(track, t, escape) {
-    const labels = { lyrics: "popLyrics", midi: "popYamaha", score: "popSheet", karaoke: "popKaraoke" };
-    return Object.entries(labels).filter(([kind]) => track[kind])
-      .map(([kind, label]) => `<a href="${escape(track[kind])}">${escape(t(label))}</a>`).join("");
-  }
 
   function setup({ t, escape, send, stop, renderList, getSpeed }) {
     let entries = [];
@@ -45,19 +11,9 @@
     let practice = null;
     let scoreLine = null;
 
-    function renderSources(query = $("pop-search").value) {
-      const matches = find(query);
-      $("pop-tracks").innerHTML = matches.map(track => `<li>
-        <strong lang="ja">${escape(track.title)}</strong>
-        <small>${escape(track.artist)} · ${escape(track.work)}</small>
-        <div class="pop-links">${sourceLinks(track, t, escape)}</div>
-      </li>`).join("");
-      $("pop-empty").hidden = matches.length > 0;
-    }
-
-    function renderReferences(query) {
+    function renderReferences(query, visible) {
       const search = key(query);
-      const matches = entries.filter(entry => key(entry.title).includes(search));
+      const matches = visible ? entries.filter(entry => key(entry.title).includes(search)) : [];
       $("midi-shelf").hidden = !matches.length;
       $("midi-references").innerHTML = matches.map(entry => `<li>
         <button class="review-button midi-open" type="button" data-midi-open="${escape(entry.id)}">${escape(entry.title)}</button>
@@ -69,7 +25,6 @@
     }
 
     function open(action, id = "", options = {}) {
-      if ($("pop-songs").open) $("pop-songs").close();
       if ($("midi-practice").open) $("midi-practice").close();
       stop();
       practice = { request: ++request, active: -1, position: 0, playing: false };
@@ -173,6 +128,7 @@
         }).join("");
         control("midiRate", { rate: getSpeed() });
         updatePlayback();
+        $("midi-play").focus({ preventScroll: true });
       } else if (event.type === "midiProgress" && practice.lines) {
         practice.position = event.position;
         practice.playing = event.playing;
@@ -180,6 +136,7 @@
       } else if (event.type === "midiError") {
         $("midi-save-alignment").disabled = false;
         $("midi-status").textContent = t(event.key);
+        if (!practice.lines) $("midi-close").focus({ preventScroll: true });
       } else if (event.type === "midiCancelled" || event.type === "midiAlignmentSaved") {
         close();
       }
@@ -211,16 +168,7 @@
       send(paused ? "midiPause" : "midiPlayLine", { request: scoreLine.request, until: scoreLine.end });
     }
 
-    function show(query = "") {
-      $("pop-search").value = query;
-      renderSources();
-      $("pop-songs").showModal();
-    }
-
-    $("open-pop-songs").addEventListener("click", () => show());
-    $("pop-search").addEventListener("input", event => renderSources(event.target.value));
-    $("pop-close").addEventListener("click", () => $("pop-songs").close());
-    $("pop-import-midi").addEventListener("click", () => open("midiImport"));
+    $("import-midi").addEventListener("click", () => open("midiImport"));
     $("midi-close").addEventListener("click", close);
     $("midi-practice").addEventListener("close", () => { if (!$("midi-practice").open) close(); });
     $("midi-play").addEventListener("click", () => {
@@ -272,10 +220,9 @@
     return { receive, renderReferences, close, playScoreLine, pauseScoreLine, stopScoreLine,
       setScoreLineRate: rate => { if (scoreLine) send("midiRate", { request: scoreLine.request, rate }); },
       openScore: (id, title, align = false) =>
-      open("midiOpenScore", id, align ? { title, align } : { title }),
-      refresh: () => { if ($("pop-songs").open) renderSources(); } };
+      open("midiOpenScore", id, align ? { title, align } : { title }) };
   }
 
-  window.ReaderPopSongs = Object.freeze({ find, sourceLinks, setup });
+  window.ReaderMIDILyrics = Object.freeze({ setup });
 })();
 

@@ -3,32 +3,69 @@
 
   const strings = {
     "zh-Hans": {
-      switch: "译文", translation: "译文", easy: "简明日语", original: "日语原文",
-      loading: "正在翻译…", needsDownload: "需要下载系统翻译语言。", download: "下载语言",
-      unavailable: "使用系统翻译需要 macOS 15 或更新版本。",
-      unsupported: "此 Mac 暂不支持翻译成当前界面语言。", tooLarge: "文章太长，无法一次翻译。",
-      error: "暂时无法完成翻译。", retry: "重试",
+      translation: "译文",
+      easy: "简明日语",
+      loading: "正在翻译…",
+      error: "暂时无法完成翻译。",
+      retry: "重试",
+      tooLarge: "文章太长，无法一次翻译。",
+      unsupported: "暂不支持此语言。",
+      sourceBuiltIn: "内置译文",
+      translateLocal: "本地翻译",
+      downloading: "正在下载翻译模型…",
+      downloadFailed: "翻译模型下载失败，请重试。",
+      sourceLocal: "本地机器译文",
+      ready: "可在本机翻译。首次约需下载 75 MB。",
+      sourceMachine: "内置学习译文 · 机器翻译",
     },
     "zh-Hant": {
-      switch: "譯文", translation: "譯文", easy: "簡明日語", original: "日語原文",
-      loading: "正在翻譯⋯", needsDownload: "需要下載系統翻譯語言。", download: "下載語言",
-      unavailable: "使用系統翻譯需要 macOS 15 或更新版本。",
-      unsupported: "此 Mac 暫不支援翻譯成目前的介面語言。", tooLarge: "文章太長，無法一次翻譯。",
-      error: "暫時無法完成翻譯。", retry: "重試",
+      translation: "譯文",
+      easy: "簡明日語",
+      loading: "正在翻譯⋯",
+      error: "暫時無法完成翻譯。",
+      retry: "重試",
+      tooLarge: "文章太長，無法一次翻譯。",
+      unsupported: "暫不支援此語言。",
+      sourceBuiltIn: "內建譯文",
+      translateLocal: "本機翻譯",
+      downloading: "正在下載翻譯模型⋯",
+      downloadFailed: "翻譯模型下載失敗，請重試。",
+      sourceLocal: "本機機器譯文",
+      ready: "可在本機翻譯。首次約需下載 75 MB。",
+      sourceMachine: "內建學習譯文 · 機器翻譯",
     },
-    en: {
-      switch: "Translation", translation: "Translation", easy: "Easy Japanese", original: "Original Japanese",
-      loading: "Translating…", needsDownload: "A system language download is required.", download: "Download languages",
-      unavailable: "System translation requires macOS 15 or later.",
-      unsupported: "This Mac cannot translate into the current interface language.", tooLarge: "This article is too long to translate at once.",
-      error: "Translation is temporarily unavailable.", retry: "Try again",
+    "en": {
+      translation: "Translation",
+      easy: "Easy Japanese",
+      loading: "Translating…",
+      error: "Translation is temporarily unavailable.",
+      retry: "Try Again",
+      tooLarge: "This text is too long to translate at once.",
+      unsupported: "This language is currently unsupported.",
+      sourceBuiltIn: "Built-in translation",
+      translateLocal: "Translate on This Mac",
+      downloading: "Downloading translation models…",
+      downloadFailed: "Couldn’t download the translation models. Try again.",
+      sourceLocal: "On-device machine translation",
+      ready: "Translate on this Mac. The first download is about 38 MB.",
+      sourceMachine: "Built-in machine translation",
     },
-    ja: {
-      switch: "訳文", translation: "訳文", easy: "やさしい日本語", original: "日本語の原文",
-      loading: "翻訳中…", needsDownload: "システムの翻訳言語のダウンロードが必要です。", download: "言語をダウンロード",
-      unavailable: "システム翻訳にはmacOS 15以降が必要です。",
-      unsupported: "このMacでは現在の表示言語に翻訳できません。", tooLarge: "記事が長すぎるため、一度に翻訳できません。",
-      error: "翻訳できませんでした。", retry: "再試行",
+    "ja": {
+      translation: "訳文",
+      easy: "やさしい日本語",
+      loading: "翻訳中…",
+      error: "翻訳できませんでした。",
+      retry: "再試行",
+      tooLarge: "文章が長すぎるため、一度に翻訳できません。",
+      unsupported: "この言語には対応していません。",
+      sourceBuiltIn: "内蔵の訳文",
+      translateLocal: "このMacで英語に翻訳",
+      english: "英訳",
+      downloading: "翻訳モデルをダウンロード中…",
+      downloadFailed: "翻訳モデルをダウンロードできませんでした。もう一度お試しください。",
+      sourceLocal: "ローカル機械翻訳",
+      ready: "このMacで英語に翻訳できます。初回は約 38 MB のダウンロードが必要です。",
+      sourceMachine: "内蔵の機械翻訳",
     },
   };
 
@@ -111,8 +148,9 @@
     const nextInput = article?.paragraphs.map((paragraph) =>
       paragraph.map((sentence) => window.Reading.plainText(sentence)).join(separator).trim()
     ).filter(Boolean) || [];
+    const entry = article?.passageTranslation ?? (Object.hasOwn(catalog, article?.id) ? catalog[article.id] : null);
     const nextKey = enabled && article && nextInput.length
-      ? JSON.stringify([article.id, locale, song, nextInput]) : null;
+      ? JSON.stringify([article.id, locale, song, nextInput, entry?.[locale]]) : null;
 
     if (nextKey !== key) {
       cancel();
@@ -121,36 +159,38 @@
       lyrics = song;
       result = null;
       if (key !== null) {
-        const entry = Object.hasOwn(catalog, article.id) ? catalog[article.id] : null;
         const matching = Array.isArray(entry?.source) && entry.source.length === input.length
           && entry.source.every((paragraph, index) => paragraph === input[index]);
         if (matching && Array.isArray(entry[locale])) {
-          result = { status: "success", paragraphs: entry[locale] };
-        } else if (locale === "ja") {
-          result = { status: "original", paragraphs: input };
+          result = { status: "success", paragraphs: entry[locale], source: entry.machine === true ? "sourceMachine" : "sourceBuiltIn" };
         } else if (cache.has(key)) {
           result = cache.get(key);
         } else {
-          request(false);
+          result = { status: "ready" };
         }
       }
     }
     draw();
   }
 
-  function request(allowDownload) {
-    if (!key) return;
+  function request() {
+    if (!key || pending) return;
     pending = `${session}-${++nextRequest}`;
     result = { status: "loading" };
     draw();
     const paragraphs = lyrics ? input.flatMap(verse => verse.split("\n")) : input;
-    send("translate", { requestID: pending, locale, paragraphs, allowDownload });
+    send("translate", { requestID: pending, locale, paragraphs, lyrics, allowLocal: true });
   }
 
   function receive(event) {
     if (!pending || event.requestID !== pending) return;
+    if (event.status === "downloading" || event.status === "loading") {
+      result = { status: event.status };
+      draw();
+      return;
+    }
     pending = null;
-    const states = ["success", "needsDownload", "unavailable", "unsupported", "tooLarge", "error"];
+    const states = ["success", "downloadFailed", "unsupported", "tooLarge", "error"];
     let status = states.includes(event.status) ? event.status : "error";
     const lengths = lyrics ? input.map(verse => verse.split("\n").length) : input.map(() => 1);
     if (status === "success"
@@ -166,6 +206,7 @@
         index += length;
         return group.join("\n");
       });
+      result.source = "sourceLocal";
       cache.set(key, result);
       if (cache.size > 8) cache.delete(cache.keys().next().value);
     }
@@ -181,8 +222,8 @@
 
   function draw() {
     const words = strings[locale];
-    if (controlLabel) controlLabel.textContent = words.switch;
-    if (control) control.title = words.switch;
+    if (controlLabel) controlLabel.textContent = words.translation;
+    if (control) control.title = words.translation;
     control?.setAttribute("aria-checked", String(enabled));
     if (!panel || !columns) return;
 
@@ -198,32 +239,36 @@
     if (rendered?.panel === panel && rendered.key === key && rendered.result === result) return;
     rendered = { panel, key, result };
     const keepFocus = panel.contains(document.activeElement);
-    panel.lang = locale;
+    const localEnglish = locale === "ja" && result?.source === "sourceLocal";
+    panel.lang = localEnglish ? "en" : locale;
     panel.setAttribute("aria-labelledby", "translation-heading");
-    const caption = result?.status === "original" ? words.original : locale === "ja" ? words.easy : words.translation;
+    const caption = localEnglish ? words.english : locale === "ja" ? words.easy : words.translation;
     const heading = element("h2", "translation-heading", caption);
     heading.id = "translation-heading";
+    heading.lang = locale;
     heading.tabIndex = -1;
     const content = document.createElement("div");
     content.className = "translation-content";
-    if (result?.status === "success" || result?.status === "original") {
+    if (result?.status === "success") {
       for (const paragraph of result.paragraphs) content.append(element("p", "", paragraph));
     } else {
       const state = result?.status || "loading";
       const status = element("p", "translation-status", words[state]);
       status.tabIndex = -1;
       content.append(status);
-      if (state === "needsDownload" || state === "error") {
-        const button = element("button", "review-button translation-action", state === "needsDownload" ? words.download : words.retry);
-        button.type = "button";
-        button.addEventListener("click", () => {
-          request(state === "needsDownload");
-          panel.querySelector(".translation-status")?.focus();
-        });
-        content.append(button);
+      if (state === "ready" || state === "downloadFailed" || state === "error") {
+        const action = element("button", "review-button translation-action", state === "ready" ? words.translateLocal : words.retry);
+        action.type = "button";
+        action.addEventListener("click", request);
+        content.append(action);
       }
     }
     panel.replaceChildren(heading, content);
+    if (result?.source) {
+      const source = element("p", "translation-source", words[result.source]);
+      source.lang = locale;
+      panel.append(source);
+    }
     if (keepFocus) (content.querySelector(".translation-status") || heading).focus();
   }
 

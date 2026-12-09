@@ -15,8 +15,12 @@ Download the Apple silicon or Intel DMG, open it, and drag Yomigoyomi into Appli
 ## Getting started
 
 - **Read and listen.** Pick a reading from the Library, including Aozora Bunko excerpts and short articles. Turn on furigana or translations as needed, use Read aloud or Shadowing, and right-click words to save them for review.
-- **Sing along.** Open Lyrics to practice a classic Japanese song or import your own lyrics and score. Hover over a line to play, pause, or replay it. Connect VOICEVOX in Settings to enable synthesized singing. [VOICEVOX](https://voicevox.hiroshiba.jp/)
+- **Sing along.** Open Lyrics to practice a classic Japanese song, import lyrics from TXT, HTML, PDFs or images, or open a local MIDI with timed lyrics. Hover over a line to play, pause, or replay it. Connect VOICEVOX in Settings to enable synthesized singing. [VOICEVOX](https://voicevox.hiroshiba.jp/)
 - **Import your own readings.** Use **File → Import Articles** to add PDFs, images, text, or HTML. Reading history, saved words, and imported materials are stored on your Mac.
+
+The installer includes a small selection of classic readings. The monthly library is available separately. Choose **Library → Import Monthly Issue** to add an issue and keep its readings and translations on your Mac. [December 2026 issue](library/Yomigoyomi-Library-2026-12.json)
+
+Every bundled reading and song includes an offline translation. For imported text, choose **Translate on This Mac**. The first download is about 38 MB for English or 75 MB for Chinese. Translation runs on your Mac and works offline after setup.
 
 ## Toolbars
 
@@ -34,7 +38,7 @@ Download the Apple silicon or Intel DMG, open it, and drag Yomigoyomi into Appli
 
 ## Build from source
 
-Build with the Xcode command-line tools.
+Build with the Xcode command-line tools and Node.js.
 
 ```sh
 ./scripts/check.sh

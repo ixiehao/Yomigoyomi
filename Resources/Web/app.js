@@ -53,6 +53,7 @@
   let readingItems = [];
   let lyricItems = [];
   let lyricsQuery = "";
+  let lyricsCategory = "all";
   let day = "";
   let ratingDraft = null;
   let article = null;
@@ -128,8 +129,7 @@
 
   function setView(page, itemId = "") {
     stopAudio();
-    popSongs.close();
-    if ($("pop-songs").open) $("pop-songs").close();
+    midiLyrics.close();
     closeMenu();
     if ($("score-search").open) $("score-search").close();
     preview = itemId;
@@ -173,7 +173,7 @@
     percentFormat = new Intl.NumberFormat(dateLocale, { style: "percent" });
     if (Number.isInteger(event.weekStart)) weekStart = (event.weekStart + 6) % 7;
     document.documentElement.lang = locale;
-    document.title = `よみごよみ · ${t("subtitle")}`;
+    document.title = `読みごよみ · ${t("subtitle")}`;
     for (const element of document.querySelectorAll("[data-i18n]")) element.textContent = t(element.dataset.i18n);
     for (const [suffix, attribute] of [["Label", "aria-label"], ["Title", "title"], ["Placeholder", "placeholder"], ["Alt", "alt"]]) {
       const lookup = `i18n${suffix}`;
@@ -369,7 +369,7 @@
     renderSpeed();
     save();
     send("setSpeed", { speed });
-    popSongs.setScoreLineRate(speed);
+    midiLyrics.setScoreLineRate(speed);
   }
 
   function updateRuby() {
@@ -389,7 +389,7 @@
     singing = null;
     melodyFallback = false;
     lyricPlayback = null;
-    popSongs.stopScoreLine();
+    midiLyrics.stopScoreLine();
   }
 
   function lyricsMatchScore(item) {
@@ -415,7 +415,7 @@
         .filter(line => /\p{L}/u.test(Reading.plainText(line))).length - 1;
       if (item.scoreMIDI && /\p{L}/u.test(text) && item.scoreTiming?.lyrics?.[midiIndex] === text) {
         playback.mode = "midi";
-        popSongs.playScoreLine(item.id, midiIndex, text, stage => {
+        midiLyrics.playScoreLine(item.id, midiIndex, text, stage => {
           if (lyricPlayback !== playback) return;
           if (stage === "unavailable") readLyricLine(playback);
           else updateLyricPlayback(stage);
@@ -502,14 +502,8 @@
     museScore.searchParams.set("text", query);
     const entries = available.map(item => `<li><span lang="ja">${escape(Reading.plainText(item.title))}</span>
       <button class="review-button" type="button" data-use-score="${escape(item.id)}">${et("scoreUseBuiltIn")}</button></li>`);
-    const releases = ReaderPopSongs.find(query);
-    for (const release of releases) {
-      entries.push(`<li><span lang="ja">${escape(release.title)}</span>
-        <div class="pop-links">${ReaderPopSongs.sourceLinks(release, t, escape)}</div></li>`);
-    }
     entries.push(`<li><a href="${escape(museScore.href)}">${et("scoreMuseScore")}</a></li>`);
-    $("score-results").innerHTML = `<ul>${entries.join("")}</ul>`
-      + (releases.length ? `<p class="notice">${et("popScoreHint")}</p>` : "");
+    $("score-results").innerHTML = `<ul>${entries.join("")}</ul>`;
     $("score-link-import").disabled = scoreSearch.busy;
     $("score-search-status").textContent = scoreSearch.status ? t(scoreSearch.status) : "";
   }
@@ -656,15 +650,37 @@
   }
 
   function renderLyrics() {
+    const builtIn = lyricItems.filter(item => item.category === "songs");
+    const local = lyricItems.filter(item => item.category !== "songs");
+    const midiMatches = midiLyrics.renderReferences(lyricsQuery, lyricsCategory === "all" || lyricsCategory === "midi");
+    const categories = {
+      all: { label: "lyricsAll", items: lyricItems, count: lyricItems.length + midiMatches.total },
+      builtIn: { label: "lyricsBuiltIn", items: builtIn, count: builtIn.length },
+      local: { label: "lyricsLocal", items: local, count: local.length },
+      midi: { label: "midiShelf", items: [], count: midiMatches.total },
+    };
+    const number = new Intl.NumberFormat(dateLocale);
+    const sidebar = $("lyrics-categories");
+    const focused = sidebar.contains(document.activeElement) ? document.activeElement?.dataset.lyricsCategory : null;
+    sidebar.innerHTML = Object.entries(categories).map(([key, { label, count }]) =>
+      `<div class="category-row"><button type="button" class="category-filter" data-lyrics-category="${key}"${lyricsCategory === key ? ' aria-current="true"' : ""}>
+        <span>${et(label)}</span><span class="library-category-count">${escape(number.format(count))}</span>
+      </button></div>`).join("");
+    if (focused) sidebar.querySelector(`[data-lyrics-category="${focused}"]`)?.focus({ preventScroll: true });
+
+    const selected = categories[lyricsCategory];
     const options = listPresentation();
-    const matches = ReaderLibrary.filter(lyricItems, lyricsQuery, options, Reading.spokenText);
-    const midiMatches = popSongs.renderReferences(lyricsQuery);
-    $("lyrics-count").textContent = t(lyricsQuery ? "lyricsMatches" : "lyricsCount",
-      matches.length + midiMatches.matched, lyricItems.length + midiMatches.total);
+    const matches = ReaderLibrary.filter(selected.items, lyricsQuery, options, Reading.spokenText);
+    const matchCount = matches.length + midiMatches.matched;
+    $("lyrics-count").textContent = t("lyricsCount", number.format(categories.all.count));
+    $("lyrics-results-title").textContent = t(selected.label);
+    $("lyrics-results-count").textContent = t(matchCount === 1 ? "lyricsResultOne" : "lyricsResultCount", number.format(matchCount));
+    $("midi-shelf-title").hidden = lyricsCategory === "midi";
     $("lyrics-list").innerHTML = ReaderLibrary.rows(matches, options, "lyrics",
       item => ReaderSongs.scoreFor(item) ? t("lyricsCanSing") : "");
-    $("lyrics-empty").hidden = matches.length > 0 || midiMatches.matched > 0;
-    $("lyrics-empty").textContent = t(lyricsQuery ? "libraryNoMatch" : "lyricsEmpty");
+    $("lyrics-empty").hidden = matchCount > 0;
+    const empty = lyricsCategory === "midi" ? "lyricsMIDIEmpty" : "lyricsEmpty";
+    $("lyrics-empty").textContent = t(lyricsQuery ? "libraryNoMatch" : empty);
   }
 
   function renderLegacyPDFStatus(item) {
@@ -797,6 +813,7 @@
     $("editor-body").hidden = edited.facsimile;
     $("editor-body").required = !edited.facsimile;
     $("editor-body-label").hidden = edited.facsimile;
+    $("editor-lyrics-help").hidden = !lyrics || edited.facsimile;
     $("editor-category").innerHTML = [...new Set([...ReaderLibrary.categories, "songs"])].map(value =>
       `<option value="${value}">${escape(ReaderLibrary.label(value, t))}</option>`).join("");
     $("editor-category").value = category ?? (item ? ReaderLibrary.getCategory(item) : ReaderLibrary.selected() || "import");
@@ -865,7 +882,7 @@
     if (!reviewWord) {
       const title = et(state.words.length ? "reviewDone" : "wordsEmpty");
       const message = et(state.words.length ? "reviewSchedule" : "wordsHint");
-      $("review-area").innerHTML = `<div class="review-card empty"><h2>${title}</h2><p>${message}</p></div>`;
+      $("review-area").innerHTML = `<div class="review-card empty"><h2 tabindex="-1">${title}</h2><p>${message}</p></div>`;
     } else {
       const word = reviewWord;
       const context = word.context?.trim();
@@ -905,6 +922,26 @@
     const fragment = range.cloneContents();
     for (const reading of fragment.querySelectorAll("rt, rp")) reading.remove();
     return fragment.textContent;
+  }
+
+  function copyReaderSelection(event) {
+    if (!event.clipboardData || event.target?.closest?.("input, textarea, [contenteditable=true]")) return;
+    const selection = window.getSelection();
+    if (!selection?.rangeCount || selection.isCollapsed) return;
+    const range = selection.getRangeAt(0);
+    const host = [$("article-title"), $("article-body")].find(
+      node => node.contains(range.startContainer) && node.contains(range.endContainer)
+    );
+    if (!host) return;
+
+    const fragment = range.cloneContents();
+    for (const element of fragment.querySelectorAll("rt, rp, .reading-note, .lyric-row-actions")) element.remove();
+    for (const line of fragment.querySelectorAll(".lyric-row")) line.append("\n");
+    for (const paragraph of fragment.querySelectorAll("p")) paragraph.append("\n\n");
+    const text = fragment.textContent.replace(/\n{3,}/g, "\n\n").replace(/\n+$/u, "");
+    if (!text) return;
+    event.clipboardData.setData("text/plain", text);
+    event.preventDefault();
   }
 
   function offsetInSentence(sentence, range) {
@@ -952,14 +989,15 @@
     menu.style.top = `${Math.max(8, Math.min(menuEntry.y, innerHeight - menu.offsetHeight - 8))}px`;
   }
 
-  function showWordTranslation(text, canDownload = false) {
+  function showWordTranslation(text, action = "") {
     const row = $("word-translation");
     row.textContent = t("wordTranslation", text);
-    row.disabled = !canDownload;
+    row.dataset.translationAction = action;
+    row.disabled = !action;
     positionWordMenu();
   }
 
-  function translateWord(allowDownload = false) {
+  function translateWord(allowLocal = false) {
     const { card, translationKey } = menuEntry;
     const meaning = card.meaning || wordTranslations.get(translationKey);
     if (meaning) {
@@ -969,22 +1007,28 @@
       const requestID = `word-${Date.now()}-${++nextWordTranslation}`;
       menuEntry.translationRequest = requestID;
       showWordTranslation(t("wordTranslationLoading"));
-      send("translateWord", { requestID, locale, paragraphs: [card.word], reading: card.reading, allowDownload });
+      send("translateWord", { requestID, locale, paragraphs: [card.word], reading: card.reading, allowLocal });
     }
   }
 
   function receiveWordTranslation(event) {
     if (!menuEntry?.translationRequest || event.requestID !== menuEntry.translationRequest) return;
+    if (event.status === "downloading" || event.status === "loading") {
+      showWordTranslation(t(event.status === "downloading" ? "translationDownloading" : "wordTranslationLoading"));
+      return;
+    }
     menuEntry.translationRequest = null;
     const value = event.status === "success" && typeof event.paragraphs?.[0] === "string" ? event.paragraphs[0].trim() : "";
     if (value) {
       menuEntry.card.meaning = value;
       wordTranslations.set(menuEntry.translationKey, value);
       showWordTranslation(value);
-    } else if (event.status === "needsDownload") {
-      showWordTranslation(t("wordTranslationDownload"), true);
+    } else if (event.status === "ready") {
+      showWordTranslation(t("wordTranslationLocal"), "translate");
+    } else if (event.status === "downloadFailed") {
+      showWordTranslation(t("translationDownloadFailed"), "translate");
     } else {
-      showWordTranslation(t(locale === "ja" ? "wordTranslationMissing" : "wordTranslationUnavailable"));
+      showWordTranslation(t("wordTranslationUnavailable"), "translate");
     }
   }
 
@@ -1102,7 +1146,7 @@
       state.translation = false;
       replaceArticles(event.articles ?? []);
       ReaderLibrary.configure(event.categoryChanges ?? []);
-      popSongs.receive(event);
+      midiLyrics.receive(event);
       voices = event.voices ?? [];
       version = event.version ?? "";
       document.body.classList.toggle("native-toolbar", event.nativeToolbar === true);
@@ -1119,7 +1163,6 @@
       syncLanguage(event);
       renderView();
       if (scoreSearch && $("score-search").open) renderScoreSearch();
-      popSongs.refresh();
       if ($("feeds-dialog").open) window.ReaderFeeds?.render(feedUI());
       break;
     case "midiList":
@@ -1128,7 +1171,7 @@
     case "midiProgress":
     case "midiCancelled":
     case "midiAlignmentSaved":
-      popSongs.receive(event);
+      midiLyrics.receive(event);
       break;
     case "palette":
       usePalette(event.palette);
@@ -1314,6 +1357,11 @@
         else showToast(t(event.deleted ? "libraryDeleted" : event.edit ? (event.lyrics ? "lyricsSaved" : "librarySaved") : "rubySaved"));
         break;
       }
+      if (event.lyrics && (event.added || event.moved)) {
+        lyricsCategory = "local";
+        lyricsQuery = "";
+        $("lyrics-query").value = "";
+      }
       renderView();
       importStatus([
         event.added ? t(event.lyrics ? "lyricsImported" : "importSuccess", event.added) : "",
@@ -1331,7 +1379,7 @@
     }
   }
 
-  const popSongs = ReaderPopSongs.setup({ t, escape, send, stop: stopAudio,
+  const midiLyrics = ReaderMIDILyrics.setup({ t, escape, send, stop: stopAudio,
     renderList: () => { if (view === "lyrics") renderLyrics(); }, getSpeed: () => state.speed });
   window.Yomigoyomi = Object.freeze({ receive, parseHTML });
   window.ReaderTranslation?.configure({ send, onChange: enabled => { state.translation = enabled; save(); } });
@@ -1346,6 +1394,12 @@
   $("new-article").addEventListener("click", () => editArticle());
   $("new-lyrics").addEventListener("click", () => editArticle(null, "songs"));
   $("import-lyrics").addEventListener("click", () => send("importLyrics"));
+  $("lyrics-categories").addEventListener("click", event => {
+    const selected = event.target.closest("[data-lyrics-category]")?.dataset.lyricsCategory;
+    if (!selected || selected === lyricsCategory) return;
+    lyricsCategory = selected;
+    renderLyrics();
+  });
   $("lyrics-query").addEventListener("input", event => {
     lyricsQuery = event.target.value.trim();
     renderLyrics();
@@ -1355,6 +1409,7 @@
     $("feeds-dialog").showModal();
     send("listFeeds");
   });
+  $("import-monthly").addEventListener("click", () => send("importMonthly"));
   $("import-library").addEventListener("click", () => send("importLibrary"));
   $("export-library").addEventListener("click", () => send("exportLibrary"));
   $("new-category").addEventListener("click", () => openCategoryEditor());
@@ -1510,11 +1565,11 @@
   $("song-listen").addEventListener("click", playMelody);
   $("listen-score-accompaniment").addEventListener("click", () => {
     const item = activeArticle();
-    if (item?.scoreMIDI) popSongs.openScore(item.id, Reading.plainText(item.title));
+    if (item?.scoreMIDI) midiLyrics.openScore(item.id, Reading.plainText(item.title));
   });
   $("align-score-lyrics").addEventListener("click", () => {
     const item = activeArticle();
-    if (item?.scoreMIDI) popSongs.openScore(item.id, Reading.plainText(item.title), true);
+    if (item?.scoreMIDI) midiLyrics.openScore(item.id, Reading.plainText(item.title), true);
   });
   $("import-song-score").addEventListener("click", () => {
     const item = activeArticle();
@@ -1590,7 +1645,7 @@
     const index = Number(button.closest(".lyric-row").dataset.lyricIndex);
     const pause = button.dataset.lyricAction === "pause";
     if (lyricPlayback?.index === index) {
-      if (lyricPlayback.mode === "midi") popSongs.pauseScoreLine(pause);
+      if (lyricPlayback.mode === "midi") midiLyrics.pauseScoreLine(pause);
       else send(pause ? "pause" : "resume");
     } else if (!pause) {
       playLyricLine(index);
@@ -1598,6 +1653,12 @@
   });
   $("article-body").addEventListener("contextmenu", openMenu);
   $("article-title").addEventListener("contextmenu", event => openMenu(event, true));
+  document.addEventListener("copy", copyReaderSelection);
+  $("word-copy").addEventListener("click", () => {
+    if (!menuEntry) return;
+    send("copyText", { text: menuEntry.card.word });
+    closeMenu();
+  });
   $("word-speak").addEventListener("click", () => {
     if (!menuEntry) return;
     const card = menuEntry.card;
@@ -1617,7 +1678,9 @@
   });
   $("word-edit").addEventListener("click", openRubyEditor);
   $("word-translation").addEventListener("click", () => {
-    if (menuEntry && !$("word-translation").disabled) translateWord(true);
+    if (!menuEntry) return;
+    const action = $("word-translation").dataset.translationAction;
+    if (action === "translate") translateWord(true);
   });
   $("ruby-editor-form").addEventListener("submit", saveRuby);
   $("ruby-edit-cancel").addEventListener("click", () => { $("ruby-editor").close(); });
@@ -1651,6 +1714,9 @@
       save();
     }
     renderWords();
+    const next = reviewRevealed && reviewWord ? '[data-review="again"]'
+      : reviewWord ? '[data-review="reveal"]' : ".review-card h2";
+    $("review-area").querySelector(next)?.focus({ preventScroll: true });
   });
   $("saved-words").addEventListener("click", event => {
     const button = event.target.closest("button");

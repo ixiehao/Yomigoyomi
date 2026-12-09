@@ -53,7 +53,23 @@ struct MIDIPracticeFile: Sendable {
         }
         guard normal.count == trackCount else { throw MIDIPracticeError.format }
         let extendedLyrics = karaoke.filter { !$0.lyrics.isEmpty }
-        let selected = (extendedLyrics.isEmpty ? normal : extendedLyrics).max { $0.lyrics.count < $1.lyrics.count }
+        let ordinaryLyrics = extendedLyrics.isEmpty ? normal : extendedLyrics
+        var selected = ordinaryLyrics.max { $0.lyrics.count < $1.lyrics.count }
+        var isKAR = false
+        if selected?.lyrics.isEmpty != false, normal.contains(where: \.hasKARHeader) {
+            // Karaoke MIDI stores syllables as text events and marks the file with @KMIDI.
+            // Only read those events when the marker is present to avoid treating comments as lyrics.
+            selected = normal.map { track in
+                var candidate = track
+                candidate.lyrics = track.textEvents.filter { event in
+                    let bytes = event.bytes
+                    return !(bytes.count >= 2 && bytes[bytes.startIndex] == 0x40
+                        && (0x41...0x5a).contains(bytes[bytes.index(after: bytes.startIndex)]))
+                }
+                return candidate
+            }.max { $0.lyrics.count < $1.lyrics.count }
+            isKAR = true
+        }
         guard let selected, !selected.lyrics.isEmpty else { throw MIDIPracticeError.lyrics }
 
         let timing = normal.flatMap(\.tempos).enumerated()
@@ -94,7 +110,8 @@ struct MIDIPracticeFile: Sendable {
                     escaped = true
                     continue
                 }
-                if character.isNewline || (isXF && !escaped && "/%<".contains(character)) {
+                if character.isNewline || (isXF && !escaped && "/%<".contains(character))
+                    || (isKAR && "/\\".contains(character)) {
                     finishLine()
                 } else if !character.isASCIIControl {
                     if line.isEmpty { start = seconds }
@@ -119,6 +136,8 @@ private extension Character {
 private struct MIDIEvents {
     var tempos: [(tick: Int, microseconds: Int)] = []
     var lyrics: [(tick: Int, bytes: Data)] = []
+    var textEvents: [(tick: Int, bytes: Data)] = []
+    var hasKARHeader = false
     var isXF = false
     var isJapanese = false
 }
@@ -151,6 +170,12 @@ private func readMIDIEvents(_ stream: inout MIDICursor) throws -> MIDIEvents {
             let length = try stream.variable()
             let range = try stream.consume(length)
             switch event {
+            case 0x01:
+                if length <= 1024, result.textEvents.count < 60_000 {
+                    let text = Data(stream.bytes[range])
+                    if text.starts(with: Array("@KMIDI".utf8)) { result.hasKARHeader = true }
+                    result.textEvents.append((tick, text))
+                }
             case 0x05 where captureLyrics:
                 guard length <= 1024, result.lyrics.count < 60_000 else { throw MIDIPracticeError.lyrics }
                 result.lyrics.append((tick, Data(stream.bytes[range])))

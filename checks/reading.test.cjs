@@ -34,7 +34,24 @@ assert.equal(Reading.spokenText(sample), "てぶくろをかいによみかた")
 const card = { word: "手袋", reading: "てぶくろ", context: "手袋を買いに", meaning: "手套", article: "手袋を買いに" };
 assert(Reading.addWord(restored, card, firstDay));
 assert(!Reading.addWord(restored, card, firstDay));
+assert(!Reading.addWord(restored, { ...card, reading: "テブクロ" }, firstDay));
+assert(!Reading.addWord(restored, { ...card, reading: "ﾃﾌﾞｸﾛ" }, firstDay));
+const olderCards = Reading.restore({ version: 1, words: [
+  { ...card, reading: "てぶくろ", level: 3, due: "2027-01-08" },
+  { ...card, reading: "テブクロ", level: 1, due: "2026-12-10" },
+] });
+assert.equal(olderCards.words.length, 2);
+assert(!Reading.addWord(olderCards, { ...card, reading: "ﾃﾌﾞｸﾛ" }, firstDay));
+assert.deepEqual(olderCards.words.map(({ reading, level, due }) => ({ reading, level, due })), [
+  { reading: "てぶくろ", level: 3, due: "2027-01-08" },
+  { reading: "テブクロ", level: 1, due: "2026-12-10" },
+]);
+assert(Reading.addWord(restored, { ...card, reading: "べつ" }, firstDay));
+restored.words.shift();
 assert.equal(Reading.dueWords(restored, firstDay).length, 1);
+const beforeInvalidReview = { ...restored.words[0] };
+Reading.review(restored.words[0], "unknown", firstDay);
+assert.deepEqual(restored.words[0], beforeInvalidReview);
 Reading.review(restored.words[0], "again", firstDay);
 assert.equal(Reading.dueWords(restored, firstDay).length, 1);
 Reading.review(restored.words[0], "good", firstDay);

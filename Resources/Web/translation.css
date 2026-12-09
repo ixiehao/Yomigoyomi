@@ -48,7 +48,14 @@
   color: var(--muted);
 }
 
+.translation-source {
+  margin: 0.85rem 0 0;
+  font: 500 0.75rem/1.4 var(--ui);
+  color: var(--muted);
+}
+
 .translation-action {
+  margin-top: 0.7rem;
   white-space: normal;
   max-width: 100%;
 }

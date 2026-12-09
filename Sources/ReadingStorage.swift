@@ -345,7 +345,7 @@ final class ReadingStorage {
             """, [id, name, hidden ? "1" : "0"])
     }
 
-    func merge(_ entries: [[String: Any]], categoryChanges: [[String: Any]] = []) throws -> Int {
+    func merge(_ entries: [[String: Any]], categoryChanges: [[String: Any]] = [], monthly: Bool = false) throws -> Int {
         var added = 0
         try run("BEGIN IMMEDIATE")
         do {
@@ -361,11 +361,23 @@ final class ReadingStorage {
                     INSERT INTO articles(id, category, rank, payload, customized)
                     VALUES (?, ?, (SELECT MAX(COALESCE(MAX(rank), 0) + 1, 10000) FROM articles), ?, CAST(? AS INTEGER))
                     ON CONFLICT(id) DO UPDATE SET hidden=0, payload=excluded.payload, customized=excluded.customized
-                    WHERE articles.hidden=1 OR (
-                        articles.category != 'import' AND articles.category=excluded.category
-                        AND articles.customized=0 AND excluded.customized=1
+                    WHERE (
+                        CAST(? AS INTEGER)=0 AND (articles.hidden=1 OR (
+                            articles.category != 'import' AND articles.category=excluded.category
+                            AND articles.customized=0 AND excluded.customized=1
+                        ))
+                    ) OR (
+                        CAST(? AS INTEGER)=1 AND articles.hidden=0 AND articles.customized=0
+                        AND articles.category=excluded.category
+                        AND (
+                            COALESCE(json_extract(articles.payload, '$.monthlyIssue'), '') < json_extract(excluded.payload, '$.monthlyIssue')
+                            OR (
+                                json_extract(articles.payload, '$.monthlyIssue')=json_extract(excluded.payload, '$.monthlyIssue')
+                                AND COALESCE(json_extract(articles.payload, '$.monthlyRevision'), 0) < json_extract(excluded.payload, '$.monthlyRevision')
+                            )
+                        )
                     )
-                    """, [id, category, try encode(restored), revised ? "1" : "0"])
+                    """, [id, category, try encode(restored), revised ? "1" : "0", monthly ? "1" : "0", monthly ? "1" : "0"])
                 added += Int(sqlite3_changes(database))
             }
             try run("COMMIT")

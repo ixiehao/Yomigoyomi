@@ -161,7 +161,12 @@
   function addWord(state, card, today) {
     const word = card.word.normalize("NFC").trim();
     const reading = card.reading.normalize("NFC").trim();
-    const exists = state.words.some(item => item.word === word && item.reading === reading);
+    // Dictionary readings may be supplied in either kana script. Keep the
+    // entered form for display while comparing equivalent normalized readings.
+    const kana = value => value.normalize("NFKC").replace(/[ァ-ヶ]/gu,
+      character => String.fromCodePoint(character.codePointAt(0) - 0x60));
+    const exists = state.words.some(item =>
+      item.word.normalize("NFKC") === word.normalize("NFKC") && kana(item.reading) === kana(reading));
     if (!word || exists) return false;
     state.words.unshift({ ...card, word, reading, due: today, level: -1 });
     return true;
@@ -172,6 +177,7 @@
   }
 
   function review(word, choice, today, frequency = "standard") {
+    if (!["again", "good", "easy"].includes(choice)) return;
     const reviewDays = intervals[frequency] ?? intervals.standard;
     if (choice === "again") {
       word.level = -1;

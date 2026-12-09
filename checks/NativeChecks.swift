@@ -8,9 +8,60 @@ import UniformTypeIdentifiers
 
 @main
 struct NativeChecks {
+    private static func checkLocalTranslation() async throws {
+        let long = String(repeating: "春がきた。", count: 80)
+        let parts = LightTranslation.parts(long)
+        check(parts.count > 1 && parts.allSatisfy { $0.count <= 220 && $0.hasSuffix("。") }
+              && parts.joined() == long, "local machine translation splits long text at punctuation")
+
+        guard let path = ProcessInfo.processInfo.environment["YOMIGOYOMI_TEST_TRANSLATION_CACHE"] else { return }
+        let engine = LightTranslation(resources: URL(fileURLWithPath: "Resources/Translation"),
+                                      cache: URL(fileURLWithPath: path))
+        let fixture = ["空は青いです。", "今日は日本語の本を読みます。"]
+        let english = try await engine.translate(fixture, to: .en)
+        let simplified = try await engine.translate(fixture, to: .simplified)
+        let traditional = try await engine.translate(fixture, to: .traditional)
+        check(english.count == fixture.count && english[0].lowercased().contains("blue")
+              && english[1].lowercased().contains("book"), "Bergamot Japanese to English preserves row order")
+        check(simplified.count == fixture.count && simplified[0].contains("蓝") && simplified[1].contains("书"),
+              "Bergamot Japanese to Simplified Chinese preserves row order")
+        check(traditional.count == fixture.count && traditional[0].contains("藍") && traditional[1].contains("書"),
+              "Bergamot Japanese to Traditional Chinese preserves row order")
+        print("On-device translation: \(english) / \(simplified) / \(traditional)")
+    }
+
+    private static func checkMonthlyCatalogue() async throws {
+        guard let directory = ProcessInfo.processInfo.environment["YOMIGOYOMI_TEST_MONTHLY_SITE"] else { return }
+        let library = URL(fileURLWithPath: directory).appending(path: "library")
+        func fixture(_ url: URL, limit: Int) async throws -> Data {
+            check(url.host == "ixiehao.github.io" && url.path.hasPrefix("/Yomigoyomi/library/"),
+                  "monthly downloads use the official library")
+            let data = try Data(contentsOf: library.appending(path: url.lastPathComponent))
+            check(data.count <= limit, "monthly downloads have an enforced size bound")
+            return data
+        }
+        let issues = try await MonthlyLibrary.catalogue(fetch: fixture)
+        check(!issues.isEmpty, "generated website contains a monthly issue")
+        let newest = issues[0]
+        let articles = try await MonthlyLibrary.articles(for: newest, fetch: fixture)
+        check(articles.count == newest.articleCount, "downloads and validates generated monthly issue")
+        do {
+            _ = try await MonthlyLibrary.articles(for: newest) { url, limit in
+                var data = try await fixture(url, limit: limit)
+                data[0] ^= 1
+                return data
+            }
+            check(false, "rejects a changed monthly download")
+        } catch {
+            check((error as? CocoaError)?.code == .fileReadCorruptFile, "rejects monthly issue with mismatched digest")
+        }
+    }
+
     @MainActor
     static func main() async throws {
         let fixtures = URL(fileURLWithPath: CommandLine.arguments[1], isDirectory: true)
+        try await checkLocalTranslation()
+        try await checkMonthlyCatalogue()
         try await checkOfficialUpdates()
         let voiceVoxSample = Data("""
             [{"name":"テスト音声","styles":[
@@ -61,7 +112,17 @@ struct NativeChecks {
         check((try? MIDIPracticeFile(data: Data(midi.dropLast()))) == nil, "rejects a truncated XF chunk")
         check((try? MIDIPracticeFile(data: practice.playback)) == nil, "reports missing lyrics in instrumental MIDI")
         try midi.write(to: fixtures.appending(path: "MIDI練習.mid"))
+        let kar = karFixture(marked: true)
+        let karPractice = try MIDIPracticeFile(data: kar)
+        check(karPractice.lines.map(\.text) == ["あめ", "そら"]
+              && karPractice.lines.map(\.seconds) == [0, 0.5],
+              "reads UTF-8 KAR text-event lyrics at their timed positions")
+        check((try? MIDIPracticeFile(data: karFixture(marked: false))) == nil,
+              "ordinary MIDI text without the karaoke marker is not treated as lyrics")
+        try kar.write(to: fixtures.appending(path: "KAR練習.kar"))
         let midiPlayer = MIDIPracticePlayer()
+        let karDuration = try midiPlayer.open(karPractice.playback)
+        check(karDuration >= 0.5, "macOS playback opens a KAR file")
         let midiDuration = try midiPlayer.open(practice.playback)
         check(midiDuration >= 1, "macOS playback opens the imported MIDI")
         var reachedLyricEnd = false
@@ -192,6 +253,17 @@ struct NativeChecks {
             document.insert(scan.page(at: 0)!, at: 0)
             let mixedPDF = fixtures.appending(path: "混在.pdf")
             check(document.write(to: mixedPDF), "mixed PDF fixture")
+            let lyricInputs = try [png, scannedPDF, mixedPDF].map(ArticleImport.extract)
+            for input in lyricInputs {
+                let lyric = try ArticleImport.article(title: input.title, label: input.label, raw: input.text, asLyrics: true)
+                let verses = lyric["paragraphs"] as? [[String]]
+                check(lyric["libraryCategory"] as? String == "songs" && verses?.first?.first?.contains("日本語") == true,
+                      "recognizes lyrics in an image or PDF and routes them into the lyrics collection")
+                if input.title == "混在" {
+                    check(verses?.count == 2 && verses?.last?.first?.contains("物語") == true,
+                          "keeps two PDF pages together with a verse break")
+                }
+            }
             let mixed = try ArticleImport.PDFSource(mixedPDF)
             let pages = try mixed.articles(from: mixed.layout(for: [1, 2]))
             let body = pages.compactMap { ($0["paragraphs"] as? [[String]])?.flatMap { $0 }.joined() }
@@ -253,6 +325,34 @@ struct NativeChecks {
         check(archive.count == catalog.count + 1, "archive contains imported and built-in articles")
         let validated = try ReaderBackup.articles(archive)
         check(validated.count == archive.count, "archive round trip")
+        let issueURL = URL(fileURLWithPath: "library/Yomigoyomi-Library-2026-12.json")
+        var monthlyEnvelope = try ReaderBackup.read(issueURL)
+        let monthly = try ReaderBackup.monthlyIssue(monthlyEnvelope)
+        check(monthly.count == 11, "validates all December content and translations")
+        let importedIssue = try restarted.merge(monthly, monthly: true)
+        let sameIssue = try restarted.merge(monthly, monthly: true)
+        check(importedIssue == 11 && sameIssue == 0, "the first monthly import upgrades existing entries without duplicates")
+        let editedID = "aozora-000752"
+        try restarted.revise(id: editedID, paragraphs: [["私が直した本文です。"]])
+        try restarted.remove(id: "aozora-000042")
+        monthlyEnvelope["revision"] = 2
+        let newerIssue = try ReaderBackup.monthlyIssue(monthlyEnvelope)
+        let reapplied = try restarted.merge(newerIssue, monthly: true)
+        let downgrade = try restarted.merge(monthly, monthly: true)
+        let monthlyRestart = ReadingStorage()
+        try monthlyRestart.open(builtins: [])
+        let manualEntry = try monthlyRestart.article(id: editedID)
+        let revisedEntry = try monthlyRestart.article(id: "aozora-000689")
+        let preservedSelection = try monthlyRestart.articles()
+        check(reapplied == 9 && downgrade == 0 && manualEntry["paragraphs"] as? [[String]] == [["私が直した本文です。"]],
+              "newer monthly issues preserve local edits and reject downgrades")
+        check(!preservedSelection.contains { $0["id"] as? String == "aozora-000042" }
+              && revisedEntry["monthlyRevision"] as? Int == 2 && revisedEntry["passageTranslation"] != nil,
+              "monthly translations, version, and hidden state survive reopening")
+        var incomplete = monthlyEnvelope["articles"] as! [[String: Any]]
+        incomplete[0].removeValue(forKey: "passageTranslation")
+        monthlyEnvelope["articles"] = incomplete
+        check((try? ReaderBackup.monthlyIssue(monthlyEnvelope)) == nil, "rejects issues missing a supplied translation")
         let legacy: [[String: Any]] = (1...3).map { page in
             ["id": SuzukiCollection.itemID(page), "category": "import", "paragraphs": [[String]](), "facsimilePage": page]
         }
@@ -368,6 +468,22 @@ struct NativeChecks {
         let karaoke = chunk("XFKM", [0, 0xff, 7, UInt8(cue.count)] + cue
             + [0, 0xff, 5, UInt8(first.count)] + first + [96, 0xff, 5, UInt8(second.count)] + second)
         return Data(header + track + karaoke)
+    }
+
+    private static func karFixture(marked: Bool) -> Data {
+        func chunk(_ name: String, _ bytes: [UInt8]) -> [UInt8] {
+            Array(name.utf8) + [0, 0, 0, UInt8(bytes.count)] + bytes
+        }
+        func text(_ value: String, delta: UInt8 = 0) -> [UInt8] {
+            let bytes = Array(value.utf8)
+            return [delta, 0xff, 1, UInt8(bytes.count)] + bytes
+        }
+        let header = chunk("MThd", [0, 1, 0, 2, 0, 96])
+        let marker = marked ? text("@KMIDI KARAOKE FILE") : text("ordinary note")
+        let metadata = chunk("MTrk", marker + [0, 0x90, 60, 95, 96, 0x80, 60, 0, 0, 0xff, 0x2f, 0])
+        let lyrics = text("@LJPN") + text("\\あめ") + text("/そら", delta: 96)
+            + [0, 0xff, 0x2f, 0]
+        return Data(header + metadata + chunk("MTrk", lyrics))
     }
 
     private static func check(_ condition: @autoclosure () -> Bool, _ name: String) {

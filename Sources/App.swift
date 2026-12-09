@@ -89,6 +89,7 @@ final class ReaderApp: NSObject, NSApplicationDelegate, NSWindowDelegate, WKScri
     private var scoreTimingDraft: ScoreTimingDraft?
     private var importingScore = false
     private var scoreDownload: Task<Void, Never>?
+    private var monthlyDownload: Task<Void, Never>?
     private enum ImportedSongScore: Sendable {
         case singing(SingingScore)
         case accompaniment(Data, numbered: NumberedSummary? = nil)
@@ -167,7 +168,7 @@ final class ReaderApp: NSObject, NSApplicationDelegate, NSWindowDelegate, WKScri
             styleMask: [.titled, .closable, .miniaturizable, .resizable],
             backing: .buffered, defer: false
         )
-        window.title = "よみごよみ"
+        window.title = "読みごよみ"
         window.titleVisibility = .hidden
         window.toolbarStyle = .unified
         window.contentMinSize = NSSize(width: 520, height: 585)
@@ -204,7 +205,7 @@ final class ReaderApp: NSObject, NSApplicationDelegate, NSWindowDelegate, WKScri
             showResourcesError()
             return
         }
-        builtins = ["articles", "songs", "classics"].flatMap { name -> [[String: Any]] in
+        builtins = ["articles", "songs"].flatMap { name -> [[String: Any]] in
             guard let catalog = Bundle.main.url(forResource: name, withExtension: "json"),
                   let data = try? Data(contentsOf: catalog),
                   let items = (try? JSONSerialization.jsonObject(with: data)) as? [[String: Any]] else { return [] }
@@ -226,6 +227,7 @@ final class ReaderApp: NSObject, NSApplicationDelegate, NSWindowDelegate, WKScri
         midiPractice.close()
         articleTranslation.cancel()
         wordTranslation.cancel()
+        monthlyDownload?.cancel()
         voiceVoxInstall?.cancel()
         voiceVoxConnection?.task.cancel()
         updateTask?.cancel()
@@ -251,6 +253,9 @@ final class ReaderApp: NSObject, NSApplicationDelegate, NSWindowDelegate, WKScri
             } catch {
                 send(["type": "saved", "key": "storageSave", "error": localized("storageSave")])
             }
+        case "copyText":
+            guard let text = body["text"] as? String, (1...40).contains(text.utf16.count) else { return }
+            copyToPasteboard(text)
         case "viewChanged":
             let view = body["view"] as? String ?? "today"
             let origin = body["previewOrigin"] as? String
@@ -275,6 +280,8 @@ final class ReaderApp: NSObject, NSApplicationDelegate, NSWindowDelegate, WKScri
             saveSongScore(score, id: id)
         case "importLibrary":
             importBackup(.library)
+        case "importMonthly":
+            showMonthlyLibrary()
         case "exportLibrary":
             exportBackup(.library)
         case "importSettings":
@@ -329,22 +336,20 @@ final class ReaderApp: NSObject, NSApplicationDelegate, NSWindowDelegate, WKScri
                 publishUpdate()
             }
         case "translate":
-            guard let host = window?.contentView else { return }
-            articleTranslation.translate(body, host: host) { [weak self] event in self?.send(event) }
+            guard body["locale"] as? String == locale else { return }
+            articleTranslation.translate(body) { [weak self] event in self?.send(event) }
         case "cancelTranslation":
             articleTranslation.cancel()
         case "translateWord":
-            guard let host = window?.contentView, let values = body["paragraphs"] as? [String], values.count == 1,
+            guard let values = body["paragraphs"] as? [String], values.count == 1,
                   let word = values.first, (1...40).contains(word.utf16.count), body["locale"] as? String == locale,
                   let request = body["requestID"] as? String, request.count < 150 else { return }
             let reading = body["reading"] as? String ?? ""
             if let meaning = wordGlosses.meaning(for: word, reading: reading, locale: locale) {
                 wordTranslation.cancel()
                 send(["type": "wordTranslation", "requestID": request, "status": "success", "paragraphs": [meaning]])
-            } else if locale == "ja" {
-                send(["type": "wordTranslation", "requestID": request, "status": "unsupported"])
             } else {
-                wordTranslation.translate(body, host: host, eventType: "wordTranslation") { [weak self] event in self?.send(event) }
+                wordTranslation.translate(body, eventType: "wordTranslation") { [weak self] event in self?.send(event) }
             }
         case "lookupSavedWords":
             guard let words = body["words"] as? [[String: String]], (1...64).contains(words.count),
@@ -614,7 +619,7 @@ final class ReaderApp: NSObject, NSApplicationDelegate, NSWindowDelegate, WKScri
         let panel = NSOpenPanel()
         panel.title = localized(forLyrics ? "importLyrics" : "importArticles")
         panel.message = localized(forLyrics ? "lyricsImportPrompt" : "importPrompt")
-        panel.allowedContentTypes = forLyrics ? [.plainText, .html] : ArticleImport.types
+        panel.allowedContentTypes = ArticleImport.types
         panel.allowsMultipleSelection = true
         panel.canChooseDirectories = false
         panel.beginSheetModal(for: window) { [weak self] result in
@@ -745,7 +750,7 @@ final class ReaderApp: NSObject, NSApplicationDelegate, NSWindowDelegate, WKScri
         }
         let panel = NSOpenPanel()
         panel.title = localized("midiImport")
-        panel.allowedContentTypes = [.midi]
+        panel.allowedContentTypes = [UTType.midi, UTType(filenameExtension: "kar")].compactMap { $0 }
         panel.canChooseDirectories = false
         panel.beginSheetModal(for: window) { [weak self] result in
             guard let self, midiRequest == request else { return }
@@ -1026,7 +1031,6 @@ final class ReaderApp: NSObject, NSApplicationDelegate, NSWindowDelegate, WKScri
                         continue
                     }
                     let content = try await Task.detached { try ArticleImport.extract(file) }.value
-                    if asLyrics, !content.isHTML, content.label != "文本" { throw ArticleImport.ImportError.unreadable }
                     var raw = content.text
                     if content.isHTML {
                         let extracted = try await webView.callAsyncJavaScript(
@@ -1124,11 +1128,106 @@ final class ReaderApp: NSObject, NSApplicationDelegate, NSWindowDelegate, WKScri
         return result
     }
 
+    private func showMonthlyLibrary() {
+        guard !importing, monthlyDownload == nil, let window, window.attachedSheet == nil else { return }
+        let alert = NSAlert()
+        alert.messageText = localized("monthlyTitle")
+        alert.informativeText = localized("monthlyIntroduction")
+        let download = alert.addButton(withTitle: localized("monthlyDownload"))
+        download.isEnabled = false
+        alert.addButton(withTitle: localized("monthlyChooseFile"))
+        let cancel = alert.addButton(withTitle: localized("cancel"))
+        cancel.keyEquivalent = "\u{1b}"
+
+        let picker = NSPopUpButton()
+        picker.setAccessibilityLabel(localized("monthlyChooseIssue"))
+        picker.addItem(withTitle: localized("monthlyLoading"))
+        picker.isEnabled = false
+        picker.frame = NSRect(x: 0, y: 0, width: 280, height: 28)
+        alert.accessoryView = picker
+
+        var issues = [MonthlyLibrary.Issue]()
+        let listing = Task { [weak self] in
+            guard let self else { return }
+            do {
+                let available = try await MonthlyLibrary.catalogue()
+                guard !Task.isCancelled else { return }
+                issues = available
+                picker.removeAllItems()
+                if available.isEmpty {
+                    picker.addItem(withTitle: localized("monthlyNoIssues"))
+                    return
+                }
+                picker.addItems(withTitles: available.map { self.monthlyLabel($0) })
+                picker.isEnabled = true
+                download.isEnabled = true
+            } catch {
+                guard !Task.isCancelled else { return }
+                picker.removeAllItems()
+                picker.addItem(withTitle: localized("monthlyUnavailable"))
+            }
+        }
+
+        alert.beginSheetModal(for: window) { [weak self] response in
+            listing.cancel()
+            guard let self else { return }
+            if response == .alertFirstButtonReturn, issues.indices.contains(picker.indexOfSelectedItem) {
+                downloadMonthlyIssue(issues[picker.indexOfSelectedItem])
+            } else if response == .alertSecondButtonReturn {
+                // Present the next sheet after AppKit has dismissed this one.
+                DispatchQueue.main.async { [weak self] in self?.importBackup(.monthly) }
+            }
+        }
+    }
+
+    private func monthlyLabel(_ issue: MonthlyLibrary.Issue) -> String {
+        let parser = DateFormatter()
+        parser.locale = Locale(identifier: "en_US_POSIX")
+        parser.timeZone = TimeZone(secondsFromGMT: 0)
+        parser.dateFormat = "yyyy-MM"
+        let display = DateFormatter()
+        display.locale = Locale(identifier: locale)
+        display.timeZone = parser.timeZone
+        display.setLocalizedDateFormatFromTemplate("yMMMM")
+        let date = parser.date(from: issue.month).map { display.string(from: $0) } ?? issue.month
+        return localized("monthlyIssueLabel").replacingOccurrences(of: "{0}", with: date)
+            .replacingOccurrences(of: "{1}", with: String(issue.articleCount))
+    }
+
+    private func downloadMonthlyIssue(_ issue: MonthlyLibrary.Issue) {
+        guard monthlyDownload == nil else { return }
+        publishNotice("monthlyDownloading")
+        monthlyDownload = Task { [weak self] in
+            guard let self else { return }
+            defer { monthlyDownload = nil }
+            do {
+                let entries = try await MonthlyLibrary.articles(for: issue)
+                try Task.checkCancellation()
+                try mergeLibrary(entries, monthly: true)
+            } catch {
+                if !Task.isCancelled { publishNotice("monthlyDownloadFailed") }
+            }
+        }
+    }
+
+    private func mergeLibrary(_ articles: [[String: Any]], categoryChanges: [[String: Any]] = [], monthly: Bool) throws {
+        let added = try storage.merge(articles, categoryChanges: categoryChanges, monthly: monthly)
+        publishArticles(["added": added, "duplicates": articles.count - added,
+                         "latest": "", "errors": [String]()])
+        migrateLegacyPDF()
+    }
+
     private enum BackupKind: String {
-        case settings, library
+        case settings, library, monthly
 
         var format: String { "yomigoyomi-\(rawValue)" }
-        var importKey: String { self == .settings ? "importSettings" : "importLibrary" }
+        var importKey: String {
+            switch self {
+            case .settings: "importSettings"
+            case .library: "importLibrary"
+            case .monthly: "importMonthly"
+            }
+        }
         var exportKey: String { self == .settings ? "exportSettings" : "exportLibrary" }
     }
 
@@ -1151,15 +1250,13 @@ final class ReaderApp: NSObject, NSApplicationDelegate, NSWindowDelegate, WKScri
                     guard !preferences.isEmpty else { throw ReaderBackup.invalid }
                     send(["type": "settingsImported", "preferences": preferences])
                 } else {
-                    let articles = try ReaderBackup.articles(envelope["articles"])
-                    let changes = try ReaderBackup.categories(envelope["categories"])
-                    let added = try storage.merge(articles, categoryChanges: changes)
-                    publishArticles(["added": added, "duplicates": articles.count - added,
-                                     "latest": "", "errors": [String]()])
-                    migrateLegacyPDF()
+                    let monthly = kind == .monthly
+                    let articles = try monthly ? ReaderBackup.monthlyIssue(envelope) : ReaderBackup.articles(envelope["articles"])
+                    let changes = try monthly ? [] : ReaderBackup.categories(envelope["categories"])
+                    try mergeLibrary(articles, categoryChanges: changes, monthly: monthly)
                 }
             } catch {
-                publishNotice("invalidArchive")
+                publishNotice(kind == .monthly ? "invalidMonthly" : "invalidArchive")
             }
         }
     }
@@ -1571,7 +1668,7 @@ final class ReaderApp: NSObject, NSApplicationDelegate, NSWindowDelegate, WKScri
     }
 
     private func makeBrandAccessory() -> NSTitlebarAccessoryViewController {
-        let name = NSTextField(labelWithString: "よみごよみ")
+        let name = NSTextField(labelWithString: "読みごよみ")
         name.font = .systemFont(ofSize: 15, weight: .semibold)
         let image = NSImageView()
         image.image = Bundle.main.url(forResource: "Logo", withExtension: "png", subdirectory: "Web")
@@ -1727,6 +1824,12 @@ final class ReaderApp: NSObject, NSApplicationDelegate, NSWindowDelegate, WKScri
         send(["type": "command", "name": "settings"])
     }
 
+    private func copyToPasteboard(_ text: String) {
+        let board = NSPasteboard.general
+        board.clearContents()
+        board.setString(text, forType: .string)
+    }
+
     @objc private func showAbout() {
         let paragraph = NSMutableParagraphStyle()
         paragraph.alignment = .center
@@ -1754,7 +1857,7 @@ final class ReaderApp: NSObject, NSApplicationDelegate, NSWindowDelegate, WKScri
         let app = NSApplication.shared
         let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? ""
         app.orderFrontStandardAboutPanel(options: [
-            .applicationName: "Yomigoyomi · よみごよみ",
+            .applicationName: "Yomigoyomi · 読みごよみ",
             .applicationVersion: currentVersion,
             .version: currentVersion == build ? "" : build,
             .credits: credits,
@@ -1770,7 +1873,7 @@ final class ReaderApp: NSObject, NSApplicationDelegate, NSWindowDelegate, WKScri
 
     private func configureMenu() {
         let menu = NSMenu()
-        let app = submenu("よみごよみ", in: menu)
+        let app = submenu("読みごよみ", in: menu)
         app.addItem(withTitle: localized("about"), action: #selector(showAbout), keyEquivalent: "").target = self
         app.addItem(.separator())
         addCommand("nativeSettings", command: "settings", shortcut: ",", to: app)
