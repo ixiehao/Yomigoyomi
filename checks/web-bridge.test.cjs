@@ -433,6 +433,34 @@ assert.equal(lyricLines[1].attributes.get("song-your-turn"), true);
 elements["article-body"].childNodes = [];
 console.log("Preview songs retain offline translations where available. Imported lyrics highlight only when they align with the attached score.");
 
+const clickLyric = (index, action) => {
+  const row = new Element();
+  row.dataset.lyricIndex = String(index);
+  const button = new Element();
+  button.dataset.lyricAction = action;
+  button.closest = () => row;
+  elements["article-body"].listeners.click({ target: { closest: () => button } });
+};
+assert.match(elements["article-body"].innerHTML, /data-lyric-index="1"/u);
+clickLyric(1, "play");
+const lineSinging = messages.at(-1);
+assert.equal(lineSinging.action, "sing");
+assert.equal(lineSinging.line, 1);
+assert.equal(lineSinging.follow, false);
+receive({ type: "singing", request: lineSinging.request, stage: "playing", index: 1 });
+clickLyric(1, "pause");
+assert.equal(messages.at(-1).action, "pause");
+receive({ type: "singing", request: lineSinging.request, stage: "paused", index: 1 });
+clickLyric(1, "play");
+assert.equal(messages.at(-1).action, "resume");
+receive({ type: "singing", request: lineSinging.request, stage: "idle", index: -1 });
+clickLyric(1, "play");
+assert.equal(messages.at(-1).line, 1);
+assert.notEqual(messages.at(-1).request, lineSinging.request);
+receive({ type: "singing", request: messages.at(-1).request, stage: "idle", error: "songEngineRequired" });
+assert.equal(messages.at(-1).source, "lyricLine");
+assert.deepEqual(messages.at(-1).items, ["お"]);
+
 const localGurenge = { ...localLyrics, title: "〔红蓮华｜ぐれんげ〕" };
 receive({ type: "initial", articles: [localGurenge, firstSong], translations, locale: "zh-Hans", strings: strings["zh-Hans"],
   state: { version: 1, days: { [day]: { articleId: localGurenge.id, completed: false } } } });
@@ -471,6 +499,26 @@ assert.equal(scoreRequest.id, localGurenge.id);
 receive({ type: "midiReady", request: scoreRequest.request, title: "红蓮华", duration: 4, lines: [] });
 assert.equal(elements["midi-status"].textContent, strings["zh-Hans"].scoreNoSync);
 elements["midi-close"].click();
+
+const timedSong = { ...localGurenge, paragraphs: [["そら", "くも"]], scoreMIDI: "TVRoZA==",
+  scoreTiming: { times: [1, 4], lyrics: ["そら", "くも"] } };
+receive({ type: "articles", articles: [timedSong, firstSong] });
+clickLyric(0, "play");
+const inlineMIDI = messages.at(-1);
+assert.equal(inlineMIDI.action, "midiOpenScore");
+assert.equal(elements["midi-practice"].open, false);
+receive({ type: "midiReady", request: inlineMIDI.request, duration: 9, lyricCount: 2,
+  lines: [{ text: "そら", seconds: 1 }, { text: "くも", seconds: 4 }] });
+assert.deepEqual(messages.at(-1), { action: "midiPlayLine", request: inlineMIDI.request, seconds: 1, until: 4 });
+receive({ type: "midiProgress", request: inlineMIDI.request, position: 1.4, playing: true });
+clickLyric(0, "pause");
+assert.equal(messages.at(-1).action, "midiPause");
+receive({ type: "midiProgress", request: inlineMIDI.request, position: 1.5, playing: false });
+clickLyric(0, "play");
+assert.deepEqual(messages.at(-1), { action: "midiPlayLine", request: inlineMIDI.request, until: 4 });
+receive({ type: "midiProgress", request: inlineMIDI.request, position: 4, playing: false });
+assert.equal(messages.at(-1).action, "midiClose");
+console.log("Lyric row controls play, pause, resume, and replay a single vocal or timed accompaniment line.");
 
 elements["import-numbered-score"].click();
 assert.deepEqual(messages.at(-1), { action: "importNumberedScore", id: localGurenge.id });

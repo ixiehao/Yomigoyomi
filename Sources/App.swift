@@ -257,7 +257,7 @@ final class ReaderApp: NSObject, NSApplicationDelegate, NSWindowDelegate, WKScri
             updateNavigation(view: view, previewOrigin: origin)
         case "import", "importLyrics":
             chooseFiles(forLyrics: action == "importLyrics")
-        case "midiImport", "midiOpen", "midiOpenScore", "midiSaveAlignment", "midiToggle", "midiSeek", "midiRate", "midiClose", "midiRemove":
+        case "midiImport", "midiOpen", "midiOpenScore", "midiSaveAlignment", "midiToggle", "midiPlayLine", "midiPause", "midiSeek", "midiRate", "midiClose", "midiRemove":
             handleMIDI(action, body: body)
         case "importSongScore", "importNumberedScore":
             guard let id = body["id"] as? String else { return }
@@ -365,8 +365,8 @@ final class ReaderApp: NSObject, NSApplicationDelegate, NSWindowDelegate, WKScri
                 start: body["start"] as? Int ?? 0,
                 speed: body["speed"] as? Double ?? 1,
                 follow: body["follow"] as? Bool ?? false,
-                source: ["word", "preview"].contains(source) ? source : "article",
-                voice: body["voice"] as? String ?? ""
+                source: ["word", "preview", "lyricLine"].contains(source) ? source : "article",
+                voice: body["voice"] as? String ?? "", request: body["request"] as? Int
             )
         case "setSpeed":
             if let speed = body["speed"] as? Double {
@@ -382,7 +382,7 @@ final class ReaderApp: NSObject, NSApplicationDelegate, NSWindowDelegate, WKScri
             speech.stop()
             let styleID = (body["singerStyle"] as? String).flatMap { Int($0) }
             singing.play(score, speed: body["speed"] as? Double ?? 1, follow: body["follow"] as? Bool ?? false,
-                         request: request, styleID: styleID)
+                         request: request, styleID: styleID, singleLine: body["line"] as? Int)
         case "pause":
             speech.pause()
             singing.pause()
@@ -660,6 +660,11 @@ final class ReaderApp: NSObject, NSApplicationDelegate, NSWindowDelegate, WKScri
             speech.stop()
             singing.stop()
             midiPractice.toggle(until: body["until"] as? Double)
+        case "midiPlayLine" where request == midiRequest:
+            guard let end = body["until"] as? Double else { return }
+            midiPractice.play(from: body["seconds"] as? Double, until: end)
+        case "midiPause" where request == midiRequest:
+            midiPractice.pause()
         case "midiSaveAlignment" where request == midiRequest:
             saveScoreTiming(body["times"] as? [Double] ?? [], request: request)
         case "midiSeek" where request == midiRequest:

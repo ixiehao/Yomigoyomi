@@ -15,7 +15,7 @@ Download the Apple silicon or Intel DMG, open it, and drag Yomigoyomi into Appli
 ## Getting started
 
 - **Read and listen.** Pick a reading from the Library, including Aozora Bunko excerpts and short articles. Turn on furigana or translations as needed, use Read aloud or Shadowing, and right-click words to save them for review.
-- **Sing along.** Open Lyrics to practice a classic Japanese song or import your own lyrics and score. Connect VOICEVOX in Settings to enable synthesized singing. [VOICEVOX](https://voicevox.hiroshiba.jp/)
+- **Sing along.** Open Lyrics to practice a classic Japanese song or import your own lyrics and score. Hover over a line to play, pause, or replay it. Connect VOICEVOX in Settings to enable synthesized singing. [VOICEVOX](https://voicevox.hiroshiba.jp/)
 - **Import your own readings.** Use **File → Import Articles** to add PDFs, images, text, or HTML. Reading history, saved words, and imported materials are stored on your Mac.
 
 ## Toolbars

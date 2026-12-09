@@ -11,16 +11,19 @@ final class SingingPlayback: NSObject, AVAudioPlayerDelegate {
     private var singer: VoiceVox.Singer?
     private var clips: [SingingScore.Clip] = []
     private var line = 0
+    private var end = 0
     private var follow = false
     private var paused = false
     private var speed = 1.0
     private var renderedSpeed = 1.0
 
-    func play(_ score: SingingScore, speed: Double, follow: Bool, request: Int, styleID: Int?) {
+    func play(_ score: SingingScore, speed: Double, follow: Bool, request: Int, styleID: Int?, singleLine: Int? = nil) {
         stop()
         self.request = request
         self.follow = follow
         self.speed = 1
+        let firstLine = singleLine ?? 0
+        line = firstLine
         setSpeed(speed)
         renderedSpeed = self.speed
         let initialSpeed = renderedSpeed
@@ -30,10 +33,12 @@ final class SingingPlayback: NSObject, AVAudioPlayerDelegate {
                 let singer = try await VoiceVox.singer(styleID: styleID)
                 let clips = try score.clips(speed: initialSpeed, frameRate: singer.frameRate)
                 guard let self, !Task.isCancelled, self.request == request else { return }
+                guard clips.indices.contains(firstLine) else { finish(error: "songSynthesisFailed"); return }
                 self.singer = singer
                 self.clips = clips
-                prefetch(0)
-                beginLine(0)
+                self.end = singleLine == nil ? clips.count : firstLine + 1
+                prefetch(firstLine)
+                beginLine(firstLine)
             } catch {
                 guard let self, !Task.isCancelled, self.request == request else { return }
                 finish(error: error is VoiceVox.SingingUnavailable ? "songEngineRequired" : "songSynthesisFailed")
@@ -76,13 +81,13 @@ final class SingingPlayback: NSObject, AVAudioPlayerDelegate {
     }
 
     private func prefetch(_ index: Int) {
-        guard let singer, clips.indices.contains(index) else { return }
+        guard let singer, index < end, clips.indices.contains(index) else { return }
         let clip = clips[index]
         ahead = Task { try await singer.render(clip) }
     }
 
     private func beginLine(_ index: Int) {
-        guard clips.indices.contains(index) else { finish(); return }
+        guard index < end, clips.indices.contains(index) else { finish(); return }
         guard let request, let ahead else { finish(error: "songSynthesisFailed"); return }
         line = index
         publish(stage: "preparing")

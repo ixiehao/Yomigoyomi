@@ -471,9 +471,25 @@ h1 rt { font-size: .29em; }
 #ruby-edit-error { color: var(--accent); margin: 7px 0 0; }
 
 .lyrics .sentence {
-  display: table;
+  justify-self: start;
+  min-width: 0;
   max-width: 100%;
+  overflow-wrap: anywhere;
 }
+.lyric-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  border-radius: 5px;
+}
+.lyric-row-actions { display: flex; gap: 2px; opacity: 0; }
+.lyric-row-actions .icon-button { width: 32px; min-width: 32px; height: 32px; padding: 0; }
+.lyric-row-actions [aria-disabled="true"] { opacity: .45; cursor: default; }
+.lyric-row:hover, .lyric-row:focus-within { background: var(--surface); }
+.lyric-row:is(:hover, :focus-within, [data-lyric-stage]:not([data-lyric-stage="idle"])) .lyric-row-actions { opacity: 1; }
+@media (hover: none) { .lyric-row-actions { opacity: 1; } }
+.lyric-row[data-lyric-stage]:not([data-lyric-stage="idle"]) .sentence,
 .lyrics .song-active {
   color: var(--ink);
   background: var(--tint);

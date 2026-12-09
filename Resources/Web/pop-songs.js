@@ -43,6 +43,7 @@
     let entries = [];
     let request = 0;
     let practice = null;
+    let scoreLine = null;
 
     function renderSources(query = $("pop-search").value) {
       const matches = find(query);
@@ -121,6 +122,32 @@
         if (event.type === "midiList") renderList();
         return;
       }
+      if (scoreLine && event.request === scoreLine.request) {
+        const line = scoreLine;
+        if (event.type === "midiReady") {
+          const start = event.lines[line.index];
+          line.end = event.lines[line.index + 1]?.seconds ?? (event.lines.length === event.lyricCount ? event.duration : null);
+          if (start?.text !== line.text || line.end == null) {
+            finishScoreLine("unavailable");
+            return;
+          }
+          send("midiRate", { request: line.request, rate: getSpeed() });
+          send("midiPlayLine", { request: line.request, seconds: start.seconds, until: line.end });
+        } else if (event.type === "midiProgress") {
+          if (!event.playing && (!line.paused || event.position >= line.end - 0.005)) {
+            finishScoreLine("idle");
+          } else {
+            const stage = event.playing ? "playing" : "paused";
+            if (stage !== line.stage) {
+              line.stage = stage;
+              line.onChange(stage);
+            }
+          }
+        } else if (event.type === "midiError" || event.type === "midiCancelled") {
+          finishScoreLine("unavailable");
+        }
+        return;
+      }
       if (!practice || event.request !== practice.request) return;
       if (event.type === "midiReady") {
         practice.lines = event.lines;
@@ -156,6 +183,32 @@
       } else if (event.type === "midiCancelled" || event.type === "midiAlignmentSaved") {
         close();
       }
+    }
+
+    function stopScoreLine() {
+      if (!scoreLine) return;
+      const id = scoreLine.request;
+      scoreLine = null;
+      send("midiClose", { request: id });
+    }
+
+    function finishScoreLine(stage) {
+      const onChange = scoreLine.onChange;
+      stopScoreLine();
+      onChange(stage);
+    }
+
+    function playScoreLine(id, index, text, onChange) {
+      close();
+      stopScoreLine();
+      scoreLine = { request: ++request, index, text, onChange };
+      send("midiOpenScore", { request: scoreLine.request, id });
+    }
+
+    function pauseScoreLine(paused) {
+      if (!scoreLine || scoreLine.end == null) return;
+      scoreLine.paused = paused;
+      send(paused ? "midiPause" : "midiPlayLine", { request: scoreLine.request, until: scoreLine.end });
     }
 
     function show(query = "") {
@@ -216,7 +269,9 @@
       if (button?.dataset.midiOpen) open("midiOpen", button.dataset.midiOpen);
       if (button?.dataset.midiRemove) send("midiRemove", { id: button.dataset.midiRemove });
     });
-    return { receive, renderReferences, close, openScore: (id, title, align = false) =>
+    return { receive, renderReferences, close, playScoreLine, pauseScoreLine, stopScoreLine,
+      setScoreLineRate: rate => { if (scoreLine) send("midiRate", { request: scoreLine.request, rate }); },
+      openScore: (id, title, align = false) =>
       open("midiOpenScore", id, align ? { title, align } : { title }),
       refresh: () => { if ($("pop-songs").open) renderSources(); } };
   }

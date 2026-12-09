@@ -267,8 +267,19 @@ final class MIDIPracticePlayer {
             pause()
             return
         }
-        if position(player, sequence) >= duration { seek(0) }
-        let target = boundary.flatMap { $0 >= position(player, sequence) + 0.04 && $0 <= duration ? $0 : nil }
+        let elapsed = position(player, sequence)
+        let start = elapsed >= duration ? 0 : elapsed
+        let target = boundary.flatMap { $0 >= start + 0.04 && $0 <= duration ? $0 : nil }
+        play(from: start == elapsed ? nil : start, until: target)
+    }
+
+    func play(from start: Double? = nil, until target: Double? = nil) {
+        guard let player, let sequence else { return }
+        if let start, !setPosition(start, player: player, sequence: sequence) { onError?(); return }
+        if let target, !target.isFinite || target > duration || target <= position(player, sequence) {
+            onError?()
+            return
+        }
         guard MusicPlayerStart(player) == noErr else {
             onError?()
             return
@@ -291,7 +302,7 @@ final class MIDIPracticePlayer {
         }
     }
 
-    private func pause() {
+    func pause() {
         guard let player, let sequence else { return }
         MusicPlayerStop(player)
         ticks?.cancel()
@@ -299,11 +310,15 @@ final class MIDIPracticePlayer {
     }
 
     func seek(_ seconds: Double) {
-        guard let player, let sequence, seconds.isFinite else { return }
-        var beats = 0.0
-        guard MusicSequenceGetBeatsForSeconds(sequence, min(max(0, seconds), duration), &beats) == noErr,
-              MusicPlayerSetTime(player, beats) == noErr else { return }
+        guard let player, let sequence, setPosition(seconds, player: player, sequence: sequence) else { return }
         onProgress?(position(player, sequence), isPlaying(player))
+    }
+
+    private func setPosition(_ seconds: Double, player: MusicPlayer, sequence: MusicSequence) -> Bool {
+        guard seconds.isFinite else { return false }
+        var beats = 0.0
+        return MusicSequenceGetBeatsForSeconds(sequence, min(max(0, seconds), duration), &beats) == noErr
+            && MusicPlayerSetTime(player, beats) == noErr
     }
 
     func setRate(_ rate: Double) {

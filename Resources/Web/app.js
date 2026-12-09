@@ -64,6 +64,7 @@
   let songProgress = null;
   let singing = null;
   let singingRequest = 0;
+  let lyricPlayback = null;
   let melodyFallback = false;
   let scoreSearch = null;
   let scanningScoreID = null;
@@ -274,13 +275,15 @@
     }
     $("article-source").querySelector("[data-i18n=rightClick]").hidden = state.words.length > 0;
     $("article-source").hidden = !item.sourceURL && licenseLink.hidden && state.words.length > 0;
+    let lyricIndex = 0;
     $("article-body").innerHTML = item.paragraphs.map((paragraph, paragraphIndex) => {
       const divider = paragraphIndex === item.originalParagraphCount
         ? `<div class="reading-note" lang="${escape(locale)}"><span>${et("readingContinuation")}</span></div>`
         : "";
-      const sentences = paragraph.map((sentence, lineIndex) =>
-        `<span class="sentence" data-paragraph="${paragraphIndex}" data-line="${lineIndex}">${markup(sentence, true)}</span>`
-      ).join("");
+      const sentences = paragraph.map((sentence, lineIndex) => {
+        const content = `<span class="sentence" data-paragraph="${paragraphIndex}" data-line="${lineIndex}">${markup(sentence, true)}</span>`;
+        return isSong(item) ? lyricRow(content, lyricIndex++) : content;
+      }).join("");
       return `${divider}<p>${sentences}</p>`;
     }).join("");
     $("rating-section").hidden = !isToday;
@@ -289,6 +292,13 @@
     renderSpeed();
     renderRating();
     renderAudio();
+  }
+
+  function lyricRow(content, index) {
+    return `<span class="lyric-row" data-lyric-index="${index}">${content}<span class="lyric-row-actions">
+      <button class="icon-button" type="button" data-lyric-action="play" aria-label="${et("lyricPlayLine", index + 1)}">${icon("player-play")}</button>
+      <button class="icon-button" type="button" data-lyric-action="pause" aria-label="${et("lyricPauseLine", index + 1)}">${icon("player-pause")}</button>
+      </span></span>`;
   }
 
   function formatPercent(score) {
@@ -359,6 +369,7 @@
     renderSpeed();
     save();
     send("setSpeed", { speed });
+    popSongs.setScoreLineRate(speed);
   }
 
   function updateRuby() {
@@ -377,6 +388,72 @@
     songProgress = null;
     singing = null;
     melodyFallback = false;
+    lyricPlayback = null;
+    popSongs.stopScoreLine();
+  }
+
+  function lyricsMatchScore(item) {
+    const archivedLines = item?.scoreLyricLines;
+    if (!Array.isArray(archivedLines) || !archivedLines.length) return false;
+    const lines = item.paragraphs.flat();
+    return lines.length === archivedLines.length && lines.every((line, index) => Reading.plainText(line) === archivedLines[index]);
+  }
+
+  function playLyricLine(index) {
+    const item = activeArticle();
+    const raw = item?.paragraphs.flat()[index];
+    if (!isSong(item) || !raw) return;
+    stopAudio();
+    const playback = lyricPlayback = { index, request: ++singingRequest, stage: "preparing", text: Reading.spokenText(raw) };
+    if (currentScore() && (!item.importedScore || lyricsMatchScore(item))) {
+      playback.mode = "sing";
+      send("sing", { id: item.id, request: playback.request, line: index, speed: state.speed,
+        follow: false, singerStyle: state.singerStyle });
+    } else {
+      const text = Reading.plainText(raw).trim();
+      const midiIndex = item.paragraphs.flat().slice(0, index + 1)
+        .filter(line => /\p{L}/u.test(Reading.plainText(line))).length - 1;
+      if (item.scoreMIDI && /\p{L}/u.test(text) && item.scoreTiming?.lyrics?.[midiIndex] === text) {
+        playback.mode = "midi";
+        popSongs.playScoreLine(item.id, midiIndex, text, stage => {
+          if (lyricPlayback !== playback) return;
+          if (stage === "unavailable") readLyricLine(playback);
+          else updateLyricPlayback(stage);
+        });
+      } else {
+        readLyricLine(playback);
+      }
+    }
+    renderLyricPlayback();
+  }
+
+  function readLyricLine(playback) {
+    playback.mode = "speech";
+    playWithReadingVoice([playback.text], { source: "lyricLine", request: playback.request });
+  }
+
+  function updateLyricPlayback(stage, error) {
+    if (stage === "idle") lyricPlayback = null;
+    else lyricPlayback.stage = stage;
+    if (error) showToast(t(error));
+    renderLyricPlayback();
+  }
+
+  function renderLyricPlayback() {
+    for (const row of $("article-body").querySelectorAll(".lyric-row")) {
+      const index = Number(row.dataset.lyricIndex);
+      const stage = index === lyricPlayback?.index ? lyricPlayback.stage : "idle";
+      row.dataset.lyricStage = stage;
+      const play = row.querySelector('[data-lyric-action="play"]');
+      const pause = row.querySelector('[data-lyric-action="pause"]');
+      if (!play || !pause) continue;
+      const label = t(stage === "paused" ? "lyricResumeLine" : "lyricPlayLine", index + 1);
+      play.setAttribute("aria-label", label);
+      play.title = label;
+      pause.title = t("lyricPauseLine", index + 1);
+      play.setAttribute("aria-disabled", String(stage !== "idle" && stage !== "paused"));
+      pause.setAttribute("aria-disabled", String(stage !== "playing"));
+    }
   }
 
   function playMelody() {
@@ -438,6 +515,15 @@
   }
 
   function receiveSinging(event) {
+    if (lyricPlayback?.mode === "sing" && lyricPlayback.request === event.request) {
+      if (event.error === "songEngineRequired") {
+        showToast(t("lyricSpeechFallback"));
+        readLyricLine(lyricPlayback);
+      } else {
+        updateLyricPlayback(event.stage, event.error);
+      }
+      return;
+    }
     if (singing?.request !== event.request) return;
     const practice = singing.follow && event.error;
     if (event.error === "songEngineRequired" && singers.length) send("refreshVoices");
@@ -467,10 +553,7 @@
     $("stop").hidden = preparing || (!active && !melody);
     const item = activeArticle();
     const localScore = item?.importedScore;
-    const archivedLines = item?.scoreLyricLines;
-    const lyricLines = Array.isArray(archivedLines) ? item.paragraphs.flat() : [];
-    const aligned = lyricLines.length > 0 && lyricLines.length === archivedLines.length
-      && lyricLines.every((line, index) => Reading.plainText(line) === archivedLines[index]);
+    const aligned = lyricsMatchScore(item);
     const lines = Array.from($("article-body").querySelectorAll(".sentence"));
     const index = active ? singing.index : progress?.index;
     const current = localScore && !aligned ? null : lines[index];
@@ -517,11 +600,12 @@
     playWithReadingVoice(sentences, { start, follow, source: "article" });
   }
 
-  function playWithReadingVoice(items, { start = 0, follow = false, source }) {
-    send("play", { items, start, speed: state.speed, voice: state.voice, follow, source });
+  function playWithReadingVoice(items, { start = 0, follow = false, source, request }) {
+    send("play", { items, start, speed: state.speed, voice: state.voice, follow, source, ...(request == null ? {} : { request }) });
   }
 
   function renderAudio() {
+    renderLyricPlayback();
     if (currentScore()) {
       renderSong();
       return;
@@ -1083,6 +1167,12 @@
       } else showToast(t(event.key));
       break;
     case "speech":
+      if (event.source === "lyricLine") {
+        if (lyricPlayback?.mode === "speech" && lyricPlayback.request === event.request) {
+          updateLyricPlayback(event.stage === "speaking" ? "playing" : event.stage, event.error);
+        }
+        break;
+      }
       audio = event;
       if (audio.stage === "idle" && audio.source === "article") follow = false;
       if (audio.source !== "article" && audio.error) showToast(t(audio.error));
@@ -1491,6 +1581,18 @@
     ratingDraft = null;
     renderRating();
     save();
+  });
+  $("article-body").addEventListener("click", event => {
+    const button = event.target.closest("[data-lyric-action]");
+    if (!button || button.getAttribute("aria-disabled") === "true") return;
+    const index = Number(button.closest(".lyric-row").dataset.lyricIndex);
+    const pause = button.dataset.lyricAction === "pause";
+    if (lyricPlayback?.index === index) {
+      if (lyricPlayback.mode === "midi") popSongs.pauseScoreLine(pause);
+      else send(pause ? "pause" : "resume");
+    } else if (!pause) {
+      playLyricLine(index);
+    }
   });
   $("article-body").addEventListener("contextmenu", openMenu);
   $("article-title").addEventListener("contextmenu", event => openMenu(event, true));

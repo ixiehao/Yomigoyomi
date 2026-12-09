@@ -64,6 +64,16 @@ struct NativeChecks {
         let midiPlayer = MIDIPracticePlayer()
         let midiDuration = try midiPlayer.open(practice.playback)
         check(midiDuration >= 1, "macOS playback opens the imported MIDI")
+        var reachedLyricEnd = false
+        midiPlayer.onProgress = { seconds, playing in
+            if !playing && abs(seconds - 0.35) < 0.01 { reachedLyricEnd = true }
+        }
+        midiPlayer.play(from: 0.1, until: 0.35)
+        for _ in 0..<40 {
+            if reachedLyricEnd { break }
+            try await Task.sleep(for: .milliseconds(50))
+        }
+        check(reachedLyricEnd, "single-line MIDI playback stops at the selected lyric boundary")
         midiPlayer.close()
         let pianoXML = """
             <score-partwise><part id="P1"><measure number="1">

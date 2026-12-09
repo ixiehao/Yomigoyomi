@@ -16,6 +16,7 @@ final class ReadingSpeech {
     private var follow = false
     private var speed = 1.0
     private var source = "article"
+    private var request: Int?
     private var activeVoice: String?
     private var stage = Stage.idle
     private var voiceVoxVoices: [[String: String]] = []
@@ -46,9 +47,10 @@ final class ReadingSpeech {
         return !voiceVoxVoices.isEmpty
     }
 
-    func play(items: [String], start: Int, speed: Double, follow: Bool, source: String, voice: String) {
+    func play(items: [String], start: Int, speed: Double, follow: Bool, source: String, voice: String, request: Int? = nil) {
         cancelPlayback()
         self.source = source
+        self.request = request
         guard items.indices.contains(start), items.allSatisfy({ !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }) else {
             publish()
             return
@@ -219,7 +221,7 @@ final class ReadingSpeech {
             "stage": stage.rawValue,
             "index": stage == .idle ? -1 : current,
             "source": source,
-            "error": error ?? NSNull()
+            "error": error ?? NSNull(), "request": request as Any? ?? NSNull(),
         ])
     }
 }
