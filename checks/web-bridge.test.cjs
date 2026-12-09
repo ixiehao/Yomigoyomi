@@ -583,12 +583,21 @@ assert.deepEqual(messages.at(-1).items, ["あめ"]);
 rightClick();
 elements["word-add"].click();
 receive({ type: "command", name: "words" });
-elements["review-area"].listeners.click({ target: { closest: () => ({ dataset: { review: "say" } }) } });
+const clickReview = review => elements["review-area"].listeners.click({ target: { closest: () => ({ dataset: { review } }) } });
+assert.match(elements["review-area"].innerHTML, /class="review-word"[^]*data-review="say"/);
+assert.doesNotMatch(elements["review-area"].innerHTML, /data-review="say-context"/);
+clickReview("say");
 assert.equal(messages.at(-1).voice, selectedVoice);
+assert.deepEqual(messages.at(-1).items, ["あめ"]);
+clickReview("reveal");
+assert.match(elements["review-area"].innerHTML, /class="review-context"[^]*data-review="say-context"/);
+clickReview("say-context");
+assert.equal(messages.at(-1).voice, selectedVoice);
+assert.deepEqual(messages.at(-1).items, [Reading.spokenText(rainArticle.paragraphs[0][0])]);
 elements["saved-words"].listeners.click({ target: { closest: () => ({ dataset: { say: "0" } }) } });
 assert.equal(messages.at(-1).voice, selectedVoice);
 global.getSelection = () => null;
-console.log("Ruby text is excluded from word selection; right-click and both vocabulary readers use the chosen voice.");
+console.log("Ruby text is excluded from word selection. Vocabulary words and review examples use the chosen voice.");
 
 const nav = html.match(/<nav [\s\S]*?<\/nav>/u)[0];
 assert.deepEqual([...nav.matchAll(/id="([\w-]+)"/gu)].map(match => match[1])

@@ -868,14 +868,16 @@
       $("review-area").innerHTML = `<div class="review-card empty"><h2>${title}</h2><p>${message}</p></div>`;
     } else {
       const word = reviewWord;
+      const context = word.context?.trim();
       $("review-area").innerHTML = `
         <div class="review-card">
-          <div class="review-head"><h2>${et("reviewToday")}</h2>
-            <button class="icon-button review-audio" type="button" data-review="say" aria-label="${et("wordSpeak")}" title="${et("wordSpeak")}">${icon("volume")}</button></div>
-          <p class="review-word" lang="ja">${escape(word.word)}</p>
+          <h2>${et("reviewToday")}</h2>
+          <p class="review-word"><span lang="ja">${escape(word.word)}</span>
+            <button class="icon-button review-audio" type="button" data-review="say" aria-label="${et("wordSpeak")}" title="${et("wordSpeak")}">${icon("volume")}</button></p>
           ${reviewRevealed ? `<p class="review-reading" lang="ja">${escape(word.reading)}</p>
             <p class="review-meaning">${escape(meaningFor(word) || t("noMeaning"))}</p>
-            <p class="review-context" lang="ja">${escape(word.context)}</p>
+            ${context ? `<p class="review-context"><span lang="ja">${escape(context)}</span>
+              <button class="icon-button review-audio" type="button" data-review="say-context" aria-label="${et("contextSpeak")}" title="${et("contextSpeak")}">${icon("volume")}</button></p>` : ""}
             <div class="review-actions">
               <button class="review-button" type="button" data-review="again">${et("again")}</button>
               <button class="review-button" type="button" data-review="good">${et("good")}</button>
@@ -1624,6 +1626,16 @@
     if (!reviewWord || !action) return;
     if (action === "say") {
       sayWord(reviewWord);
+      return;
+    }
+    if (action === "say-context") {
+      const context = reviewWord.context?.trim();
+      if (reviewRevealed && context) {
+        const article = articlesByID.get(reviewWord.articleID);
+        const original = article && [article.title, ...article.paragraphs.flat()]
+          .find(line => Reading.plainText(line).trim() === context);
+        sayWord({ word: Reading.spokenText(original ?? context) });
+      }
       return;
     }
     if (action === "reveal") {

@@ -356,9 +356,8 @@ h1 rt { font-size: .29em; }
 }
 .review-card.empty { display: grid; align-content: center; gap: 9px; }
 .review-card.empty p, .review-note { color: var(--muted); margin: 0; line-height: 1.65; }
-.review-head { display: flex; justify-content: space-between; align-items: center; }
 .review-word { margin: 9px 0; font: 600 40px/1.4 var(--japanese); overflow-wrap: anywhere; }
-.review-audio { border-color: var(--line); }
+.review-audio { border-color: var(--line); margin-inline-start: 6px; vertical-align: middle; }
 .review-reading, .review-meaning { margin: 3px 0; color: var(--accent); font-size: 15px; }
 .review-context {
   margin: 13px 0 3px;
@@ -366,6 +365,7 @@ h1 rt { font-size: .29em; }
   padding-left: 11px;
   color: var(--muted);
   font: 16px/1.7 var(--japanese);
+  overflow-wrap: anywhere;
 }
 .review-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
 .review-button { border-color: var(--line); }
