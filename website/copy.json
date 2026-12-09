@@ -15,7 +15,7 @@
     "heroDownload": "Download for Mac",
     "heroExplore": "See how it works",
     "heroAlt": "Yomigoyomi on macOS showing an Aozora Bunko excerpt with furigana, reading controls, and a side-by-side English translation",
-    "heroCaption": "Read with furigana and a side-by-side translation.",
+    "heroCaption": "Read with furigana and a side-by-side translation. Development preview; the current download may look different.",
     "platform": "Apple silicon and Intel · macOS {os}+",
     "size": "Under 10 MB per installer",
     "practiceTitle": "Read, listen, then try it yourself.",
@@ -31,7 +31,11 @@
     "voicesAlt": "Japanese reading voice selector with a preview button in macOS app settings",
     "routineTitle": "Make the next reading easier.",
     "routineDescription": "Save a word with its pronunciation and original sentence. Review saved words and check in on your reading calendar to see how often you practice.",
-    "routineSteps": ["Save words in context", "Review vocabulary", "Check in as you read"],
+    "routineSteps": [
+      "Save words in context",
+      "Review vocabulary",
+      "Check in as you read"
+    ],
     "downloadTitle": "Download Yomigoyomi for Mac",
     "downloadDescription": "Free and open source. Choose the DMG for your Mac, then drag Yomigoyomi into Applications.",
     "apple": "Apple silicon",
@@ -40,15 +44,30 @@
     "compatibility": "Requires macOS {os} or later. The apps use ad-hoc signing without Apple notarization.",
     "faqTitle": "Before you start",
     "faq": [
-      ["Does Yomigoyomi work offline?", "Built-in readings, Japanese read-aloud with installed voices, melody playback, and vocabulary review run on your Mac. Download any optional speech engine or language packs before using those features offline."],
-      ["What does VOICEVOX add?", "The optional local engine adds character voices for Japanese read-aloud and singing. Install it separately and connect it from Settings."],
-      ["Where is my study data stored?", "Imported readings, saved vocabulary, and reading history stay on your Mac. Yomigoyomi works without a user account."]
+      [
+        "Does Yomigoyomi work offline?",
+        "Built-in readings, Japanese read-aloud with installed voices, melody playback, and vocabulary review run on your Mac. Download any optional speech engine or language packs before using those features offline."
+      ],
+      [
+        "What does VOICEVOX add?",
+        "The optional local engine adds character voices for Japanese read-aloud and singing. Install it separately and connect it from Settings."
+      ],
+      [
+        "Where is my study data stored?",
+        "Imported readings, saved vocabulary, and reading history stay on your Mac. Yomigoyomi works without a user account."
+      ]
     ],
     "source": "Source code",
     "issues": "Report an issue",
     "credits": "Content and licenses",
     "sitemap": "Sitemap",
-    "studyOnly": "For Japanese language study."
+    "studyOnly": "For Japanese language study.",
+    "monthlyTitle": "Monthly Library",
+    "monthlyDescription": "Monthly issue import is coming in a future release; it is not available in v0.1.20. After the update, download an issue and choose Library → Import Monthly Issue to read it offline.",
+    "navMain": "Main navigation",
+    "downloadHelp": "Which Mac do I have?",
+    "monthlyDownload": "Download issue",
+    "monthlyCount": "readings"
   },
   "zh-Hans": {
     "label": "简体中文",
@@ -66,7 +85,7 @@
     "heroDownload": "下载 Mac 版",
     "heroExplore": "了解学习功能",
     "heroAlt": "Yomigoyomi 的 macOS 阅读页，展示青空文库节选、假名注音、朗读工具和右侧中文译文",
-    "heroCaption": "在同一页阅读原文、查看假名与对照译文。",
+    "heroCaption": "在同一页阅读原文、查看假名与对照译文。 开发版界面预览；当前下载版本的界面可能不同。",
     "platform": "Apple 芯片与 Intel · macOS {os}+",
     "size": "单个安装包不足 10 MB",
     "practiceTitle": "读一篇，听一句，再开口。",
@@ -82,7 +101,11 @@
     "voicesAlt": "设置中的日语朗读声音选择和试听按钮",
     "routineTitle": "今天学到的词，明天接着练。",
     "routineDescription": "收藏带读音和原句的生词，按复习安排回顾。完成阅读后打卡，在阅读日历里查看学习记录。",
-    "routineSteps": ["连同原句收藏生词", "按计划复习", "阅读完成后打卡"],
+    "routineSteps": [
+      "连同原句收藏生词",
+      "按计划复习",
+      "阅读完成后打卡"
+    ],
     "downloadTitle": "下载 Yomigoyomi Mac 版",
     "downloadDescription": "免费开源。选择对应机型的 DMG，打开后将 Yomigoyomi 拖到「应用程序」。",
     "apple": "Apple 芯片版",
@@ -91,15 +114,30 @@
     "compatibility": "需要 macOS {os} 或更高版本。应用采用 ad-hoc 签名，尚无 Apple 公证。",
     "faqTitle": "开始前了解",
     "faq": [
-      ["可以离线学习吗？", "内置文章、使用已安装语音朗读、旋律播放和生词复习均在本机运行。需要额外语音引擎或翻译语言包时，可先下载再离线使用。"],
-      ["VOICEVOX 能做什么？", "VOICEVOX 是可选的本地语音引擎，为朗读和演唱提供多种人物音色。单独安装后，可在设置中连接。"],
-      ["学习资料保存在哪里？", "导入文章、生词和阅读记录保存在 Mac 本机。使用软件无需注册账号。"]
+      [
+        "可以离线学习吗？",
+        "内置文章、使用已安装语音朗读、旋律播放和生词复习均在本机运行。需要额外语音引擎或翻译语言包时，可先下载再离线使用。"
+      ],
+      [
+        "VOICEVOX 能做什么？",
+        "VOICEVOX 是可选的本地语音引擎，为朗读和演唱提供多种人物音色。单独安装后，可在设置中连接。"
+      ],
+      [
+        "学习资料保存在哪里？",
+        "导入文章、生词和阅读记录保存在 Mac 本机。使用软件无需注册账号。"
+      ]
     ],
     "source": "源代码",
     "issues": "提交问题",
     "credits": "内容来源与许可",
     "sitemap": "网站地图",
-    "studyOnly": "仅供日语学习使用。"
+    "studyOnly": "仅供日语学习使用。",
+    "monthlyTitle": "文章月刊",
+    "monthlyDescription": "月刊导入将在后续版本提供，v0.1.20 暂不支持。更新后可下载月刊，在「文库 → 导入月刊」中添加，离线阅读原文和译文。",
+    "navMain": "主要导航",
+    "downloadHelp": "如何查看 Mac 芯片型号？",
+    "monthlyDownload": "下载月刊",
+    "monthlyCount": "篇文章"
   },
   "zh-Hant": {
     "label": "繁體中文",
@@ -117,7 +155,7 @@
     "heroDownload": "下載 Mac 版",
     "heroExplore": "了解學習功能",
     "heroAlt": "Yomigoyomi 的 macOS 閱讀頁，展示青空文庫節選、假名注音、朗讀工具和右欄中文譯文",
-    "heroCaption": "在同一頁閱讀原文、查看假名與對照譯文。",
+    "heroCaption": "在同一頁閱讀原文、查看假名與對照譯文。 開發版介面預覽；目前下載版本的介面可能不同。",
     "platform": "Apple 晶片與 Intel · macOS {os}+",
     "size": "單個安裝套件不到 10 MB",
     "practiceTitle": "讀一篇，聽一句，再開口。",
@@ -133,7 +171,11 @@
     "voicesAlt": "設定中的日語朗讀聲音選擇和試聽按鈕",
     "routineTitle": "今天學到的詞，明天繼續練。",
     "routineDescription": "收藏附讀音和原句的生詞，按複習安排回顧。完成閱讀後打卡，在閱讀日曆中查看學習記錄。",
-    "routineSteps": ["連同原句收藏生詞", "按計畫複習", "閱讀完成後打卡"],
+    "routineSteps": [
+      "連同原句收藏生詞",
+      "按計畫複習",
+      "閱讀完成後打卡"
+    ],
     "downloadTitle": "下載 Yomigoyomi Mac 版",
     "downloadDescription": "免費開源。選擇對應機型的 DMG，開啟後將 Yomigoyomi 拖曳至「應用程式」。",
     "apple": "Apple 晶片版",
@@ -142,15 +184,30 @@
     "compatibility": "需要 macOS {os} 或更新版本。應用程式採用 ad-hoc 簽署，尚無 Apple 公證。",
     "faqTitle": "開始前了解",
     "faq": [
-      ["可以離線學習嗎？", "內建文章、使用已安裝語音朗讀、旋律播放和生詞複習均在本機執行。需要額外語音引擎或翻譯語言套件時，可先下載再離線使用。"],
-      ["VOICEVOX 能做什麼？", "VOICEVOX 是選用的本機語音引擎，為朗讀與演唱提供多種角色音色。另外安裝後，可在設定中連接。"],
-      ["學習資料儲存在哪裡？", "匯入文章、生詞和閱讀記錄儲存在 Mac 本機。使用軟體無須註冊帳號。"]
+      [
+        "可以離線學習嗎？",
+        "內建文章、使用已安裝語音朗讀、旋律播放和生詞複習均在本機執行。需要額外語音引擎或翻譯語言套件時，可先下載再離線使用。"
+      ],
+      [
+        "VOICEVOX 能做什麼？",
+        "VOICEVOX 是選用的本機語音引擎，為朗讀與演唱提供多種角色音色。另外安裝後，可在設定中連接。"
+      ],
+      [
+        "學習資料儲存在哪裡？",
+        "匯入文章、生詞和閱讀記錄儲存在 Mac 本機。使用軟體無須註冊帳號。"
+      ]
     ],
     "source": "原始碼",
     "issues": "回報問題",
     "credits": "內容來源與授權",
     "sitemap": "網站地圖",
-    "studyOnly": "僅供日語學習使用。"
+    "studyOnly": "僅供日語學習使用。",
+    "monthlyTitle": "文章月刊",
+    "monthlyDescription": "月刊匯入將於後續版本提供，v0.1.20 暫不支援。更新後可下載月刊，在「文庫 → 匯入月刊」中新增，離線閱讀原文與譯文。",
+    "navMain": "主要導覽",
+    "downloadHelp": "如何查看 Mac 晶片型號？",
+    "monthlyDownload": "下載月刊",
+    "monthlyCount": "篇文章"
   },
   "ja": {
     "label": "日本語",
@@ -168,7 +225,7 @@
     "heroDownload": "Mac版をダウンロード",
     "heroExplore": "学習機能を見る",
     "heroAlt": "macOS版読みごよみの読書画面。青空文庫の抜粋、ふりがな、読み上げ操作と対訳が表示されている",
-    "heroCaption": "原文とふりがな、対訳を一つの画面で読めます。",
+    "heroCaption": "原文とふりがな、対訳を一つの画面で読めます。 開発版の画面です。現在配布中のアプリとは異なる場合があります。",
     "platform": "AppleシリコンとIntel · macOS {os}以降",
     "size": "インストーラはそれぞれ10 MB未満",
     "practiceTitle": "一篇を読んで、聞いて、声に出す。",
@@ -184,7 +241,11 @@
     "voicesAlt": "日本語の読み上げ音声を選んで試聴する設定",
     "routineTitle": "今日の言葉を、明日の読書へ。",
     "routineDescription": "単語は読み方と例文ごと保存し、復習できます。読書を記録して、カレンダーで毎日の積み重ねを確認できます。",
-    "routineSteps": ["単語を例文ごと保存", "単語を復習", "読書カレンダーに記録"],
+    "routineSteps": [
+      "単語を例文ごと保存",
+      "単語を復習",
+      "読書カレンダーに記録"
+    ],
     "downloadTitle": "Mac版読みごよみをダウンロード",
     "downloadDescription": "無料のオープンソースアプリです。Macに合ったDMGを開き、Yomigoyomiを「アプリケーション」にドラッグしてください。",
     "apple": "Appleシリコン版",
@@ -193,14 +254,29 @@
     "compatibility": "macOS {os}以降が必要です。アプリはアドホック署名済みで、Appleの公証は受けていません。",
     "faqTitle": "始める前に",
     "faq": [
-      ["オフラインでも学習できますか？", "収録された文章、インストール済み音声での読み上げ、旋律再生、単語の復習はMac上で動作します。追加の音声エンジンや翻訳言語データは、必要に応じて先にダウンロードしてください。"],
-      ["VOICEVOXで何ができますか？", "VOICEVOXは読み上げと歌唱用のオプションの音声エンジンです。別途インストールすると、設定から接続してキャラクターボイスを使えます。"],
-      ["学習データはどこに保存されますか？", "取り込んだ文章、単語帳、読書履歴はMacに保存されます。アカウント登録は不要です。"]
+      [
+        "オフラインでも学習できますか？",
+        "収録された文章、インストール済み音声での読み上げ、旋律再生、単語の復習はMac上で動作します。追加の音声エンジンや翻訳言語データは、必要に応じて先にダウンロードしてください。"
+      ],
+      [
+        "VOICEVOXで何ができますか？",
+        "VOICEVOXは読み上げと歌唱用のオプションの音声エンジンです。別途インストールすると、設定から接続してキャラクターボイスを使えます。"
+      ],
+      [
+        "学習データはどこに保存されますか？",
+        "取り込んだ文章、単語帳、読書履歴はMacに保存されます。アカウント登録は不要です。"
+      ]
     ],
     "source": "ソースコード",
     "issues": "問題を報告",
     "credits": "出典とライセンス",
     "sitemap": "サイトマップ",
-    "studyOnly": "日本語学習用のアプリです。"
+    "studyOnly": "日本語学習用のアプリです。",
+    "monthlyTitle": "文庫の月刊号",
+    "monthlyDescription": "月刊号の読み込みは今後のバージョンで提供予定です。v0.1.20 には対応していません。更新後は月刊号をダウンロードし、「文庫 → 月刊号を読み込む」から追加できます。",
+    "navMain": "メインナビゲーション",
+    "downloadHelp": "Macのチップを確認する",
+    "monthlyDownload": "月刊号をダウンロード",
+    "monthlyCount": "本の記事"
   }
 }

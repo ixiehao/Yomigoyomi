@@ -1,5 +1,7 @@
 """Generate the public Yomigoyomi site as static HTML using the standard library."""
 import argparse
+from calendar import month_name
+from hashlib import sha256
 from html import escape
 import json
 from pathlib import Path
@@ -15,7 +17,7 @@ BASE = "https://ixiehao.github.io/Yomigoyomi/"
 BRAND = {"en": "Yomigoyomi", "ja": "読みごよみ", "zh-Hans": "日语每日一读"}
 BRAND_TITLE = " · ".join(BRAND.values())
 ROUTES = {"en": "", "zh-Hans": "zh-hans/", "zh-Hant": "zh-hant/", "ja": "ja/"}
-DIMENSIONS = {"hero": (1280, 974), "reading": (2150, 152), "song": (852, 120), "voice": (816, 83)}
+DIMENSIONS = {"hero": (1197, 904), "reading": (1060, 60), "song": (1060, 60), "voice": (808, 87)}
 
 
 def build(output):
@@ -46,6 +48,24 @@ def build(output):
     copyfile(SOURCE / "site.css", output / "site.css")
     copyfile(ROOT / "Assets/Logo.png", assets / "logo.png")
     copyfile(SOURCE / "assets/icon.png", assets / "icon.png")
+    library = output / "library"
+    library.mkdir(exist_ok=True)
+    monthly = []
+    issues = []
+    for volume in sorted((ROOT / "library").glob("Yomigoyomi-Library-????-??.json"), reverse=True):
+        data = volume.read_bytes()
+        issue = json.loads(data)
+        stamp = issue["issue"]
+        if not re.fullmatch(r"20[0-9]{2}-(0[1-9]|1[0-2])", stamp) or volume.name != f"Yomigoyomi-Library-{stamp}.json":
+            raise ValueError(f"Invalid monthly issue: {volume.name}")
+        (library / volume.name).write_bytes(data)
+        monthly.append((stamp, volume.name, len(issue["articles"])))
+        issues.append({
+            "month": stamp, "revision": issue["revision"], "articleCount": len(issue["articles"]),
+            "size": len(data), "sha256": sha256(data).hexdigest(),
+        })
+    (library / "index.json").write_text(json.dumps({"version": 1, "issues": issues}), encoding="utf-8")
+
     urls = {lang: BASE + route for lang, route in ROUTES.items()}
     alternates = "\n".join(
         f'  <link rel="alternate" hreflang="{lang}" href="{url}">'
@@ -73,7 +93,7 @@ def build(output):
         for name, filename in page_files.items():
             folder = SOURCE / "assets" if name == "hero" or lang == "ja" else ROOT / "Assets/screenshots"
             copyfile(folder / filename, assets / filename)
-            width, height = (852, 96) if name == "song" and lang == "ja" else DIMENSIONS[name]
+            width, height = DIMENSIONS[name]
             page.update({f"{name}_image": f"{prefix}assets/{filename}", f"{name}_width": width, f"{name}_height": height})
         share = f"share-{lang}.jpg"
         copyfile(SOURCE / "assets" / share, assets / share)
@@ -101,8 +121,19 @@ def build(output):
             "downloadUrl": list(downloads.values()),
             "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD", "url": urls[lang] + "#download"},
         }
+        monthly_links = []
+        for stamp, filename, count in monthly:
+            year, month = (int(part) for part in stamp.split("-"))
+            label = f"{month_name[month]} {year}" if lang == "en" else f"{year} 年 {month} 月"
+            monthly_links.append(
+                f'<li><a href="{prefix}library/{filename}" download>'
+                f'<span><strong>{escape(label)}</strong><small>{count} {escape(copy["monthlyCount"])}</small></span>'
+                f'<span class="monthly-action">{escape(copy["monthlyDownload"])} <span aria-hidden="true">↓</span></span>'
+                f'</a></li>'
+            )
         page.update(
             lang=lang,
+            monthly_links="\n".join(monthly_links),
             brand_title=escape(BRAND_TITLE),
             brand_label=" · ".join(f'<span lang="{language}">{escape(name)}</span>' for language, name in BRAND.items()),
             prefix=prefix,
@@ -116,6 +147,10 @@ def build(output):
             languages="\n".join(languages),
             schema=json.dumps(schema, ensure_ascii=False).replace("<", "\\u003c"),
             routine_steps="\n".join(f"            <li>{escape(step)}</li>" for step in copy["routineSteps"]),
+            chip_help_url={"en": "https://support.apple.com/en-us/116943",
+                           "zh-Hans": "https://support.apple.com/zh-cn/116943",
+                           "zh-Hant": "https://support.apple.com/zh-tw/116943",
+                           "ja": "https://support.apple.com/ja-jp/116943"}[lang],
             apple_url=downloads["AppleSilicon"],
             intel_url=downloads["Intel"],
             apple_size=f'{installers["AppleSilicon"] / 1_000_000:.1f}',

@@ -1,5 +1,6 @@
 """Check public pages, their links, and search metadata before deployment."""
 import argparse
+from hashlib import sha256
 from html.parser import HTMLParser
 import json
 from pathlib import Path
@@ -42,6 +43,16 @@ def check(root):
     pages = {lang: Page(root / route / "index.html") for lang, route in ROUTES.items()}
     sitemap = ET.parse(root / "sitemap.xml")
     assert {node.text for node in sitemap.findall(".//{*}loc")} == set(urls.values()), "Sitemap URLs"
+
+    index = json.loads((root / "library/index.json").read_text(encoding="utf-8"))
+    assert index["version"] == 1, "Monthly catalogue version"
+    for issue in index["issues"]:
+        name = f'Yomigoyomi-Library-{issue["month"]}.json'
+        data = (root / "library" / name).read_bytes()
+        volume = json.loads(data)
+        assert len(data) == issue["size"] and sha256(data).hexdigest() == issue["sha256"], name
+        assert volume["issue"] == issue["month"] and volume["revision"] == issue["revision"], name
+        assert len(volume["articles"]) == issue["articleCount"], name
 
     for lang, page in pages.items():
         tags = page.tags

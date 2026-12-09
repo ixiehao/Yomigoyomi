@@ -21,6 +21,7 @@ a { color: inherit; text-underline-offset: .22em; }
 a:focus-visible, summary:focus-visible { outline: 3px solid #2170ce; outline-offset: 4px; }
 h2, h3 { line-height: 1.19; text-wrap: balance; }
 p, li { overflow-wrap: break-word; }
+section[id] { scroll-margin-block-start: 1rem; }
 .shell { width: min(100% - 4rem, 76rem); margin-inline: auto; }
 
 .skip {
@@ -167,9 +168,37 @@ h2 { font: 600 clamp(1.8rem, 3.6vw, 2.85rem)/1.12 var(--display); letter-spacing
 }
 .download-choice:hover { background: #dbeafe; }
 .download-choice span { color: #3f5d85; font-size: .875rem; font-weight: 500; }
-.download-meta, .release-link { grid-column: 1 / -1; font-size: .91rem; }
+.download-meta, .download-help, .release-link { grid-column: 1 / -1; font-size: .91rem; }
+.download-help, .release-link { width: fit-content; }
 .download-panel .download-meta { margin-top: .25rem; }
 .download-panel a:focus-visible { outline-color: #9fccff; }
+
+#monthly-library { padding-block: 3rem 3.5rem; }
+.monthly-issues {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: .75rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.monthly-issues a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 5rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: .7rem;
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+}
+.monthly-issues a:hover { border-color: #aac2e1; background: #f3f7fc; }
+.monthly-issues strong, .monthly-issues small { display: block; }
+.monthly-issues small { color: var(--muted); }
+.monthly-action { color: var(--accent); font-size: .9rem; font-weight: 700; text-align: end; }
 
 .faq { padding-bottom: 3.65rem; }
 .faq h2 { margin-bottom: .8rem; }
@@ -194,6 +223,7 @@ h2 { font: 600 clamp(1.8rem, 3.6vw, 2.85rem)/1.12 var(--display); letter-spacing
   .shell { width: calc(100% - 1.8rem); }
   .primary-nav { margin-inline-start: auto; }
   .language-nav { width: 100%; padding-inline-start: 0; border: 0; gap: .35rem; }
+  .primary-nav a, .language-nav a { display: inline-flex; align-items: center; min-height: 44px; }
   .language-nav a { padding: .35rem .48rem; }
   .hero { padding-top: 2.3rem; }
   .hero-actions { margin-top: 1.25rem; }

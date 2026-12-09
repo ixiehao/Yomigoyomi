@@ -36,9 +36,10 @@ $other_og_locales
         <img src="${prefix}assets/logo.png" width="44" height="44" alt="">
         <span class="brand-title">$brand_label</span>
       </a>
-      <nav class="primary-nav">
+      <nav class="primary-nav" aria-label="$navMain">
         <a href="#practice">$navPractice</a>
         <a href="#download">$navDownload</a>
+        <a href="#monthly-library">$monthlyTitle</a>
       </nav>
       <nav class="language-nav" aria-label="$navLanguages">
 $languages
@@ -114,9 +115,18 @@ $routine_steps
             <strong>$intel</strong><span>DMG · $intel_size MB</span>
           </a>
           <p class="download-meta">$compatibility</p>
+          <a class="download-help" href="$chip_help_url">$downloadHelp</a>
           <a class="release-link" href="$release_url">$release</a>
         </div>
       </div>
+    </section>
+
+    <section class="practice shell" id="monthly-library" aria-labelledby="monthly-title">
+      <div class="section-heading">
+        <h2 id="monthly-title">$monthlyTitle</h2>
+        <p>$monthlyDescription</p>
+      </div>
+      <ul class="monthly-issues">$monthly_links</ul>
     </section>
 
     <section class="faq shell" aria-labelledby="faq-title">
