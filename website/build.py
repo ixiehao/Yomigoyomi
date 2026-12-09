@@ -12,6 +12,8 @@ SOURCE = Path(__file__).resolve().parent
 ROOT = SOURCE.parent
 REPOSITORY = "https://github.com/ixiehao/Yomigoyomi"
 BASE = "https://ixiehao.github.io/Yomigoyomi/"
+BRAND = {"en": "Yomigoyomi", "ja": "読みごよみ", "zh-Hans": "日语每日一读"}
+BRAND_TITLE = " · ".join(BRAND.values())
 ROUTES = {"en": "", "zh-Hans": "zh-hans/", "zh-Hant": "zh-hant/", "ja": "ja/"}
 DIMENSIONS = {"hero": (1280, 974), "reading": (2150, 152), "song": (852, 120), "voice": (816, 83)}
 
@@ -61,6 +63,7 @@ def build(output):
         path = output / route
         path.mkdir(parents=True, exist_ok=True)
         page = {key: escape(value.format(os=os_version)) for key, value in copy.items() if isinstance(value, str)}
+        page["title"] = f'{escape(BRAND_TITLE)}｜{page["title"]}'
         if max(installers.values()) >= 10_000_000:
             page["size"] = ""
         page["size_note"] = f'<p class="platform">{page["size"]}</p>' if page["size"] else ""
@@ -86,8 +89,8 @@ def build(output):
         schema = {
             "@context": "https://schema.org",
             "@type": "SoftwareApplication",
-            "name": "Yomigoyomi",
-            "alternateName": ["よみごよみ", "日语每日一读"],
+            "name": BRAND_TITLE,
+            "alternateName": list(BRAND.values()),
             "applicationCategory": "EducationalApplication",
             "operatingSystem": f"macOS {os_version}+",
             "softwareVersion": version,
@@ -100,6 +103,8 @@ def build(output):
         }
         page.update(
             lang=lang,
+            brand_title=escape(BRAND_TITLE),
+            brand_label=" · ".join(f'<span lang="{language}">{escape(name)}</span>' for language, name in BRAND.items()),
             prefix=prefix,
             home="./",
             canonical=urls[lang],

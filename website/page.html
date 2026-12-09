@@ -8,7 +8,7 @@
   <link rel="canonical" href="$canonical">
 $alternates
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Yomigoyomi">
+  <meta property="og:site_name" content="$brand_title">
   <meta property="og:title" content="$title">
   <meta property="og:description" content="$description">
   <meta property="og:url" content="$canonical">
@@ -34,7 +34,7 @@ $other_og_locales
     <div class="shell header-row">
       <a class="brand" href="$home">
         <img src="${prefix}assets/logo.png" width="44" height="44" alt="">
-        <span>Yomigoyomi <span class="brand-kana" lang="ja">よみごよみ</span></span>
+        <span class="brand-title">$brand_label</span>
       </a>
       <nav class="primary-nav">
         <a href="#practice">$navPractice</a>
@@ -129,7 +129,7 @@ $faq_items
 
   <footer class="site-footer">
     <div class="shell footer-row">
-      <div><strong>Yomigoyomi</strong><p>$studyOnly</p></div>
+      <div><strong class="brand-title">$brand_label</strong><p>$studyOnly</p></div>
       <nav>
         <a href="$repository">$source</a>
         <a href="$repository/issues">$issues</a>

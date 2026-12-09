@@ -44,7 +44,8 @@ p, li { overflow-wrap: break-word; }
 }
 .brand { display: inline-flex; align-items: center; gap: .45rem; font-weight: 750; text-decoration: none; }
 .brand img { flex: 0 0 auto; }
-.brand-kana { margin-inline-start: .35rem; color: var(--muted); font-size: .88rem; font-weight: 500; white-space: nowrap; }
+.brand-title { font-size: .94rem; }
+.brand-title span { white-space: nowrap; }
 .primary-nav, .language-nav { display: flex; align-items: center; flex-wrap: wrap; gap: .3rem; }
 .primary-nav { margin-inline-start: auto; }
 .primary-nav a, .language-nav a { padding: .45rem .55rem; font-size: .88rem; text-decoration: none; }
@@ -194,7 +195,6 @@ h2 { font: 600 clamp(1.8rem, 3.6vw, 2.85rem)/1.12 var(--display); letter-spacing
   .primary-nav { margin-inline-start: auto; }
   .language-nav { width: 100%; padding-inline-start: 0; border: 0; gap: .35rem; }
   .language-nav a { padding: .35rem .48rem; }
-  .brand-kana { display: none; }
   .hero { padding-top: 2.3rem; }
   .hero-actions { margin-top: 1.25rem; }
   .feature-grid, .feature.reading, .routine, .download-panel { grid-template-columns: 1fr; }
