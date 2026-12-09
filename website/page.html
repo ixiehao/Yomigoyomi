@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="$lang">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>$title</title>
+  <meta name="description" content="$description">
+  <link rel="canonical" href="$canonical">
+$alternates
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Yomigoyomi">
+  <meta property="og:title" content="$title">
+  <meta property="og:description" content="$description">
+  <meta property="og:url" content="$canonical">
+  <meta property="og:locale" content="$ogLocale">
+$other_og_locales
+  <meta property="og:image" content="$share_image">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="$heroAlt">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="$title">
+  <meta name="twitter:description" content="$description">
+  <meta name="twitter:image" content="$share_image">
+  <meta name="twitter:image:alt" content="$heroAlt">
+  <meta name="theme-color" content="#fbfcfd">
+  <link rel="icon" type="image/png" href="${prefix}assets/icon.png">
+  <link rel="stylesheet" href="${prefix}site.css">
+  <script type="application/ld+json">$schema</script>
+</head>
+<body>
+  <a class="skip" href="#main">$skip</a>
+  <header class="site-header">
+    <div class="shell header-row">
+      <a class="brand" href="$home">
+        <img src="${prefix}assets/logo.png" width="44" height="44" alt="">
+        <span>Yomigoyomi <span class="brand-kana" lang="ja">よみごよみ</span></span>
+      </a>
+      <nav class="primary-nav">
+        <a href="#practice">$navPractice</a>
+        <a href="#download">$navDownload</a>
+      </nav>
+      <nav class="language-nav" aria-label="$navLanguages">
+$languages
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="product-kind">$heroCategory</p>
+        <h1 id="hero-title">$heroFirst <span>$heroSecond</span></h1>
+        <p class="hero-description">$heroDescription</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#download">$heroDownload</a>
+          <a class="button secondary" href="#practice">$heroExplore</a>
+        </div>
+        <p class="platform">$platform</p>
+        $size_note
+      </div>
+      <figure class="hero-visual">
+        <img src="$hero_image" width="$hero_width" height="$hero_height" alt="$heroAlt" fetchpriority="high">
+        <figcaption>$heroCaption</figcaption>
+      </figure>
+    </section>
+
+    <section class="practice shell" id="practice">
+      <div class="section-heading">
+        <h2>$practiceTitle</h2>
+        <p>$practiceDescription</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature reading">
+          <div>
+            <h3>$readingTitle</h3>
+            <p>$readingBody</p>
+          </div>
+          <img src="$reading_image" width="$reading_width" height="$reading_height" alt="$readingAlt" loading="lazy">
+        </article>
+        <article class="feature">
+          <h3>$songsTitle</h3>
+          <p>$songsBody</p>
+          <img src="$song_image" width="$song_width" height="$song_height" alt="$songsAlt" loading="lazy">
+        </article>
+        <article class="feature">
+          <h3>$voicesTitle</h3>
+          <p>$voicesBody</p>
+          <img src="$voice_image" width="$voice_width" height="$voice_height" alt="$voicesAlt" loading="lazy">
+        </article>
+      </div>
+      <div class="routine">
+        <div>
+          <h3>$routineTitle</h3>
+          <p>$routineDescription</p>
+        </div>
+        <ol>
+$routine_steps
+        </ol>
+      </div>
+    </section>
+
+    <section class="downloads shell" id="download">
+      <div class="download-panel">
+        <div>
+          <h2>$downloadTitle</h2>
+          <p>$downloadDescription</p>
+        </div>
+        <div class="download-actions">
+          <a class="button download-choice" href="$apple_url">
+            <strong>$apple</strong><span>DMG · $apple_size MB</span>
+          </a>
+          <a class="button download-choice" href="$intel_url">
+            <strong>$intel</strong><span>DMG · $intel_size MB</span>
+          </a>
+          <p class="download-meta">$compatibility</p>
+          <a class="release-link" href="$release_url">$release</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq shell" aria-labelledby="faq-title">
+      <h2 id="faq-title">$faqTitle</h2>
+      <div class="faq-list">
+$faq_items
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-row">
+      <div><strong>Yomigoyomi</strong><p>$studyOnly</p></div>
+      <nav>
+        <a href="$repository">$source</a>
+        <a href="$repository/issues">$issues</a>
+        <a href="$repository/blob/main/docs/content.md">$credits</a>
+        <a href="${prefix}sitemap.xml">$sitemap</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

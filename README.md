@@ -4,7 +4,9 @@
 
 English · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md)
 
-A macOS app for Japanese language study. Read Japanese with furigana, listen and repeat, and review words in context.
+Yomigoyomi is a lightweight, native macOS app for learning Japanese. Read with furigana, listen to Japanese read aloud on your Mac, and practice shadowing one sentence at a time. Save words in context, review them, and track your daily reading in the calendar.
+
+Use the built-in macOS voices for reading, or connect your local VOICEVOX engine for more character voices and singing. [Official website](https://ixiehao.github.io/Yomigoyomi/)
 
 ## Install
 

@@ -1,0 +1,139 @@
+"""Generate the public Yomigoyomi site as static HTML using the standard library."""
+import argparse
+from html import escape
+import json
+from pathlib import Path
+import re
+from shutil import copyfile
+from string import Template
+from xml.etree import ElementTree as ET
+
+SOURCE = Path(__file__).resolve().parent
+ROOT = SOURCE.parent
+REPOSITORY = "https://github.com/ixiehao/Yomigoyomi"
+BASE = "https://ixiehao.github.io/Yomigoyomi/"
+ROUTES = {"en": "", "zh-Hans": "zh-hans/", "zh-Hant": "zh-hant/", "ja": "ja/"}
+DIMENSIONS = {"hero": (1280, 974), "reading": (2150, 152), "song": (852, 120), "voice": (816, 83)}
+
+
+def build(output):
+    localizations = json.loads((SOURCE / "copy.json").read_text(encoding="utf-8"))
+    release = json.loads((SOURCE / "release.json").read_text(encoding="utf-8"))
+    template = Template((SOURCE / "page.html").read_text(encoding="utf-8"))
+    version = release["version"]
+    os_version = release["minimumMacOS"]
+    if not re.fullmatch(r"\d+\.\d+\.\d+", version) or not os_version.isdecimal():
+        raise ValueError("Invalid release or macOS version")
+    installers = release["installers"]
+    if set(installers) != {"AppleSilicon", "Intel"} or any(type(size) is not int or size <= 0 for size in installers.values()):
+        raise ValueError("Both published installers need a file size in bytes")
+    if set(localizations) != set(ROUTES):
+        raise ValueError("Page copy and published languages must match")
+    text_keys = set(localizations["en"])
+    for lang, copy in localizations.items():
+        if set(copy) != text_keys:
+            raise ValueError(f"Missing or extra translation keys in {lang}")
+        for key in text_keys - {"routineSteps", "faq"}:
+            if not isinstance(copy[key], str) or not copy[key].strip():
+                raise ValueError(f"Blank {lang} translation for {key}")
+        if len(copy["routineSteps"]) != 3 or len(copy["faq"]) != 3:
+            raise ValueError(f"Missing learning steps or help entries in {lang}")
+
+    assets = output / "assets"
+    assets.mkdir(parents=True, exist_ok=True)
+    copyfile(SOURCE / "site.css", output / "site.css")
+    copyfile(ROOT / "Assets/Logo.png", assets / "logo.png")
+    copyfile(SOURCE / "assets/icon.png", assets / "icon.png")
+    urls = {lang: BASE + route for lang, route in ROUTES.items()}
+    alternates = "\n".join(
+        f'  <link rel="alternate" hreflang="{lang}" href="{url}">'
+        for lang, url in {**urls, "x-default": urls["en"]}.items()
+    )
+    release_url = f"{REPOSITORY}/releases/tag/v{version}"
+    downloads = {
+        arch: f"{REPOSITORY}/releases/download/v{version}/Yomigoyomi-{version}-Mac-{arch}.dmg"
+        for arch in installers
+    }
+
+    for lang, copy in localizations.items():
+        route = ROUTES[lang]
+        prefix = "../" if route else "./"
+        path = output / route
+        path.mkdir(parents=True, exist_ok=True)
+        page = {key: escape(value.format(os=os_version)) for key, value in copy.items() if isinstance(value, str)}
+        if max(installers.values()) >= 10_000_000:
+            page["size"] = ""
+        page["size_note"] = f'<p class="platform">{page["size"]}</p>' if page["size"] else ""
+
+        page_files = {"hero": f"reader-{lang}.jpg"}
+        page_files.update({name: f"{name}-{lang}.jpg" for name in ("reading", "song", "voice")})
+        for name, filename in page_files.items():
+            folder = SOURCE / "assets" if name == "hero" or lang == "ja" else ROOT / "Assets/screenshots"
+            copyfile(folder / filename, assets / filename)
+            width, height = (852, 96) if name == "song" and lang == "ja" else DIMENSIONS[name]
+            page.update({f"{name}_image": f"{prefix}assets/{filename}", f"{name}_width": width, f"{name}_height": height})
+        share = f"share-{lang}.jpg"
+        copyfile(SOURCE / "assets" / share, assets / share)
+        page["share_image"] = f"{BASE}assets/{share}"
+
+        languages = []
+        for other in ROUTES:
+            current = ' aria-current="page"' if other == lang else ""
+            languages.append(
+                f'        <a href="{prefix}{ROUTES[other]}" hreflang="{other}" lang="{other}"{current}>'
+                f'{escape(localizations[other]["label"])}</a>'
+            )
+        schema = {
+            "@context": "https://schema.org",
+            "@type": "SoftwareApplication",
+            "name": "Yomigoyomi",
+            "alternateName": ["よみごよみ", "日语每日一读"],
+            "applicationCategory": "EducationalApplication",
+            "operatingSystem": f"macOS {os_version}+",
+            "softwareVersion": version,
+            "inLanguage": lang,
+            "url": urls[lang],
+            "description": copy["description"],
+            "screenshot": f'{BASE}assets/{page_files["hero"]}',
+            "downloadUrl": list(downloads.values()),
+            "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD", "url": urls[lang] + "#download"},
+        }
+        page.update(
+            lang=lang,
+            prefix=prefix,
+            home="./",
+            canonical=urls[lang],
+            alternates=alternates,
+            other_og_locales="\n".join(
+                f'  <meta property="og:locale:alternate" content="{escape(item["ogLocale"])}">'
+                for key, item in localizations.items() if key != lang
+            ),
+            languages="\n".join(languages),
+            schema=json.dumps(schema, ensure_ascii=False).replace("<", "\\u003c"),
+            routine_steps="\n".join(f"            <li>{escape(step)}</li>" for step in copy["routineSteps"]),
+            apple_url=downloads["AppleSilicon"],
+            intel_url=downloads["Intel"],
+            apple_size=f'{installers["AppleSilicon"] / 1_000_000:.1f}',
+            intel_size=f'{installers["Intel"] / 1_000_000:.1f}',
+            release_url=release_url,
+            faq_items="\n".join(
+                f"        <details><summary>{escape(question)}</summary><p>{escape(answer)}</p></details>"
+                for question, answer in copy["faq"]
+            ),
+            repository=REPOSITORY,
+        )
+        (path / "index.html").write_text(template.substitute(page), encoding="utf-8")
+
+    namespace = "http://www.sitemaps.org/schemas/sitemap/0.9"
+    sitemap = ET.Element("urlset", xmlns=namespace)
+    for address in urls.values():
+        ET.SubElement(ET.SubElement(sitemap, "url"), "loc").text = address
+    ET.indent(sitemap)
+    ET.ElementTree(sitemap).write(output / "sitemap.xml", encoding="utf-8", xml_declaration=True)
+    (output / ".nojekyll").touch()
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output", type=Path)
+    build(parser.parse_args().output)

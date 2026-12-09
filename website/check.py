@@ -1,0 +1,84 @@
+"""Check public pages, their links, and search metadata before deployment."""
+import argparse
+from html.parser import HTMLParser
+import json
+from pathlib import Path
+from urllib.parse import urljoin, urlsplit
+from xml.etree import ElementTree as ET
+
+from build import BASE, REPOSITORY, ROUTES
+
+
+class Page(HTMLParser):
+    def __init__(self, path):
+        super().__init__()
+        self.tags = {}
+        self.ids = set()
+        self.schema = ""
+        self.in_schema = False
+        self.feed(path.read_text(encoding="utf-8"))
+        self.close()
+
+    def handle_starttag(self, tag, attributes):
+        attrs = dict(attributes)
+        self.tags.setdefault(tag, []).append(attrs)
+        if "id" in attrs:
+            self.ids.add(attrs["id"])
+        if tag == "script":
+            self.in_schema = attrs.get("type") == "application/ld+json"
+
+    def handle_endtag(self, tag):
+        if tag == "script":
+            self.in_schema = False
+
+    def handle_data(self, data):
+        if self.in_schema:
+            self.schema += data
+
+
+def check(root):
+    urls = {lang: BASE + route for lang, route in ROUTES.items()}
+    alternates = {**urls, "x-default": BASE}
+    pages = {lang: Page(root / route / "index.html") for lang, route in ROUTES.items()}
+    sitemap = ET.parse(root / "sitemap.xml")
+    assert {node.text for node in sitemap.findall(".//{*}loc")} == set(urls.values()), "Sitemap URLs"
+
+    for lang, page in pages.items():
+        tags = page.tags
+        address = urls[lang]
+        meta = {tag.get("name", tag.get("property")): tag["content"] for tag in tags["meta"] if "content" in tag}
+        assert tags["html"] == [{"lang": lang}] and len(tags["h1"]) == 1, lang
+        assert len(tags["title"]) == 1 and meta["description"], lang
+        assert [tag["href"] for tag in tags["link"] if tag["rel"] == "canonical"] == [address], lang
+        assert {tag["hreflang"]: tag["href"] for tag in tags["link"] if tag["rel"] == "alternate"} == alternates, lang
+        assert meta["og:url"] == address and meta["twitter:image"] == meta["og:image"], lang
+        assert meta["og:image"].startswith(BASE) and (root / meta["og:image"][len(BASE):]).is_file(), lang
+
+        schema = json.loads(page.schema)
+        assert schema["@type"] == "SoftwareApplication" and schema["offers"]["price"] == 0, lang
+        assert schema["inLanguage"] == lang and schema["url"] == address, lang
+        release = schema["softwareVersion"]
+        release_files = {f"{REPOSITORY}/releases/download/v{release}/Yomigoyomi-{release}-Mac-{arch}.dmg"
+                         for arch in ("AppleSilicon", "Intel")}
+        assert set(schema["downloadUrl"]) == release_files, lang
+        assert {tag["href"] for tag in tags["a"] if tag["href"].endswith(".dmg")} == release_files, lang
+
+        for element, attr in (("a", "href"), ("link", "href"), ("img", "src")):
+            for tag in tags[element]:
+                reference = tag[attr]
+                if not urlsplit(reference).netloc:
+                    target = urljoin(address, reference)
+                    resource, _, anchor = target.partition("#")
+                    assert resource.startswith(BASE), (lang, reference)
+                    path = root / resource[len(BASE):]
+                    assert (path / "index.html" if path.is_dir() else path).is_file(), (lang, reference)
+                    if anchor:
+                        assert resource == address and anchor in page.ids, (lang, reference)
+
+    print(f"Verified {len(pages)} locales, sitemap, metadata, assets, and download links")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output", type=Path)
+    check(parser.parse_args().output)

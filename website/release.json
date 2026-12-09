@@ -1,0 +1,8 @@
+{
+  "version": "0.1.18",
+  "minimumMacOS": "14",
+  "installers": {
+    "AppleSilicon": 8211798,
+    "Intel": 8261790
+  }
+}

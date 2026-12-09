@@ -1,10 +1,12 @@
 <p align="center"><img src="Assets/Logo.png" width="104" height="104" alt="從攤開的書頁上升起的朝陽"></p>
 
-# Yomigoyomi · よみごよみ
+# Yomigoyomi · よみごよみ · 日語每日一讀
 
 [English](README.md) · [简体中文](README.zh-Hans.md) · 繁體中文
 
-一款僅供日語學習使用的 Mac 應用程式。閱讀附有假名的日語原文，聽一句、跟讀一句，再搭配原句複習生詞。
+一款輕巧原生的 macOS 日語學習軟體。閱讀附有假名注音的日語原文，使用本機朗讀並逐句跟讀。隨手收藏生詞、搭配原句複習，並在閱讀日曆記錄每天的學習進度。
+
+朗讀可使用 macOS 內建語音，也可以連接本機的 VOICEVOX，擴充角色音色與合成演唱功能。僅供日語學習使用。[造訪官網](https://ixiehao.github.io/Yomigoyomi/zh-hant/)
 
 ## 安裝
 

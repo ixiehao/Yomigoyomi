@@ -1,6 +1,7 @@
 .DS_Store
 .build/
 dist/
+website/__pycache__/
 *.xcuserstate
 *.sqlite3
 *.sqlite3-shm
