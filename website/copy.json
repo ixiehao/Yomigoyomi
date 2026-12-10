@@ -9,8 +9,8 @@
     "navDownload": "Download",
     "navLanguages": "Language",
     "heroCategory": "A Japanese learning app for macOS",
-    "heroFirst": "Read Japanese",
-    "heroSecond": "every day.",
+    "heroFirst": "Five minutes a day.",
+    "heroSecond": "Read Japanese with ease.",
     "heroDescription": "Start with a short Japanese reading. Check the furigana, listen and repeat, then save new words with the sentences you found them in.",
     "heroDownload": "Download for Mac",
     "heroExplore": "See how it works",
@@ -67,7 +67,8 @@
     "navMain": "Main navigation",
     "downloadHelp": "Which Mac do I have?",
     "monthlyDownload": "Download issue",
-    "monthlyCount": "readings"
+    "monthlyCount": "readings",
+    "brandStory": "“Goyomi” evokes a calendar, and “go” brings to mind the number five. Take five minutes each day to make Japanese reading a habit."
   },
   "zh-Hans": {
     "label": "简体中文",
@@ -79,8 +80,8 @@
     "navDownload": "下载",
     "navLanguages": "选择语言",
     "heroCategory": "轻量原生的 macOS 日语学习软件",
-    "heroFirst": "日语",
-    "heroSecond": "每日一读。",
+    "heroFirst": "每天 5 分钟，",
+    "heroSecond": "轻松读日语。",
     "heroDescription": "从一篇日语原文开始。看假名、听朗读、逐句跟读，再把生词和原句一起存下来。",
     "heroDownload": "下载 Mac 版",
     "heroExplore": "了解学习功能",
@@ -137,7 +138,8 @@
     "navMain": "主要导航",
     "downloadHelp": "如何查看 Mac 芯片型号？",
     "monthlyDownload": "下载月刊",
-    "monthlyCount": "篇文章"
+    "monthlyCount": "篇文章",
+    "brandStory": "「ごよみ」让人联想到日历，「ご」也让人想起数字 5。每天花 5 分钟，让日语阅读成为习惯。"
   },
   "zh-Hant": {
     "label": "繁體中文",
@@ -149,8 +151,8 @@
     "navDownload": "下載",
     "navLanguages": "選擇語言",
     "heroCategory": "輕量原生的 macOS 日語學習軟體",
-    "heroFirst": "日語",
-    "heroSecond": "每日一讀。",
+    "heroFirst": "每天 5 分鐘，",
+    "heroSecond": "輕鬆讀日語。",
     "heroDescription": "從一篇日語原文開始。看假名、聽朗讀、逐句跟讀，再把生詞和原句一起儲存。",
     "heroDownload": "下載 Mac 版",
     "heroExplore": "了解學習功能",
@@ -207,7 +209,8 @@
     "navMain": "主要導覽",
     "downloadHelp": "如何查看 Mac 晶片型號？",
     "monthlyDownload": "下載月刊",
-    "monthlyCount": "篇文章"
+    "monthlyCount": "篇文章",
+    "brandStory": "「ごよみ」讓人聯想到日曆，「ご」也讓人想起數字 5。每天花 5 分鐘，讓日語閱讀成為習慣。"
   },
   "ja": {
     "label": "日本語",
@@ -219,8 +222,8 @@
     "navDownload": "ダウンロード",
     "navLanguages": "言語を選択",
     "heroCategory": "macOSの日本語学習アプリ",
-    "heroFirst": "日本語を、",
-    "heroSecond": "毎日ひと読み。",
+    "heroFirst": "毎日5分、",
+    "heroSecond": "気軽に日本語を読もう。",
     "heroDescription": "短い日本語の文章から始めましょう。ふりがなを確認し、読み上げを聞いて声に出し、知らない単語は例文ごと保存できます。",
     "heroDownload": "Mac版をダウンロード",
     "heroExplore": "学習機能を見る",
@@ -277,6 +280,7 @@
     "navMain": "メインナビゲーション",
     "downloadHelp": "Macのチップを確認する",
     "monthlyDownload": "月刊号をダウンロード",
-    "monthlyCount": "本の記事"
+    "monthlyCount": "本の記事",
+    "brandStory": "「ごよみ」は暦を、「ご」は数字の5を連想させます。毎日5分、日本語を読む習慣を。"
   }
 }

@@ -69,7 +69,9 @@ section[id] { scroll-margin-block-start: 1rem; }
 }
 h1 { font: 600 clamp(3rem, 6vw, 5.2rem)/1.04 var(--display); letter-spacing: -.055em; }
 h1 span { display: block; color: var(--accent); }
+:lang(en) h1 { font-size: clamp(2.65rem, 4.5vw, 4.25rem); }
 :lang(zh) h1, :lang(ja) h1 { letter-spacing: -.028em; }
+:lang(zh) h1, :lang(ja) h1 { font-size: clamp(2.5rem, 4.4vw, 4.25rem); }
 .hero-description { max-width: 34rem; margin-top: 1.65rem; color: var(--muted); font-size: 1.16rem; line-height: 1.7; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-block: 1.8rem 1.15rem; }
 .button {
@@ -144,6 +146,7 @@ h2 { font: 600 clamp(1.8rem, 3.6vw, 2.85rem)/1.12 var(--display); letter-spacing
 .routine ol { margin: 0; padding-inline-start: 1.7rem; }
 .routine li { padding: .22rem 0 .22rem .35rem; font-weight: 650; }
 .routine li::marker { color: #8d461a; }
+.routine .brand-story { font-size: .95rem; }
 
 .downloads { padding-block: 0 3.5rem; }
 .download-panel {
