@@ -15,7 +15,6 @@ ROOT = SOURCE.parent
 REPOSITORY = "https://github.com/ixiehao/Yomigoyomi"
 BASE = "https://ixiehao.github.io/Yomigoyomi/"
 BRAND = {"en": "Yomigoyomi", "ja": "読みごよみ", "zh-Hans": "日语每日一读"}
-BRAND_TITLE = " · ".join(BRAND.values())
 ROUTES = {"en": "", "zh-Hans": "zh-hans/", "zh-Hant": "zh-hant/", "ja": "ja/"}
 DIMENSIONS = {"hero": (1197, 904), "reading": (1060, 60), "song": (1060, 60), "voice": (808, 87)}
 
@@ -78,12 +77,17 @@ def build(output):
     }
 
     for lang, copy in localizations.items():
+        brand = {**BRAND}
+        if lang == "zh-Hant":
+            brand.pop("zh-Hans")
+            brand["zh-Hant"] = "日語每日一讀"
+        brand_title = " · ".join(brand.values())
         route = ROUTES[lang]
         prefix = "../" if route else "./"
         path = output / route
         path.mkdir(parents=True, exist_ok=True)
         page = {key: escape(value.format(os=os_version)) for key, value in copy.items() if isinstance(value, str)}
-        page["title"] = f'{escape(BRAND_TITLE)}｜{page["title"]}'
+        page["title"] = f'{escape(brand_title)}｜{page["title"]}'
         if max(installers.values()) >= 10_000_000:
             page["size"] = ""
         page["size_note"] = f'<p class="platform">{page["size"]}</p>' if page["size"] else ""
@@ -109,8 +113,8 @@ def build(output):
         schema = {
             "@context": "https://schema.org",
             "@type": "SoftwareApplication",
-            "name": BRAND_TITLE,
-            "alternateName": list(BRAND.values()),
+            "name": brand_title,
+            "alternateName": list(brand.values()),
             "applicationCategory": "EducationalApplication",
             "operatingSystem": f"macOS {os_version}+",
             "softwareVersion": version,
@@ -141,8 +145,8 @@ def build(output):
         page.update(
             lang=lang,
             monthly_links="\n".join(monthly_links),
-            brand_title=escape(BRAND_TITLE),
-            brand_label=" · ".join(f'<span lang="{language}">{escape(name)}</span>' for language, name in BRAND.items()),
+            brand_title=escape(brand_title),
+            brand_label=" · ".join(f'<span lang="{language}">{escape(name)}</span>' for language, name in brand.items()),
             prefix=prefix,
             home="./",
             canonical=urls[lang],

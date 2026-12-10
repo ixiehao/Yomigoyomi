@@ -68,6 +68,12 @@ def check(root):
         schema = json.loads(page.schema)
         assert schema["@type"] == "SoftwareApplication" and schema["offers"]["price"] == 0, lang
         assert schema["inLanguage"] == lang and schema["url"] == address, lang
+        if lang == "zh-Hant":
+            traditional = "Yomigoyomi · 読みごよみ · 日語每日一讀"
+            markup = (root / ROUTES[lang] / "index.html").read_text(encoding="utf-8")
+            assert meta["og:site_name"] == traditional and schema["name"] == traditional, lang
+            assert markup.count('<span lang="zh-Hant">日語每日一讀</span>') == 2, lang
+            assert f"<title>{traditional}｜" in markup, lang
         release = schema["softwareVersion"]
         release_files = {f"{REPOSITORY}/releases/download/v{release}/Yomigoyomi-{release}-Mac-{arch}.dmg"
                          for arch in ("AppleSilicon", "Intel")}
