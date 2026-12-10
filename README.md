@@ -12,6 +12,16 @@ Yomigoyomi is a lightweight, native macOS app for learning Japanese. Read with f
 
 Use the built-in macOS voices for reading, or connect your local VOICEVOX engine for more character voices and singing. [Official website](https://ixiehao.github.io/Yomigoyomi/)
 
+![Reading a Japanese story with furigana, read-aloud controls, an English translation, and a reading check-in](website/assets/reader-en.jpg)
+
+## What you can do
+
+- **Read at your pace:** Explore short readings and classic excerpts with optional furigana and translations.
+- **Listen and practice:** Hear Japanese read aloud, adjust the speed, and repeat sentences with shadowing.
+- **Learn through songs:** Listen to melodies and practice lyrics line by line; optional VOICEVOX adds singing voices.
+- **Remember what you read:** Save words with their original sentences, review them, and track reading in the calendar.
+- **Bring your own material:** Import articles and lyrics, or add readings from the monthly library. Your study data stays on your Mac.
+
 ## Install
 
 Download the Apple silicon or Intel DMG, open it, and drag Yomigoyomi into Applications. Both versions require macOS 14 or later. [Download the latest release](https://github.com/ixiehao/Yomigoyomi/releases/latest)
@@ -26,7 +36,13 @@ The installer includes a small selection of classic readings. The monthly librar
 
 Every bundled reading and song includes an offline translation. For imported text, choose **Translate on This Mac**. The first download is about 38 MB for English or 75 MB for Chinese. Translation runs on your Mac and works offline after setup.
 
-## Toolbars
+## Screenshots
+
+**Practice a song**
+
+![Japanese song practice with furigana, line playback controls, and an English translation](Assets/screenshots/lyrics-en.jpg)
+
+### Toolbars
 
 **Read aloud**
 
