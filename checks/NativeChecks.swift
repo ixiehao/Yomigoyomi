@@ -448,6 +448,11 @@ struct NativeChecks {
         }
         check(limited["key"] == "updateRateLimited" && (Double(limited["retryAt"] ?? "") ?? 0) > Date().timeIntervalSince1970 + 100,
               "rate limit honors the retry time")
+        check(AboutVersion.copyValue(version: "0.1.23", build: "25") == "読みごよみ 0.1.23 (25)", "about version includes the distinct build")
+        check(AboutVersion.copyValue(version: "0.1.23", build: "0.1.23") == "読みごよみ 0.1.23", "about version omits a duplicate build")
+        check(AboutVersion.copyValue(version: "0.1.23", build: nil) == "読みごよみ 0.1.23", "about version works without a build")
+        check(AboutVersion.copyValue(version: nil, build: "25") == "読みごよみ 25", "about version falls back to the build")
+        check(AboutVersion.copyValue(version: nil, build: nil) == nil, "about version does not invent missing metadata")
         check(ReleaseCheck.website(for: "zh-Hans").absoluteString == "https://ixiehao.github.io/Yomigoyomi/zh-hans/"
               && ReleaseCheck.website(for: "en").absoluteString == "https://ixiehao.github.io/Yomigoyomi/",
               "about links target the selected website language")

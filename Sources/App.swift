@@ -109,7 +109,7 @@ final class ReaderApp: NSObject, NSApplicationDelegate, NSWindowDelegate, WKScri
     private var ready = false
     private var language = "system"
     private var locale = "en"
-    private weak var aboutWindow: NSWindow?
+    private var aboutWindow: AboutWindow?
     private var updateTask: Task<Void, Never>?
     private var startupUpdateChecked = false
     private var updateStatus: [String: String]?
@@ -1831,38 +1831,10 @@ final class ReaderApp: NSObject, NSApplicationDelegate, NSWindowDelegate, WKScri
     }
 
     @objc private func showAbout() {
-        let paragraph = NSMutableParagraphStyle()
-        paragraph.alignment = .center
-        paragraph.paragraphSpacing = 4
-        let style: [NSAttributedString.Key: Any] = [.font: NSFont.systemFont(ofSize: 12), .paragraphStyle: paragraph]
-        let credits = NSMutableAttributedString()
-        func append(_ text: String, link: URL? = nil) {
-            var attributes = style
-            if let link {
-                attributes[.link] = link
-                attributes[.foregroundColor] = NSColor.linkColor
-                attributes[.underlineStyle] = NSUnderlineStyle.single.rawValue
-            }
-            credits.append(NSAttributedString(string: text, attributes: attributes))
-        }
-        let project = ReleaseCheck.projectURL
-        append("\(localized("aboutSummary"))\n\(localized("learningUseOnly"))\n\n")
-        append("\(localized("aboutDeveloper")) · ixiehao\n")
-        append(localized("aboutWebsite") + "\n", link: ReleaseCheck.website(for: locale))
-        append(localized("aboutSource") + "\n", link: project)
-        append(localized("aboutFeedback") + "\n", link: project.appending(path: "issues"))
-        append(localized("aboutLicense") + "\n\n", link: project.appending(path: "blob/main/LICENSE"))
-        append(localized("aboutPrivacy"))
-
-        let app = NSApplication.shared
-        let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? ""
-        app.orderFrontStandardAboutPanel(options: [
-            .applicationName: "Yomigoyomi · 読みごよみ",
-            .applicationVersion: currentVersion,
-            .version: currentVersion == build ? "" : build,
-            .credits: credits,
-        ])
-        if let panel = app.keyWindow, panel !== window { aboutWindow = panel }
+        if aboutWindow == nil { aboutWindow = AboutWindow(locale: locale, localization: localization) }
+        aboutWindow?.update(locale: locale)
+        aboutWindow?.makeKeyAndOrderFront(nil)
+        NSApp.activate(ignoringOtherApps: true)
     }
 
     @objc private func openProjectWebsite() { NSWorkspace.shared.open(ReleaseCheck.website(for: locale)) }

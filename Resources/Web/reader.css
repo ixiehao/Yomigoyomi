@@ -253,6 +253,7 @@ h2 { font-size: 16px; margin: 0; font-weight: 660; }
 .speed button:hover { background: var(--button-neutral-hover); color: var(--ink); }
 .speed button[aria-checked="true"] { background: var(--button-fill); color: var(--button-ink); font-weight: 690; }
 .speed button[aria-checked="true"]:hover { background: var(--button-hover); }
+#short-phrases[aria-checked="true"] { background: var(--button-fill); color: var(--button-ink); }
 .switch-track {
   width: 30px;
   height: 17px;
@@ -301,15 +302,6 @@ h2 { font-size: 16px; margin: 0; font-weight: 660; }
 }
 .japanese p { margin: 0 0 .78em; }
 .japanese p:last-child { margin-bottom: 0; }
-.reading-note {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 22px 0 12px;
-  color: var(--muted);
-  font: 600 12px/1.45 var(--ui);
-}
-.reading-note::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 ruby { ruby-align: center; }
 rt {
   color: var(--accent);
@@ -323,7 +315,7 @@ h1 rt { font-size: .29em; }
 .word { border-radius: 4px; }
 .word:hover, .word.menu-target { background: var(--tint); }
 .sentence { border-radius: 4px; }
-.sentence.active { background: var(--tint); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.sentence.active, .speech-chunk.active { background: var(--tint); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .article-source {
   display: flex;
   align-items: center;

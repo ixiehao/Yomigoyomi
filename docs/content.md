@@ -107,6 +107,19 @@ swiftc -enable-bare-slash-regex -parse-as-library Sources/Furigana.swift Tools/A
 
 假名用 `漢字《かんじ》`。送假名可写成 `読《よ》{む}`，右键会收藏完整的「読む」。需要整词注音时写作 `〔読み方｜よみかた〕`。可用 `〔ぶらぶら〕` 标记可直接收藏的假名词。每段是句子数组，应用按句朗读，在跟读模式下停顿。
 
+### 歌曲和文章的假名注音
+
+新增或修改歌曲、示例文章、经典节选和月刊时，必须同时核对词语读音和注音位置。按上下文、词典及原始资料确认读法；可以可靠分配的读音，分别放在对应汉字上，如「青《あお》空《ぞら》」「着《き》物《もの》」。连浊、促音和送假名要按该词的实际读法处理；不能为了平均排版而平均切分。对「紅葉《もみじ》」「今日《きょう》」等无法可靠逐字对应的词保留整体注音，必要时只拆到可确定的词素，例如「山《やま》紅葉《もみじ》」。注音不得改变原文、整词读音、词语选择或演唱歌词。
+
+提交前针对新增或改动的内容运行以下检查。输入可以是歌曲、文章数组、单篇文章或月刊 JSON；检查标题和正文中多汉字注音，列出尚未审核的词并返回非零状态。歌曲库的检查也包含在 `./scripts/check.sh` 中；新词须先人工确认，不得仅为通过检查而机械加入记录。
+
+```sh
+node scripts/review-ruby.cjs Resources/songs.json
+node scripts/review-ruby.cjs path/to/new-articles-or-monthly.json
+```
+
+能可靠拆分时，在 [reading.js](../Resources/Web/reading.js) 的 `knownRubyAlignments` 登记「原词|完整读音」及各段对应；不能可靠拆分时维持整体。两种情况都要在 [ruby-reviewed.json](../checks/ruby-reviewed.json) 登记审核后的期望结果。运行检查并在阅读和歌曲界面核对注音位置、朗读与整词选择。现有文章库的标题和正文摘要记录在 [ruby-legacy-articles.json](../checks/ruby-legacy-articles.json)，仅用于识别尚未逐篇复核的历史内容，不代表已通过注音审核。自动检查会对新增文章和正文或标题有变更的文章执行注音审核，包括月刊；不要把新内容加入历史豁免记录。未知词不会自动推测拆分。
+
 ## 其他素材
 
 - 朝阳书页 Logo 由 [render-icon.swift](../scripts/render-icon.swift) 绘制。

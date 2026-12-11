@@ -11,6 +11,8 @@ const classics = load("classics");
 const songs = load("songs");
 const songTranslations = load("song-translations");
 const { bundledContent, checkTranslations } = require("../scripts/prepare-content.cjs");
+const { auditContent, auditNewArticles } = require("../scripts/review-ruby.cjs");
+const rubyLegacy = require("./ruby-legacy-articles.json");
 const articleTranslations = { ...load("translations"), ...load("specialty-translations") };
 const locales = Object.keys(load("localizations"));
 const catalog = [...originals, ...classics, ...songs];
@@ -31,6 +33,15 @@ for (const item of classics) {
   assert(body.some(sentence => Reading.tokens(sentence).some(part => part.showRuby)), item.id);
 }
 
+for (const [file, entries] of [["Resources/articles.json", originals], ["Resources/classics.json", classics]]) {
+  const result = auditNewArticles(entries, file, rubyLegacy);
+  assert.deepEqual(result.issues, [], `Article ruby requires review in ${file}:\n${result.issues.join("\n")}`);
+}
+assert(auditNewArticles([{ id: "new", title: "新語《しんご》", paragraphs: [] }], "Resources/articles.json", rubyLegacy).issues.length);
+const songRuby = auditContent(songs);
+assert.deepEqual(songRuby.issues, [], `Song ruby requires review:\n${songRuby.issues.join("\n")}`);
+assert(auditContent([{ id: "new", title: "新語《しんご》", paragraphs: [] }]).issues.some(issue => issue.includes("新語|しんご")));
+
 assert(songs.length >= 12);
 assert.equal(new Set(songs.map(song => Reading.plainText(song.title).normalize("NFKC"))).size, songs.length);
 const addedShoka = songs.filter(song => song.id.startsWith("song-shoka-"));
@@ -46,6 +57,8 @@ for (const file of monthlyFiles) {
   const issue = JSON.parse(fs.readFileSync(`library/${file}`, "utf8"));
   assert.equal(issue.format, "yomigoyomi-monthly");
   assert.equal(issue.version, 1);
+  const ruby = auditNewArticles(issue.articles, `library/${file}`, rubyLegacy);
+  assert.deepEqual(ruby.issues, [], `Monthly ruby requires review in ${file}:\n${ruby.issues.join("\n")}`);
   assert.equal(`Yomigoyomi-Library-${issue.issue}.json`, file);
   assert(Number.isInteger(issue.revision) && issue.revision >= 1);
   assert(issue.articles.length >= 1 && issue.articles.length <= 120);

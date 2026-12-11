@@ -209,18 +209,23 @@
     $("word-count").hidden = state.words.length === 0;
   }
 
-  function markup(text, interactive = false) {
-    return Reading.tokens(text).map((part, index) => {
+  function markupParts(parts, interactive = false) {
+    return parts.map(({part, index}) => {
       const base = escape(part.base);
       if (!part.mark) return base;
       const suffix = escape(part.suffix);
-      const content = part.showRuby ? `<ruby>${base}<rt>${escape(part.reading)}</rt></ruby>${suffix}` : base + suffix;
+      const content = part.showRuby ? Reading.rubyParts(part).map(([surface, reading]) => reading
+        ? `<ruby>${escape(surface)}<rt>${escape(reading)}</rt></ruby>` : escape(surface)).join("") + suffix : base + suffix;
       const word = escape(part.base + (part.suffix ?? ""));
       const reading = part.reading ? escape(part.reading + (part.suffix ?? "")) : "";
       return interactive ?
         `<span class="word" data-part="${index}" data-word="${word}" data-reading="${reading}">${content}</span>` :
         content;
     }).join("");
+  }
+
+  function markup(text, interactive = false) {
+    return markupParts(Reading.tokens(text).map((part, index) => ({part, index})), interactive);
   }
 
   function renderArticle() {
@@ -276,15 +281,18 @@
     $("article-source").querySelector("[data-i18n=rightClick]").hidden = state.words.length > 0;
     $("article-source").hidden = !item.sourceURL && licenseLink.hidden && state.words.length > 0;
     let lyricIndex = 0;
+    $("short-phrases").hidden = isSong(item);
+    $("short-phrases").setAttribute("aria-checked", String(state.shortPhrases));
     $("article-body").innerHTML = item.paragraphs.map((paragraph, paragraphIndex) => {
-      const divider = paragraphIndex === item.originalParagraphCount
-        ? `<div class="reading-note" lang="${escape(locale)}"><span>${et("readingContinuation")}</span></div>`
-        : "";
       const sentences = paragraph.map((sentence, lineIndex) => {
-        const content = `<span class="sentence" data-paragraph="${paragraphIndex}" data-line="${lineIndex}">${markup(sentence, true)}</span>`;
+        const chunks = !isSong(item) && state.shortPhrases ? Reading.phraseParts(sentence).map(parts => {
+          const spoken = parts.map(({part}) => (part.reading || part.base) + (part.suffix ?? "")).join("");
+          return `<span class="speech-chunk" data-spoken="${escape(spoken)}">${markupParts(parts, true)}</span>`;
+        }).join("") : markup(sentence, true);
+        const content = `<span class="sentence" data-paragraph="${paragraphIndex}" data-line="${lineIndex}">${chunks}</span>`;
         return isSong(item) ? lyricRow(content, lyricIndex++) : content;
       }).join("");
-      return `${divider}<p>${sentences}</p>`;
+      return `<p>${sentences}</p>`;
     }).join("");
     $("rating-section").hidden = !isToday;
     applyFont();
@@ -589,7 +597,9 @@
     stopSong();
     const item = activeArticle();
     if (!item) return;
-    const sentences = item.paragraphs.flat().map(Reading.spokenText);
+    const sentences = state.shortPhrases && !isSong(item)
+      ? Array.from($("article-body").querySelectorAll(".speech-chunk"), chunk => chunk.dataset.spoken)
+      : item.paragraphs.flat().map(Reading.spokenText);
     if (!sentences.length) return;
     playWithReadingVoice(sentences, { start, follow, source: "article" });
   }
@@ -612,7 +622,7 @@
     $("play").dataset.preparing = "false";
     $("follow").setAttribute("aria-pressed", String(follow));
     $("stop").hidden = !active;
-    const sentences = Array.from($("article-body").querySelectorAll(".sentence"));
+    const sentences = Array.from($("article-body").querySelectorAll(state.shortPhrases && !isSong(activeArticle()) ? ".speech-chunk" : ".sentence"));
     const highlighted = active ? sentences[audio.index] : null;
     for (const sentence of sentences) sentence.classList.toggle("active", sentence === highlighted);
     if (active) {
@@ -1541,6 +1551,12 @@
   $("export-settings").addEventListener("click", () => send("exportSettings", { preferences: Reading.preferences(state) }));
   $("import-settings").addEventListener("click", () => send("importSettings"));
   $("ruby").addEventListener("click", toggleRuby);
+  $("short-phrases").addEventListener("click", () => {
+    stopAudio();
+    state.shortPhrases = !state.shortPhrases;
+    save();
+    renderArticle();
+  });
   $("play").addEventListener("click", () => {
     if (currentScore()) {
       if (!singing || singing.follow || singing.stage === "idle") startSinging(false);

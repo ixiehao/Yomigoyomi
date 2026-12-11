@@ -75,6 +75,8 @@ receive({ type: "initial", state: { version: 1, translation: true }, articles, t
 assert.equal(elements["translation-panel"].hidden, true);
 assert.equal(elements["today-page"].hidden, false);
 assert(elements["article-title"].innerHTML.includes("<ruby>"));
+assert.match(elements["article-body"].innerHTML, /data-paragraph="3"/);
+assert.doesNotMatch(elements["article-body"].innerHTML, /reading-note/);
 assert.equal(document.body.attributes.get("native-toolbar"), true);
 assert.equal(elements["check-in"].hidden, false);
 assert.equal(elements["check-in-feedback"].innerHTML, "");
@@ -182,6 +184,12 @@ let request = messages.findLast(message => message.action === "play");
 assert.equal(request.source, "article");
 assert(request.items.some(sentence => sentence.includes("もずのこえ")));
 assert(!request.items.some(sentence => sentence.includes("百舌鳥")));
+elements["short-phrases"].click();
+assert.equal(elements["short-phrases"].attributes.get("aria-checked"), "true");
+assert.equal(messages.findLast(message => message.action === "save").state.shortPhrases, true);
+assert.match(elements["article-body"].innerHTML, /class="speech-chunk"/);
+elements["short-phrases"].click();
+assert.equal(elements["short-phrases"].attributes.get("aria-checked"), "false");
 
 const sentence = { dataset: { paragraph: "0", line: "1" } };
 const word = new Element();
@@ -722,3 +730,12 @@ receive({ type: "midiList", entries: [{ id: "test-midi", title: "红莲华" }] }
 assert.equal(elements["midi-shelf"].hidden, false);
 assert.match(elements["midi-references"].innerHTML, /test-midi/u);
 console.log("Lyrics categories separate bundled songs, local lyrics, and MIDI practices. Local MIDI playback stays available.");
+
+const fujiSong = load("songs").find(song => song.id === "song-fujisan");
+assert(fujiSong);
+receive({ type: "command", name: "today" });
+receive({ type: "initial", articles: [fujiSong], locale: "zh-Hans", strings: strings["zh-Hans"], translations,
+  state: { version: 1, days: { [day]: { articleId: fujiSong.id, completed: false } } } });
+assert.match(elements["article-body"].innerHTML, /<ruby>日<rt>にっ<\/rt><\/ruby><ruby>本<rt>ぽん<\/rt><\/ruby><ruby>一<rt>いち<\/rt><\/ruby>/u);
+assert.match(elements["article-body"].innerHTML, /<ruby>着<rt>き<\/rt><\/ruby><ruby>物<rt>もの<\/rt><\/ruby>/u);
+console.log("Song ruby renders reviewed readings above their corresponding kanji.");
