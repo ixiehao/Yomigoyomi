@@ -6,7 +6,7 @@ from html import escape
 import json
 from pathlib import Path
 import re
-from shutil import copyfile
+from shutil import copyfile, copytree
 from string import Template
 from xml.etree import ElementTree as ET
 
@@ -45,7 +45,14 @@ def build(output):
     assets = output / "assets"
     assets.mkdir(parents=True, exist_ok=True)
     copyfile(SOURCE / "site.css", output / "site.css")
+    # Keep previously published URLs available for external links and previews.
     copyfile(ROOT / "Assets/Logo.png", assets / "logo.png")
+    for source in (SOURCE / "assets").glob("*.jpg"):
+        copyfile(source, assets / source.name)
+    for name in ("reading", "song", "voice"):
+        for source in (ROOT / "Assets/screenshots").glob(f"{name}-*.jpg"):
+            copyfile(source, assets / source.name)
+    copytree(SOURCE / "assets/optimized", assets / "optimized", dirs_exist_ok=True)
     copyfile(SOURCE / "assets/icon.png", assets / "icon.png")
     library = output / "library"
     library.mkdir(exist_ok=True)
@@ -92,15 +99,13 @@ def build(output):
             page["size"] = ""
         page["size_note"] = f'<p class="platform">{page["size"]}</p>' if page["size"] else ""
 
-        page_files = {"hero": f"reader-{lang}.jpg"}
-        page_files.update({name: f"{name}-{lang}.jpg" for name in ("reading", "song", "voice")})
+        page_files = {"hero": f"reader-{lang}.webp"}
+        page_files.update({name: f"{name}-{lang}.webp" for name in ("reading", "song", "voice")})
         for name, filename in page_files.items():
-            folder = SOURCE / "assets" if name == "hero" or lang == "ja" else ROOT / "Assets/screenshots"
-            copyfile(folder / filename, assets / filename)
             width, height = DIMENSIONS[name]
-            page.update({f"{name}_image": f"{prefix}assets/{filename}", f"{name}_width": width, f"{name}_height": height})
+            page.update({f"{name}_image": f"{prefix}assets/optimized/{filename}", f"{name}_width": width, f"{name}_height": height})
+        page["hero_mobile_image"] = f"{prefix}assets/optimized/reader-{lang}-720.webp"
         share = f"share-{lang}.jpg"
-        copyfile(SOURCE / "assets" / share, assets / share)
         page["share_image"] = f"{BASE}assets/{share}"
 
         languages = []
@@ -121,7 +126,7 @@ def build(output):
             "inLanguage": lang,
             "url": urls[lang],
             "description": copy["description"],
-            "screenshot": f'{BASE}assets/{page_files["hero"]}',
+            "screenshot": f'{BASE}assets/optimized/{page_files["hero"]}',
             "downloadUrl": list(downloads.values()),
             "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD", "url": urls[lang] + "#download"},
         }

@@ -1,4 +1,4 @@
-<p align="center"><img src="Assets/Logo.png" width="104" height="104" alt="从摊开的书页上升起的朝阳"></p>
+<p align="center"><img src="website/assets/optimized/logo-208.webp" width="104" height="104" alt="从摊开的书页上升起的朝阳"></p>
 
 # Yomigoyomi · 読みごよみ · 日语每日一读
 
@@ -12,7 +12,7 @@
 
 朗读可使用 macOS 内置语音，也可以连接本机的 VOICEVOX，扩展人物音色和合成演唱功能。仅供日语学习使用。[访问官网](https://ixiehao.github.io/Yomigoyomi/zh-hans/)
 
-![日语文章阅读界面，展示假名注音、朗读控制、中文译文和阅读打卡](website/assets/reader-zh-Hans.jpg)
+![日语文章阅读界面，展示假名注音、朗读控制、中文译文和阅读打卡](website/assets/optimized/reader-zh-Hans.webp)
 
 ## 可以做什么
 
@@ -40,21 +40,21 @@
 
 **歌曲逐行练习**
 
-![日语歌曲练习界面，展示假名注音、逐行播放和中文译文](Assets/screenshots/lyrics-zh-Hans.jpg)
+![日语歌曲练习界面，展示假名注音、逐行播放和中文译文](website/assets/optimized/lyrics-zh-Hans.webp)
 
 ### 工具条
 
 **朗读**
 
-![朗读工具条，带语速、假名注音和译文控制](Assets/screenshots/reading-zh-Hans.jpg)
+![朗读工具条，带语速、假名注音和译文控制](website/assets/optimized/reading-zh-Hans.webp)
 
 **歌曲播放**
 
-![歌曲播放工具条和演唱音色选择](Assets/screenshots/song-zh-Hans.jpg)
+![歌曲播放工具条和演唱音色选择](website/assets/optimized/song-zh-Hans.webp)
 
 **声音选择**
 
-![设置中的日语朗读声音和试听按钮](Assets/screenshots/voice-zh-Hans.jpg)
+![设置中的日语朗读声音和试听按钮](website/assets/optimized/voice-zh-Hans.webp)
 
 ## 从源码构建
 

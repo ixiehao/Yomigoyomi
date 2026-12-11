@@ -1,4 +1,4 @@
-<p align="center"><img src="Assets/Logo.png" width="104" height="104" alt="從攤開的書頁上升起的朝陽"></p>
+<p align="center"><img src="website/assets/optimized/logo-208.webp" width="104" height="104" alt="從攤開的書頁上升起的朝陽"></p>
 
 # Yomigoyomi · 読みごよみ · 日語每日一讀
 
@@ -12,7 +12,7 @@
 
 朗讀可使用 macOS 內建語音，也可以連接本機的 VOICEVOX，擴充角色音色與合成演唱功能。僅供日語學習使用。[造訪官網](https://ixiehao.github.io/Yomigoyomi/zh-hant/)
 
-![日語文章閱讀畫面，顯示假名注音、朗讀控制、中文譯文與閱讀打卡](website/assets/reader-zh-Hant.jpg)
+![日語文章閱讀畫面，顯示假名注音、朗讀控制、中文譯文與閱讀打卡](website/assets/optimized/reader-zh-Hant.webp)
 
 ## 可以做什麼
 
@@ -40,21 +40,21 @@
 
 **歌曲逐行練習**
 
-![日語歌曲練習畫面，顯示假名注音、逐行播放與中文譯文](Assets/screenshots/lyrics-zh-Hant.jpg)
+![日語歌曲練習畫面，顯示假名注音、逐行播放與中文譯文](website/assets/optimized/lyrics-zh-Hant.webp)
 
 ### 工具列
 
 **朗讀**
 
-![朗讀工具列，含語速、假名注音與譯文控制](Assets/screenshots/reading-zh-Hant.jpg)
+![朗讀工具列，含語速、假名注音與譯文控制](website/assets/optimized/reading-zh-Hant.webp)
 
 **歌曲播放**
 
-![歌曲播放工具列與演唱音色選擇](Assets/screenshots/song-zh-Hant.jpg)
+![歌曲播放工具列與演唱音色選擇](website/assets/optimized/song-zh-Hant.webp)
 
 **聲音選擇**
 
-![設定中的日語朗讀聲音與試聽按鈕](Assets/screenshots/voice-zh-Hant.jpg)
+![設定中的日語朗讀聲音與試聽按鈕](website/assets/optimized/voice-zh-Hant.webp)
 
 ## 從原始碼建置
 

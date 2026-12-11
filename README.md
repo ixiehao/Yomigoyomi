@@ -1,4 +1,4 @@
-<p align="center"><img src="Assets/Logo.png" width="104" height="104" alt="Sunrise over an open book"></p>
+<p align="center"><img src="website/assets/optimized/logo-208.webp" width="104" height="104" alt="Sunrise over an open book"></p>
 
 # Yomigoyomi · 読みごよみ · 日语每日一读
 
@@ -12,7 +12,7 @@ Yomigoyomi is a lightweight, native macOS app for learning Japanese. Read with f
 
 Use the built-in macOS voices for reading, or connect your local VOICEVOX engine for more character voices and singing. [Official website](https://ixiehao.github.io/Yomigoyomi/)
 
-![Reading a Japanese story with furigana, read-aloud controls, an English translation, and a reading check-in](website/assets/reader-en.jpg)
+![Reading a Japanese story with furigana, read-aloud controls, an English translation, and a reading check-in](website/assets/optimized/reader-en.webp)
 
 ## What you can do
 
@@ -40,21 +40,21 @@ Every bundled reading and song includes an offline translation. For imported tex
 
 **Practice a song**
 
-![Japanese song practice with furigana, line playback controls, and an English translation](Assets/screenshots/lyrics-en.jpg)
+![Japanese song practice with furigana, line playback controls, and an English translation](website/assets/optimized/lyrics-en.webp)
 
 ### Toolbars
 
 **Read aloud**
 
-![Reading toolbar with playback speed, furigana, and translation controls](Assets/screenshots/reading-en.jpg)
+![Reading toolbar with playback speed, furigana, and translation controls](website/assets/optimized/reading-en.webp)
 
 **Play a song**
 
-![Song toolbar with singing, melody playback, and a singing voice selector](Assets/screenshots/song-en.jpg)
+![Song toolbar with singing, melody playback, and a singing voice selector](website/assets/optimized/song-en.webp)
 
 **Choose a reading voice**
 
-![Japanese reading voice selector and Preview button in Settings](Assets/screenshots/voice-en.jpg)
+![Japanese reading voice selector and Preview button in Settings](website/assets/optimized/voice-en.webp)
 
 ## Build from source
 

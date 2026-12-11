@@ -15,6 +15,7 @@ $alternates
   <meta property="og:locale" content="$ogLocale">
 $other_og_locales
   <meta property="og:image" content="$share_image">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="$heroAlt">
@@ -33,7 +34,7 @@ $other_og_locales
   <header class="site-header">
     <div class="shell header-row">
       <a class="brand" href="$home">
-        <img src="${prefix}assets/logo.png" width="44" height="44" alt="">
+        <img src="${prefix}assets/optimized/logo-88.webp" width="44" height="44" alt="">
         <span class="brand-title">$brand_label</span>
       </a>
       <nav class="primary-nav" aria-label="$navMain">
@@ -61,7 +62,7 @@ $languages
         $size_note
       </div>
       <figure class="hero-visual">
-        <img src="$hero_image" width="$hero_width" height="$hero_height" alt="$heroAlt" fetchpriority="high">
+        <a href="$hero_image"><img src="$hero_image" srcset="$hero_mobile_image 720w, $hero_image 1197w" sizes="(max-width: 40rem) calc(100vw - 60px), (max-width: 56rem) calc(100vw - 90px), 540px" width="$hero_width" height="$hero_height" alt="$heroAlt" fetchpriority="high"></a>
         <figcaption>$heroCaption</figcaption>
       </figure>
     </section>
@@ -77,17 +78,17 @@ $languages
             <h3>$readingTitle</h3>
             <p>$readingBody</p>
           </div>
-          <img src="$reading_image" width="$reading_width" height="$reading_height" alt="$readingAlt" loading="lazy">
+          <img src="$reading_image" width="$reading_width" height="$reading_height" alt="$readingAlt" loading="lazy" decoding="async">
         </article>
         <article class="feature">
           <h3>$songsTitle</h3>
           <p>$songsBody</p>
-          <img src="$song_image" width="$song_width" height="$song_height" alt="$songsAlt" loading="lazy">
+          <img src="$song_image" width="$song_width" height="$song_height" alt="$songsAlt" loading="lazy" decoding="async">
         </article>
         <article class="feature">
           <h3>$voicesTitle</h3>
           <p>$voicesBody</p>
-          <img src="$voice_image" width="$voice_width" height="$voice_height" alt="$voicesAlt" loading="lazy">
+          <img src="$voice_image" width="$voice_width" height="$voice_height" alt="$voicesAlt" loading="lazy" decoding="async">
         </article>
       </div>
       <div class="routine">
