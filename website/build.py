@@ -16,7 +16,8 @@ REPOSITORY = "https://github.com/ixiehao/Yomigoyomi"
 BASE = "https://ixiehao.github.io/Yomigoyomi/"
 BRAND = {"en": "Yomigoyomi", "ja": "読みごよみ", "zh-Hans": "日语每日一读"}
 ROUTES = {"en": "", "zh-Hans": "zh-hans/", "zh-Hant": "zh-hant/", "ja": "ja/"}
-DIMENSIONS = {"hero": (1197, 904), "reading": (1060, 60), "song": (1060, 60), "voice": (808, 87)}
+DIMENSIONS = {"hero": (1190, 904), "reading": (1060, 60), "song": (1060, 104), "voice": (808, 87)}
+SCREENSHOT_VERSION = "v0.1.23"
 
 
 def build(output):
@@ -103,9 +104,9 @@ def build(output):
         page_files.update({name: f"{name}-{lang}.webp" for name in ("reading", "song", "voice")})
         for name, filename in page_files.items():
             width, height = DIMENSIONS[name]
-            page.update({f"{name}_image": f"{prefix}assets/optimized/{filename}", f"{name}_width": width, f"{name}_height": height})
-        page["hero_mobile_image"] = f"{prefix}assets/optimized/reader-{lang}-720.webp"
-        share = f"share-{lang}.jpg"
+            page.update({f"{name}_image": f"{prefix}assets/optimized/{SCREENSHOT_VERSION}/{filename}", f"{name}_width": width, f"{name}_height": height})
+        page["hero_mobile_image"] = f"{prefix}assets/optimized/{SCREENSHOT_VERSION}/reader-{lang}-720.webp"
+        share = f"share-{SCREENSHOT_VERSION}-{lang}.jpg"
         page["share_image"] = f"{BASE}assets/{share}"
 
         languages = []
@@ -126,7 +127,7 @@ def build(output):
             "inLanguage": lang,
             "url": urls[lang],
             "description": copy["description"],
-            "screenshot": f'{BASE}assets/optimized/{page_files["hero"]}',
+            "screenshot": f'{BASE}assets/optimized/{SCREENSHOT_VERSION}/{page_files["hero"]}',
             "downloadUrl": list(downloads.values()),
             "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD", "url": urls[lang] + "#download"},
         }

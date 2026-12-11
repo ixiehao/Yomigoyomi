@@ -12,7 +12,7 @@ Yomigoyomi is a lightweight, native macOS app for learning Japanese. Read with f
 
 Use the built-in macOS voices for reading, or connect your local VOICEVOX engine for more character voices and singing. [Official website](https://ixiehao.github.io/Yomigoyomi/)
 
-![Reading a Japanese story with furigana, read-aloud controls, an English translation, and a reading check-in](website/assets/optimized/reader-en.webp)
+![Reading a Japanese story with furigana, read-aloud controls, an English translation, and a reading check-in](website/assets/optimized/v0.1.23/reader-en.webp)
 
 ## What you can do
 
@@ -40,21 +40,21 @@ Every bundled reading and song includes an offline translation. For imported tex
 
 **Practice a song**
 
-![Japanese song practice with furigana, line playback controls, and an English translation](website/assets/optimized/lyrics-en.webp)
+![Japanese song practice with furigana, line playback controls, and an English translation](website/assets/optimized/v0.1.23/lyrics-en.webp)
 
 ### Toolbars
 
 **Read aloud**
 
-![Reading toolbar with playback speed, furigana, and translation controls](website/assets/optimized/reading-en.webp)
+![Reading toolbar with playback speed, furigana, and translation controls](website/assets/optimized/v0.1.23/reading-en.webp)
 
 **Play a song**
 
-![Song toolbar with singing, melody playback, and a singing voice selector](website/assets/optimized/song-en.webp)
+![Song toolbar with singing, melody playback, and a singing voice selector](website/assets/optimized/v0.1.23/song-en.webp)
 
 **Choose a reading voice**
 
-![Japanese reading voice selector and Preview button in Settings](website/assets/optimized/voice-en.webp)
+![Japanese reading voice selector and Preview button in Settings](website/assets/optimized/v0.1.23/voice-en.webp)
 
 ## Build from source
 
