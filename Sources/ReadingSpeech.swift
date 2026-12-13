@@ -163,7 +163,8 @@ final class ReadingSpeech {
         publish()
         post([
             "action": "speak", "id": sequence, "text": items[current], "voice": activeVoice,
-            "factor": speed, "delay": follow || source == "word" ? 0 : 0.16,
+            "factor": speed, "delay": source == "word" ? 0.3 : (follow ? 0 : 0.16),
+            "leadingSilence": source == "word" ? 0.4 : 0,
         ])
     }
 

@@ -77,6 +77,16 @@ struct NativeChecks {
               "VOICEVOX accepts legacy and streaming speaking styles and excludes singing styles")
         let (teacher, singers) = try VoiceVox.singingCatalog(from: voiceVoxSample)
         check(teacher == 5 && singers.map(\.id) == [4], "singing picker includes only synthesis-capable styles")
+        let query = Data(#"{"prePhonemeLength":0.1,"postPhonemeLength":0.1,"accent_phrases":[{"moras":[{"text":"フ"},{"text":"シ"},{"text":"ギ"}]}]}"#.utf8)
+        let padded = try VoiceVox.speechSettings(from: query, speed: 0.75, delay: 0.3, leadingSilence: 0.4)
+        let paddedQuery = try JSONSerialization.jsonObject(with: padded) as! [String: Any]
+        check(paddedQuery["prePhonemeLength"] as? Double == 0.4 && paddedQuery["postPhonemeLength"] as? Double == 0.3
+              && paddedQuery["speedScale"] as? Double == 0.75 && paddedQuery["accent_phrases"] != nil,
+              "short-word synthesis keeps all moras and includes leading and trailing audio")
+        let ordinary = try VoiceVox.speechSettings(from: query, speed: 1, delay: 0.16, leadingSilence: 0)
+        let ordinaryQuery = try JSONSerialization.jsonObject(with: ordinary) as! [String: Any]
+        check(ordinaryQuery["prePhonemeLength"] as? Double == 0.1 && ordinaryQuery["postPhonemeLength"] as? Double == 0.16,
+              "article speech retains its ordinary timing")
         let scoreXML = """
             <?xml version="1.0" encoding="UTF-8"?>
             <!DOCTYPE score-partwise PUBLIC "-//Recordare//DTD MusicXML 4.0 Partwise//EN" "http://www.musicxml.org/dtds/partwise.dtd">

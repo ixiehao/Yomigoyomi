@@ -119,19 +119,30 @@ enum VoiceVox {
         }
     }
 
-    static func synthesis(text: String, style: Int, speed: Double, delay: Double) async throws -> Data {
+    static func synthesis(text: String, style: Int, speed: Double, delay: Double,
+                          leadingSilence: Double = 0) async throws -> Data {
         let speaker = URLQueryItem(name: "speaker", value: String(style))
         var query = URLRequest(url: endpoint("audio_query", items: [speaker, URLQueryItem(name: "text", value: text)]), timeoutInterval: 8)
         query.httpMethod = "POST"
         let input = try await send(query)
-        guard var settings = try JSONSerialization.jsonObject(with: input) as? [String: Any] else { throw URLError(.cannotParseResponse) }
-        settings["speedScale"] = speed
-        settings["postPhonemeLength"] = max(0.1, delay)
+        let settings = try speechSettings(from: input, speed: speed, delay: delay, leadingSilence: leadingSilence)
         var synth = URLRequest(url: endpoint("synthesis", items: [speaker]), timeoutInterval: 40)
         synth.httpMethod = "POST"
         synth.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        synth.httpBody = try JSONSerialization.data(withJSONObject: settings)
+        synth.httpBody = settings
         return try await send(synth)
+    }
+
+    static func speechSettings(from input: Data, speed: Double, delay: Double, leadingSilence: Double) throws -> Data {
+        guard var settings = try JSONSerialization.jsonObject(with: input) as? [String: Any] else {
+            throw URLError(.cannotParseResponse)
+        }
+        settings["speedScale"] = speed
+        settings["postPhonemeLength"] = max(0.1, delay)
+        if leadingSilence > 0 {
+            settings["prePhonemeLength"] = max(settings["prePhonemeLength"] as? Double ?? 0, leadingSilence)
+        }
+        return try JSONSerialization.data(withJSONObject: settings)
     }
 
     private static func endpoint(_ path: String, items: [URLQueryItem] = []) -> URL {

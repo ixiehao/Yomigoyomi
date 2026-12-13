@@ -646,6 +646,16 @@ assert.equal(messages.at(-1).voice, selectedVoice);
 assert.deepEqual(messages.at(-1).items, [Reading.spokenText(rainArticle.paragraphs[0][0])]);
 elements["saved-words"].listeners.click({ target: { closest: () => ({ dataset: { say: "0" } }) } });
 assert.equal(messages.at(-1).voice, selectedVoice);
+const reportedWords = [["不思議", "ふしぎ"], ["陰", "かげ"], ["穴", "あな"], ["百舌鳥", "もず"]];
+receive({ type: "initial", articles: [rainArticle], locale: "zh-Hans", strings: strings["zh-Hans"],
+  state: { version: 1, voice: selectedVoice, words: reportedWords.map(([word, reading]) =>
+    ({ word, reading, context: "", meaning: "", article: "", due: day, level: -1 })) } });
+for (const [index, [, reading]] of reportedWords.entries()) {
+  elements["saved-words"].listeners.click({ target: { closest: () => ({ dataset: { say: String(index) } }) } });
+  assert.deepEqual(messages.at(-1).items, [reading]);
+  assert.equal(messages.at(-1).source, "word");
+  assert.equal(messages.at(-1).voice, selectedVoice);
+}
 global.getSelection = () => null;
 console.log("Ruby text is excluded from word selection. Vocabulary words and review examples use the chosen voice.");
 

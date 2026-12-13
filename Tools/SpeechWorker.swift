@@ -8,6 +8,7 @@ private struct SpeechRequest: Decodable, Sendable {
     let voice: String?
     let factor: Double?
     let delay: Double?
+    let leadingSilence: Double?
 }
 
 @main
@@ -48,7 +49,8 @@ final class SpeechWorker: NSObject, AVSpeechSynthesizerDelegate, AVAudioPlayerDe
             }
             let factor = min(max(request.factor ?? 1, 0.65), 1.3)
             if let style = VoiceVox.styleID(request.voice) {
-                speakNeural(text, style: style, id: id, factor: factor, delay: request.delay ?? 0)
+                speakNeural(text, style: style, id: id, factor: factor, delay: request.delay ?? 0,
+                            leadingSilence: request.leadingSilence ?? 0)
                 return
             }
             guard let selected = request.voice.flatMap(AVSpeechSynthesisVoice.init(identifier:))
@@ -77,15 +79,18 @@ final class SpeechWorker: NSObject, AVSpeechSynthesizerDelegate, AVAudioPlayerDe
         }
     }
 
-    private func speakNeural(_ text: String, style: Int, id: Int, factor: Double, delay: Double) {
+    private func speakNeural(_ text: String, style: Int, id: Int, factor: Double, delay: Double,
+                             leadingSilence: Double) {
         neuralID = id
         neuralTask = Task {
             do {
-                let audio = try await VoiceVox.synthesis(text: text, style: style, speed: factor, delay: delay)
+                let audio = try await VoiceVox.synthesis(text: text, style: style, speed: factor, delay: delay,
+                                                         leadingSilence: leadingSilence)
                 guard !Task.isCancelled, neuralID == id else { return }
                 let output = try AVAudioPlayer(data: audio)
                 output.delegate = self
                 player = output
+                output.prepareToPlay()
                 if !neuralPaused, !output.play() { finishNeural("error", id: id) }
             } catch {
                 guard !Task.isCancelled else { return }
