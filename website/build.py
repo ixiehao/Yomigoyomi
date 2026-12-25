@@ -48,7 +48,7 @@ def build(output):
     copyfile(SOURCE / "site.css", output / "site.css")
     # Keep previously published URLs available for external links and previews.
     copyfile(ROOT / "Assets/Logo.png", assets / "logo.png")
-    for source in (SOURCE / "assets").glob("*.jpg"):
+    for source in sorted((SOURCE / "assets").glob("*.jpg")) + sorted((SOURCE / "assets").glob("share-overview-*.png")):
         copyfile(source, assets / source.name)
     for name in ("reading", "song", "voice"):
         for source in (ROOT / "Assets/screenshots").glob(f"{name}-*.jpg"):
@@ -106,7 +106,7 @@ def build(output):
             width, height = DIMENSIONS[name]
             page.update({f"{name}_image": f"{prefix}assets/optimized/{SCREENSHOT_VERSION}/{filename}", f"{name}_width": width, f"{name}_height": height})
         page["hero_mobile_image"] = f"{prefix}assets/optimized/{SCREENSHOT_VERSION}/reader-{lang}-720.webp"
-        share = f"share-{SCREENSHOT_VERSION}-{lang}.jpg"
+        share = f"share-overview-{lang}.png"
         page["share_image"] = f"{BASE}assets/{share}"
 
         languages = []

@@ -27,7 +27,7 @@ python3 -m http.server 8641 --bind 127.0.0.1 --directory .build/site-preview
 
 ## 图片素材
 
-官网和三种 README 共用 `website/assets/optimized/` 中相同语种、相同界面的 WebP。当前截图来自正式版 v0.1.23 的隔离运行环境，原始截图归档在 `Assets/captures/v0.1.23/`。截图从原图裁切后以无损 WebP 编码，首屏提供 720 和 1190 像素版本，点击可打开大图。使用版本目录避免旧图缓存；原有图片路径继续发布，供旧链接使用。各语言分享卡使用对应的新版截图，保留 1200×630 JPG 和 `image/jpeg` 声明。GitHub 仓库社交预览保留原文件。
+官网和三种 README 共用 `website/assets/optimized/` 中相同语种、相同界面的 WebP。当前截图来自正式版 v0.1.23 的隔离运行环境，原始截图归档在 `Assets/captures/v0.1.23/`。截图从原图裁切后以无损 WebP 编码，首屏提供 720 和 1190 像素版本，点击可打开大图。使用版本目录避免旧图缓存；原有图片路径继续发布，供旧链接使用。各语言分享卡使用统一产品宣传设计与对应语言截图，输出 1200×630 PNG，声明 `image/png`。旧 JPG 路径继续保留。三语 README 的宣传图以 960×504 无损 WebP 保存于 `docs/promotion/`，GitHub 仓库社交预览采用独立英文 1280×640 PNG。
 
 更新源截图后，在安装了 `cwebp` 和 `ffmpeg` 的环境执行 `./scripts/optimize-website-images.sh`，然后重新生成网站并执行 `website/check.py`。图片自动检查覆盖实际格式、尺寸、首屏优先级、懒加载、响应式资源及社交标签。更新版本时应从最新正式版的隔离环境重新取图，检查裁切范围、日文正文和假名，并同步版本路径；无损转换不能恢复截图源文件已有的损失。
 
