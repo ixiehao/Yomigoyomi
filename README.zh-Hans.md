@@ -4,6 +4,8 @@
 
 [English](README.md) · 简体中文 · [繁體中文](README.zh-Hant.md)
 
+<p align="center"><img src="docs/promotion/yomigoyomi-overview-zh-Hans.webp" width="790" alt="Yomigoyomi — 轻松读日语 把生词留在语境中 假名注音、逐句朗读和语境词汇复习。"></p>
+
 **每天 5 分钟，轻松读日语。**
 
 「ごよみ」让人联想到日历，「ご」也让人想起数字 5。每天花 5 分钟，让日语阅读成为习惯。

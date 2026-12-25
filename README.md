@@ -4,6 +4,8 @@
 
 English · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md)
 
+<p align="center"><img src="docs/promotion/yomigoyomi-overview-en.webp" width="790" alt="Yomigoyomi — Read Japanese with furigana, sentence audio and vocabulary in context."></p>
+
 **Five minutes a day. Read Japanese with ease.**
 
 “Goyomi” evokes a calendar, and “go” brings to mind the number five. Take five minutes each day to make Japanese reading a habit.

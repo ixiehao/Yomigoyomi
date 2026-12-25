@@ -91,8 +91,8 @@ def check(root):
         assert meta["og:url"] == address and meta["twitter:image"] == meta["og:image"], lang
         assert meta["og:image"].startswith(BASE) and (root / meta["og:image"][len(BASE):]).is_file(), lang
         share = root / meta["og:image"][len(BASE):]
-        assert meta["og:image:type"] == "image/jpeg" and meta["og:image:width"] == "1200" and meta["og:image:height"] == "630", lang
-        assert meta["og:image:alt"] and meta["twitter:image:alt"] and share.suffix == ".jpg", lang
+        assert meta["og:image:type"] == "image/png" and meta["og:image:width"] == "1200" and meta["og:image:height"] == "630", lang
+        assert meta["og:image:alt"] and meta["twitter:image:alt"] and share.suffix == ".png", lang
         assert dimensions(share) == (1200, 630), lang
         images = tags["img"]
         assert len(images) == 5 and all(int(img["width"]) > 0 and int(img["height"]) > 0 for img in images), lang
