@@ -14,6 +14,8 @@ SOURCE = Path(__file__).resolve().parent
 ROOT = SOURCE.parent
 REPOSITORY = "https://github.com/ixiehao/Yomigoyomi"
 BASE = "https://ixiehao.github.io/Yomigoyomi/"
+AI_CRAWLERS = ("GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot",
+               "Claude-User", "PerplexityBot", "Google-Extended", "Applebot-Extended", "CCBot")
 BRAND = {"en": "YomiGoYomi", "ja": "読みごよみ", "zh-Hans": "日语每日一读"}
 ROUTES = {"en": "", "zh-Hans": "zh-hans/", "zh-Hant": "zh-hant/", "ja": "ja/"}
 # Companion app suggested in the songs card. zh-Hant links to the simplified Chinese site;
@@ -246,7 +248,12 @@ def build(output):
     ET.indent(sitemap)
     ET.ElementTree(sitemap).write(output / "sitemap.xml", encoding="utf-8", xml_declaration=True)
     (output / "robots.txt").write_text(
-        f"User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n", encoding="utf-8"
+        "# Public product pages: AI search and answer crawlers are explicitly welcome.\n"
+        "# The same agents are listed in the domain-root robots.txt: https://ixiehao.github.io/robots.txt\n"
+        "User-agent: *\nAllow: /\n\n"
+        + "".join(f"User-agent: {bot}\nAllow: /\n\n" for bot in AI_CRAWLERS)
+        + f"Sitemap: {BASE}sitemap.xml\n",
+        encoding="utf-8",
     )
     (output / "llms.txt").write_text(
         "# YomiGoYomi\n\n"
