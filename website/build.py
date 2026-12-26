@@ -184,6 +184,8 @@ def build(output):
             prefix=prefix,
             home="./",
             canonical=urls[lang],
+            markdown_url=urls[lang] + "index.md",
+            llms_url=BASE + "llms.txt",
             alternates=alternates,
             other_og_locales="\n".join(
                 f'  <meta property="og:locale:alternate" content="{escape(item["ogLocale"])}">'
@@ -210,11 +212,37 @@ def build(output):
             related_hreflang=RELATED_LANG[lang],
         )
         (path / "index.html").write_text(template.substitute(page), encoding="utf-8")
+        markdown = [
+            f"# {brand_title}", "", f"> {copy['description']}", "", f"<{urls[lang]}>", "",
+            "## Practice", "", copy["heroDescription"], "",
+            f"### {copy['readingTitle']}", "", copy["readingBody"], "",
+            f"### {copy['songsTitle']}", "", copy["songsBody"], "",
+            f"### {copy['voicesTitle']}", "", copy["voicesBody"], "",
+            f"### {copy['routineTitle']}", "", copy["routineDescription"], "",
+            *[f"- {step}" for step in copy["routineSteps"]], "",
+            f"## {copy['downloadTitle']}", "", copy["downloadDescription"], "",
+            f"- {copy['apple']}: [{downloads['AppleSilicon'].rsplit('/', 1)[-1]}]({downloads['AppleSilicon']})",
+            f"- {copy['intel']}: [{downloads['Intel'].rsplit('/', 1)[-1]}]({downloads['Intel']})",
+            f"- {copy['compatibility'].format(os=os_version)}",
+            f"- [{copy['release']}]({release_url})", "",
+            f"## {copy['monthlyTitle']}", "", copy["monthlyDescription"], "",
+            f"## {copy['faqTitle']}", "",
+            *[f"**{question}**  \n{answer}\n" for question, answer in copy["faq"]],
+            f"## {copy['source']}", "", f"- [{copy['source']}]({REPOSITORY})",
+            f"- [{copy['issues']}]({REPOSITORY}/issues)",
+            f"- [{copy['credits']}]({REPOSITORY}/blob/main/LICENSE)", "",
+        ]
+        (path / "index.md").write_text("\n".join(markdown), encoding="utf-8")
 
-    namespace = "http://www.sitemaps.org/schemas/sitemap/0.9"
-    sitemap = ET.Element("urlset", xmlns=namespace)
+    XHTML = "http://www.w3.org/1999/xhtml"
+    ET.register_namespace("xhtml", XHTML)
+    sitemap = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
+    sitemap_alternates = [(lang, urls[lang]) for lang in urls] + [("x-default", urls["en"])]
     for address in urls.values():
-        ET.SubElement(ET.SubElement(sitemap, "url"), "loc").text = address
+        entry = ET.SubElement(sitemap, "url")
+        ET.SubElement(entry, "loc").text = address
+        for hreflang, href in sitemap_alternates:
+            ET.SubElement(entry, f"{{{XHTML}}}link", rel="alternate", hreflang=hreflang, href=href)
     ET.indent(sitemap)
     ET.ElementTree(sitemap).write(output / "sitemap.xml", encoding="utf-8", xml_declaration=True)
     (output / "robots.txt").write_text(
@@ -224,7 +252,7 @@ def build(output):
         "# YomiGoYomi\n\n"
         f'> {localizations["en"]["description"]}\n\n'
         "## Pages\n\n"
-        + "\n".join(f'- [{copy["label"]}]({urls[lang]})' for lang, copy in localizations.items())
+        + "\n".join(f'- [{copy["label"]}]({urls[lang]}index.md)' for lang, copy in localizations.items())
         + f"\n\n## Requirement\n\n- macOS {os_version} or later, Apple silicon and Intel.\n"
         + f"\n## Optional\n\n- [Source and documentation]({REPOSITORY})\n"
         + f"- [Latest release]({REPOSITORY}/releases/latest)\n",

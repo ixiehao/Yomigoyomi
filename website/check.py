@@ -69,10 +69,17 @@ def check(root):
     pages = {lang: Page(root / route / "index.html") for lang, route in ROUTES.items()}
     sitemap = ET.parse(root / "sitemap.xml")
     assert {node.text for node in sitemap.findall(".//{*}loc")} == set(urls.values()), "Sitemap URLs"
+    for entry in sitemap.findall(".//{*}url"):
+        links = {link.get("hreflang"): link.get("href")
+                 for link in entry.findall("{http://www.w3.org/1999/xhtml}link")}
+        assert links == alternates, ("Sitemap alternates", entry.find("{*}loc").text)
     robots = (root / "robots.txt").read_text(encoding="utf-8")
     assert f"Sitemap: {BASE}sitemap.xml" in robots and "Allow: /" in robots, "robots.txt"
     llms = (root / "llms.txt").read_text(encoding="utf-8")
-    assert all(url in llms for url in urls.values()), "llms.txt locale links"
+    assert all(url + "index.md" in llms for url in urls.values()), "llms.txt locale links"
+    for lang, route in ROUTES.items():
+        markdown = (root / route / "index.md").read_text(encoding="utf-8")
+        assert markdown.startswith("# YomiGoYomi") and urls[lang] in markdown, (lang, "index.md")
 
     index = json.loads((root / "library/index.json").read_text(encoding="utf-8"))
     assert index["version"] == 1, "Monthly catalogue version"
@@ -91,7 +98,13 @@ def check(root):
         assert tags["html"] == [{"lang": lang}] and len(tags["h1"]) == 1, lang
         assert len(tags["title"]) == 1 and meta["description"], lang
         assert [tag["href"] for tag in tags["link"] if tag["rel"] == "canonical"] == [address], lang
-        assert {tag["hreflang"]: tag["href"] for tag in tags["link"] if tag["rel"] == "alternate"} == alternates, lang
+        assert {tag["hreflang"]: tag["href"] for tag in tags["link"]
+                if tag["rel"] == "alternate" and "hreflang" in tag} == alternates, lang
+        markdown_links = [tag["href"] for tag in tags["link"]
+                          if tag["rel"] == "alternate" and tag.get("type") == "text/markdown"]
+        assert markdown_links == [address + "index.md"], (lang, "Markdown alternate")
+        described = [tag["href"] for tag in tags["link"] if tag["rel"] == "describedby"]
+        assert described == [BASE + "llms.txt"], (lang, "AI reading index link")
         assert meta["og:url"] == address and meta["twitter:image"] == meta["og:image"], lang
         assert meta["og:image"].startswith(BASE) and (root / meta["og:image"][len(BASE):]).is_file(), lang
         share = root / meta["og:image"][len(BASE):]
