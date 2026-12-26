@@ -17,7 +17,7 @@ python3 website/check.py .build/site-preview/Yomigoyomi
 python3 -m http.server 8641 --bind 127.0.0.1 --directory .build/site-preview
 ```
 
-打开 [本机预览](http://127.0.0.1:8641/Yomigoyomi/)。页面文案在 `website/copy.json`，布局在 `website/page.html` 和 `website/site.css`。修改文案时同步检查四种语言。
+打开 [本机预览](http://127.0.0.1:8641/Yomigoyomi/)。页面文案在 `website/copy.json`，布局在 `website/page.html` 和 `website/site.css`。修改文案时同步检查四种语言。歌曲功能卡内的同作者应用推荐使用 `songsNoteBefore`、`songsNoteLink`、`songsNoteAfter` 三个文案键，链接地址由 `build.py` 的 `RELATED` 和 `RELATED_LANG` 映射；繁中页面链接到 Sing Your Way Up 的简体中文站，链接文字标明「簡體中文官網」。`check.py` 会校验每种语言恰有一条指向对应页面、`hreflang` 正确的推荐链接。
 
 ## 发布
 

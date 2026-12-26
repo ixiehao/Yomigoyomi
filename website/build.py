@@ -16,6 +16,15 @@ REPOSITORY = "https://github.com/ixiehao/Yomigoyomi"
 BASE = "https://ixiehao.github.io/Yomigoyomi/"
 BRAND = {"en": "Yomigoyomi", "ja": "読みごよみ", "zh-Hans": "日语每日一读"}
 ROUTES = {"en": "", "zh-Hans": "zh-hans/", "zh-Hant": "zh-hant/", "ja": "ja/"}
+# Companion app suggested in the songs card. zh-Hant links to the simplified Chinese site;
+# the link text says so.
+RELATED = {
+    "en": "https://ixiehao.github.io/SingYourWayUp/",
+    "zh-Hans": "https://ixiehao.github.io/SingYourWayUp/zh/",
+    "zh-Hant": "https://ixiehao.github.io/SingYourWayUp/zh/",
+    "ja": "https://ixiehao.github.io/SingYourWayUp/ja/",
+}
+RELATED_LANG = {"en": "en", "zh-Hans": "zh-Hans", "zh-Hant": "zh-Hans", "ja": "ja"}
 DIMENSIONS = {"hero": (1190, 904), "reading": (1060, 60), "song": (1060, 104), "voice": (808, 87)}
 SCREENSHOT_VERSION = "v0.1.23"
 
@@ -178,6 +187,8 @@ def build(output):
                 for question, answer in copy["faq"]
             ),
             repository=REPOSITORY,
+            related_url=RELATED[lang],
+            related_hreflang=RELATED_LANG[lang],
         )
         (path / "index.html").write_text(template.substitute(page), encoding="utf-8")
 

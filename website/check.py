@@ -8,7 +8,7 @@ from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 from xml.etree import ElementTree as ET
 
-from build import BASE, REPOSITORY, ROUTES
+from build import BASE, RELATED, RELATED_LANG, REPOSITORY, ROUTES
 
 
 class Page(HTMLParser):
@@ -128,6 +128,9 @@ def check(root):
                          for arch in ("AppleSilicon", "Intel")}
         assert set(schema["downloadUrl"]) == release_files, lang
         assert {tag["href"] for tag in tags["a"] if tag["href"].endswith(".dmg")} == release_files, lang
+
+        related = [tag for tag in tags["a"] if tag.get("href") == RELATED[lang]]
+        assert len(related) == 1 and related[0].get("hreflang") == RELATED_LANG[lang], (lang, "Related app link")
 
         for element, attr in (("a", "href"), ("link", "href"), ("img", "src")):
             for tag in tags[element]:
