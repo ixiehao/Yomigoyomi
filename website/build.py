@@ -127,18 +127,37 @@ def build(output):
             )
         schema = {
             "@context": "https://schema.org",
-            "@type": "SoftwareApplication",
-            "name": brand_title,
-            "alternateName": list(brand.values()),
-            "applicationCategory": "EducationalApplication",
-            "operatingSystem": f"macOS {os_version}+",
-            "softwareVersion": version,
-            "inLanguage": lang,
-            "url": urls[lang],
-            "description": copy["description"],
-            "screenshot": f'{BASE}assets/optimized/{SCREENSHOT_VERSION}/{page_files["hero"]}',
-            "downloadUrl": list(downloads.values()),
-            "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD", "url": urls[lang] + "#download"},
+            "@graph": [
+                {
+                    "@type": "SoftwareApplication",
+                    "@id": urls[lang] + "#software",
+                    "name": brand_title,
+                    "alternateName": list(brand.values()),
+                    "applicationCategory": "EducationalApplication",
+                    "operatingSystem": f"macOS {os_version}+",
+                    "softwareVersion": version,
+                    "inLanguage": lang,
+                    "url": urls[lang],
+                    "description": copy["description"],
+                    "screenshot": f'{BASE}assets/optimized/{SCREENSHOT_VERSION}/{page_files["hero"]}',
+                    "downloadUrl": list(downloads.values()),
+                    "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD", "url": urls[lang] + "#download"},
+                },
+                {
+                    "@type": "FAQPage",
+                    "@id": urls[lang] + "#faq",
+                    "url": urls[lang],
+                    "inLanguage": lang,
+                    "mainEntity": [
+                        {
+                            "@type": "Question",
+                            "name": question,
+                            "acceptedAnswer": {"@type": "Answer", "text": answer},
+                        }
+                        for question, answer in copy["faq"]
+                    ],
+                },
+            ],
         }
         monthly_links = []
         for stamp, filename, count in monthly:
@@ -198,6 +217,19 @@ def build(output):
         ET.SubElement(ET.SubElement(sitemap, "url"), "loc").text = address
     ET.indent(sitemap)
     ET.ElementTree(sitemap).write(output / "sitemap.xml", encoding="utf-8", xml_declaration=True)
+    (output / "robots.txt").write_text(
+        f"User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n", encoding="utf-8"
+    )
+    (output / "llms.txt").write_text(
+        "# YomiGoYomi\n\n"
+        f'> {localizations["en"]["description"]}\n\n'
+        "## Pages\n\n"
+        + "\n".join(f'- [{copy["label"]}]({urls[lang]})' for lang, copy in localizations.items())
+        + f"\n\n## Requirement\n\n- macOS {os_version} or later, Apple silicon and Intel.\n"
+        + f"\n## Optional\n\n- [Source and documentation]({REPOSITORY})\n"
+        + f"- [Latest release]({REPOSITORY}/releases/latest)\n",
+        encoding="utf-8",
+    )
     (output / ".nojekyll").touch()
 
 

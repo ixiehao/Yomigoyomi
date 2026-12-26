@@ -69,6 +69,10 @@ def check(root):
     pages = {lang: Page(root / route / "index.html") for lang, route in ROUTES.items()}
     sitemap = ET.parse(root / "sitemap.xml")
     assert {node.text for node in sitemap.findall(".//{*}loc")} == set(urls.values()), "Sitemap URLs"
+    robots = (root / "robots.txt").read_text(encoding="utf-8")
+    assert f"Sitemap: {BASE}sitemap.xml" in robots and "Allow: /" in robots, "robots.txt"
+    llms = (root / "llms.txt").read_text(encoding="utf-8")
+    assert all(url in llms for url in urls.values()), "llms.txt locale links"
 
     index = json.loads((root / "library/index.json").read_text(encoding="utf-8"))
     assert index["version"] == 1, "Monthly catalogue version"
@@ -114,8 +118,17 @@ def check(root):
             assert image_url.startswith(BASE) and dimensions(root / image_url[len(BASE):])[0] == int(width[:-1]), (lang, item)
 
 
-        schema = json.loads(page.schema)
-        assert schema["@type"] == "SoftwareApplication" and schema["offers"]["price"] == 0, lang
+        structured = json.loads(page.schema)
+        graph = structured["@graph"] if "@graph" in structured else [structured]
+        schema = next(node for node in graph if node["@type"] == "SoftwareApplication")
+        faq = next((node for node in graph if node["@type"] == "FAQPage"), None)
+        assert faq is not None and faq["inLanguage"] == lang, (lang, "FAQPage node")
+        assert faq["mainEntity"] and all(
+            item["@type"] == "Question" and item["name"].strip()
+            and item["acceptedAnswer"]["@type"] == "Answer" and item["acceptedAnswer"]["text"].strip()
+            for item in faq["mainEntity"]
+        ), (lang, "FAQ entries")
+        assert schema["offers"]["price"] == 0, lang
         assert schema["inLanguage"] == lang and schema["url"] == address, lang
         if lang == "zh-Hant":
             traditional = "YomiGoYomi · 読みごよみ · 日語每日一讀"
