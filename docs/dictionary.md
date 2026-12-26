@@ -12,6 +12,8 @@ This app uses material from the JMdict dictionary files. These files are the pro
 
 [随包许可文件](../Resources/JMdict-LICENSE.html) · [随包项目说明](../Resources/JMdict-DOCUMENTATION.html) · [EDRDG 官方许可](https://www.edrdg.org/edrdg/licence.html) · [官方词典文件](https://www.edrdg.org/pub/Nihongo/JMdict_e.gz)
 
+词典数据库、上述许可与署名文件由 `./scripts/check.sh` 中的 `checks/provenance.test.cjs` 检查存在、在文档引用并随安装包分发。
+
 ## 维护词典快照
 
 发布新版本前，以 EDRDG 当前的 `JMdict_e.gz` 替换词典快照。发布间隔较长时也应定期检查更新。下列命令从已下载的原始 XML 压缩文件生成数据库，并执行注音和导入校验。
@@ -25,4 +27,4 @@ python3 scripts/build-readings.py /path/to/JMdict_e.gz Resources/JMdict-readings
 
 ## 离线词义
 
-右键查词和生词本可按词形及词语读音取得简体中文、繁体中文、英语或日语释义。随包的 `word-glosses.sqlite` 取自 Tomoshi 开放词典的常用条目和少量补充词，精选释义并移除例句。资料出自 JMdict（EDRDG）、Tomoshi（Y1Z）与日语维基词典贡献者，衍生数据库按 CC BY-SA 4.0 随 App 分发。[数据快照](https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16) · [完整署名](../Resources/word-glosses-NOTICE.txt) · [生成脚本](../scripts/build-word-glosses.py)
+右键查词和生词本可按词形及词语读音取得简体中文、繁体中文、英语或日语释义。随包的 `word-glosses.sqlite` 取自 Tomoshi 开放词典的常用条目和少量补充词，精选释义并移除例句。资料出自 JMdict（EDRDG）、Tomoshi（Y1Z）与日语维基词典贡献者，衍生数据库按 [CC BY-SA 4.0](../Resources/CC-BY-SA-4.0.txt) 随 App 分发。[数据快照](https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16) · [完整署名](../Resources/word-glosses-NOTICE.txt) · [生成脚本](../scripts/build-word-glosses.py)

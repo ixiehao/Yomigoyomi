@@ -3,6 +3,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 node checks/reading.test.cjs
 node checks/catalog.test.cjs
+node checks/provenance.test.cjs
 node --check Resources/Web/app.js
 node --check Resources/Web/translation.js
 node checks/web-bridge.test.cjs

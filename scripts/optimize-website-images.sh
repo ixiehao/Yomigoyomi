@@ -5,11 +5,15 @@ cd "$(dirname "$0")/.."
 command -v cwebp >/dev/null
 command -v ffmpeg >/dev/null
 out=website/assets/optimized
+version=v0.1.23
+source_dir="${YOMIGOYOMI_CAPTURE_DIR:-}"
+if [[ -z "$source_dir" || ! -d "$source_dir" ]]; then
+  printf 'Set YOMIGOYOMI_CAPTURE_DIR to the archived %s screenshots.\n' "$version" >&2
+  exit 1
+fi
 mkdir -p "$out"
 cwebp -quiet -lossless -m 6 -metadata icc -resize 88 88 Assets/Logo.png -o "$out/logo-88.webp"
 cwebp -quiet -lossless -m 6 -metadata icc -resize 208 208 Assets/Logo.png -o "$out/logo-208.webp"
-version=v0.1.23
-source_dir="Assets/captures/$version"
 out="$out/$version"
 mkdir -p "$out"
 for lang in en zh-Hans zh-Hant ja; do

@@ -58,11 +58,11 @@ swiftc -enable-bare-slash-regex -parse-as-library Sources/Furigana.swift Tools/A
 | 村の鍛冶屋 | 词曲作者不详，采用 1912 年《尋常小学唱歌》第四学年用的四节词。[原书扫描与数字谱](https://tmdlang.github.io/reshoka/jinjo_shogaku_shoka/grade_4_4080/16_mura_no_kajiya/) · [国立国会图书馆歌词校勘](https://crd.ndl.go.jp/reference/detail?page=ref_view&id=1000011833) |
 | 月 | 词曲作者不详，采用 1911 年《尋常小学唱歌》第一学年用的三节词。[原书扫描与数字谱](https://tmdlang.github.io/reshoka/jinjo_shogaku_shoka/grade_1_4103/15_tsuki/) |
 | 一月一日 | 千家尊福作词（1918 年去世），上真行作曲（1937 年去世）。1893 年公布，采用 1915 年《公学校唱歌集》收录的两节词，含 1913 年修订后的第二节。[国立公文书馆](https://www.archives.go.jp/exhibition/digital/meiji/contents3_06/) · [该版本原书扫描与数字谱](https://tmdlang.github.io/reshoka/kogakko_shokashu_1915/4_08_ichigatsu_ichijitsu/) |
-| 紅葉 | 高野辰之作词，岡野貞一作曲。采用 1911 年《尋常小学唱歌》第二学年用的两节词及扫描页的主旋律。[原书扫描](https://tmdlang.github.io/reshoka/jinjo_shogaku_shoka/grade_2_4102/14_momiji/) · [单声部 MusicXML 交叉核对](https://futarine.jp/songs/momiji) |
-| 海 | 词曲作者不详，采用以松原开头的 1913 年《尋常小学唱歌》第五学年用版本，与 1923 年教材数字谱交叉校核。[1913 年原书扫描](https://pub-376a97e98fdb4be69b3f7c9814318a9a.r2.dev/reshoka/jinjo_shogaku_shoka/grade_5_4100/6_umi/P015.jpg) · [1923 年册数字谱](https://tmdlang.github.io/reshoka/shoka_kyozai_shu_1923/grade_5_6/08_umi/) |
+| 紅葉 | 高野辰之作词，岡野貞一作曲。采用 1911 年《尋常小学唱歌》第二学年用的两节词及扫描页的主旋律。[广岛大学馆藏](https://dc.lib.hiroshima-u.ac.jp/da/ja/4102) · [原书扫描](https://tmdlang.github.io/reshoka/jinjo_shogaku_shoka/grade_2_4102/14_momiji/) · [单声部 MusicXML 交叉核对](https://futarine.jp/songs/momiji) |
+| 海 | 词曲作者不详，采用以松原开头的 1913 年《尋常小学唱歌》第五学年用版本，与 1923 年教材数字谱交叉校核。[国立国会图书馆书目](https://ndlsearch.ndl.go.jp/books/R100000109-I000016927) · [1913 年原书扫描](https://pub-376a97e98fdb4be69b3f7c9814318a9a.r2.dev/reshoka/jinjo_shogaku_shoka/grade_5_4100/6_umi/P015.jpg) · [1923 年册数字谱](https://tmdlang.github.io/reshoka/shoka_kyozai_shu_1923/grade_5_6/08_umi/) |
 | 浦島太郎 | 词曲作者不详，采用 1911 年《尋常小学唱歌》第二学年用的五节词。[广岛大学馆藏](https://dc.lib.hiroshima-u.ac.jp/da/ja/4102) · [原书扫描与数字谱](https://tmdlang.github.io/reshoka/jinjo_shogaku_shoka/grade_2_4102/10_urashimataro/) |
 
-出版年份及底本链接见上表与单曲来源。随包曲目使用 1923 年或更早的底本，数字转录按相应许可归属。新收录曲目沿用底本的歌词与单声部旋律，将旧字、旧假名和重文号按现代阅读习惯呈现。数字谱参考采用 MIT 许可的 Re:shōka 主旋律转录，许可声明随 App 分发。[Re:shōka 授权](https://github.com/TMDLang/reshoka#專案定位與授權) · [许可声明](../Resources/ReShoka-NOTICE.txt)
+出版年份及底本链接见上表与单曲来源。随包曲目使用 1923 年或更早的底本，数字转录按相应许可归属。新收录曲目沿用底本的歌词与单声部旋律，将旧字、旧假名和重文号按现代阅读习惯呈现。上表 22 首中的 18 首与下方新增 13 首的旋律依据 MIT 许可的 Re:shōka 主旋律转录，均在 `songs.json` 中带 `scoreLicense`，应用详情页显示许可链接，许可声明随 App 分发；上表其余 4 首（さくらさくら、故郷、荒城の月、紅葉）的旋律依据各自链接的公版底本或公开数字谱，不带 Re:shōka 许可标注。[Re:shōka 授权](https://github.com/TMDLang/reshoka#專案定位與授權) · [许可声明](../Resources/ReShoka-NOTICE.txt)
 
 内置歌曲均附読みごよみ整理的简体中文、繁体中文、英语逐句译文与简明日语。译文保留曲库使用的分节与分行，按歌曲 ID 和歌词匹配，随 App 离线提供。[歌曲译文](../Resources/song-translations.json)
 
@@ -124,7 +124,19 @@ node scripts/review-ruby.cjs path/to/new-articles-or-monthly.json
 
 - 朝阳书页 Logo 由 [render-icon.swift](../scripts/render-icon.swift) 绘制。
 - 界面操作图标来自 [Tabler Icons Outline 3.49.0](https://github.com/tabler/tabler-icons/tree/v3.49.0)，MIT 声明在 [Resources/Tabler-LICENSE.txt](../Resources/Tabler-LICENSE.txt)，随 App 分发。
+- 2026-12-12 对照 [3.57.0](https://github.com/tabler/tabler-icons/releases/tag/v3.57.0)：现有 20 个图标中，仅未引用的 `calendar` 形状有变化；正在使用的图标及新增的 `player-stop` 形状一致，故继续固定 3.49.0。停止播放使用 `player-stop`，关闭和取消使用 `x`。
 - 朗读使用 macOS 已有的日语语音，应用安装包不包含合成声音文件。自动注音和 OCR 分别调用 macOS 的 Core Foundation 分词和 Vision 文字识别。
+- 导入内容的本机翻译使用开源 Bergamot 引擎（MPL-2.0），随包的运行时与模型清单声明见 [Translation/MPL-2.0.txt](../Resources/Translation/MPL-2.0.txt) 和 [Translation/NOTICE.md](../Resources/Translation/NOTICE.md)。模型在首次使用时从 Mozilla 的固定发布地址下载。[Bergamot 项目](https://github.com/browsermt/bergamot-translator)
+
+## 来源与许可校验
+
+每篇随包文章、经典节选和月刊文章都须填写作者、来源标题与来源链接；青空文库节选另需完整的 `provenance`。每首歌曲须填写作者、底本和来源链接；采用 Re:shōka 数字谱的曲目须带 MIT `scoreLicense`。来源链接须在本页或[学习设计](learning-design.md)中列出，月刊文件名须在本页登记；上述许可与署名文件必须存在、在文档中引用并由 [build-mac.sh](../scripts/build-mac.sh) 随包分发。
+
+提交前运行以下检查；[check.sh](../scripts/check.sh) 已包含此步骤。
+
+```sh
+node checks/provenance.test.cjs
+```
 
 ## 专业短读
 
