@@ -14,7 +14,7 @@
     "heroDescription": "Start with a short Japanese reading. Check the furigana, listen and repeat, then save new words with the sentences you found them in.",
     "heroDownload": "Download for Mac",
     "heroExplore": "See how it works",
-    "heroAlt": "Yomigoyomi on macOS showing an Aozora Bunko excerpt with furigana, reading controls, and a side-by-side English translation",
+    "heroAlt": "YomiGoYomi on macOS showing an Aozora Bunko excerpt with furigana, reading controls, and a side-by-side English translation",
     "heroCaption": "Read with furigana and a side-by-side translation.",
     "platform": "Apple silicon and Intel · macOS {os}+",
     "size": "Under 10 MB per installer",
@@ -39,8 +39,8 @@
       "Review vocabulary",
       "Check in as you read"
     ],
-    "downloadTitle": "Download Yomigoyomi for Mac",
-    "downloadDescription": "Free and open source. Choose the DMG for your Mac, then drag Yomigoyomi into Applications.",
+    "downloadTitle": "Download YomiGoYomi for Mac",
+    "downloadDescription": "Free and open source. Choose the DMG for your Mac, then drag YomiGoYomi into Applications.",
     "apple": "Apple silicon",
     "intel": "Intel Mac",
     "release": "Release notes and SHA-256 checksums",
@@ -48,7 +48,7 @@
     "faqTitle": "Before you start",
     "faq": [
       [
-        "Does Yomigoyomi work offline?",
+        "Does YomiGoYomi work offline?",
         "Built-in readings, Japanese read-aloud with installed voices, melody playback, and vocabulary review run on your Mac. Download any optional speech engine or language packs before using those features offline."
       ],
       [
@@ -57,7 +57,7 @@
       ],
       [
         "Where is my study data stored?",
-        "Imported readings, saved vocabulary, and reading history stay on your Mac. Yomigoyomi works without a user account."
+        "Imported readings, saved vocabulary, and reading history stay on your Mac. YomiGoYomi works without a user account."
       ]
     ],
     "source": "Source code",
@@ -88,7 +88,7 @@
     "heroDescription": "从一篇日语原文开始。看假名、听朗读、逐句跟读，再把生词和原句一起存下来。",
     "heroDownload": "下载 Mac 版",
     "heroExplore": "了解学习功能",
-    "heroAlt": "Yomigoyomi 的 macOS 阅读页，展示青空文库节选、假名注音、朗读工具和右侧中文译文",
+    "heroAlt": "YomiGoYomi 的 macOS 阅读页，展示青空文库节选、假名注音、朗读工具和右侧中文译文",
     "heroCaption": "在同一页阅读原文、查看假名与对照译文。",
     "platform": "Apple 芯片与 Intel · macOS {os}+",
     "size": "单个安装包不足 10 MB",
@@ -113,8 +113,8 @@
       "按计划复习",
       "阅读完成后打卡"
     ],
-    "downloadTitle": "下载 Yomigoyomi Mac 版",
-    "downloadDescription": "免费开源。选择对应机型的 DMG，打开后将 Yomigoyomi 拖到「应用程序」。",
+    "downloadTitle": "下载 YomiGoYomi Mac 版",
+    "downloadDescription": "免费开源。选择对应机型的 DMG，打开后将 YomiGoYomi 拖到「应用程序」。",
     "apple": "Apple 芯片版",
     "intel": "Intel 版",
     "release": "版本说明和 SHA-256 校验",
@@ -162,7 +162,7 @@
     "heroDescription": "從一篇日語原文開始。看假名、聽朗讀、逐句跟讀，再把生詞和原句一起儲存。",
     "heroDownload": "下載 Mac 版",
     "heroExplore": "了解學習功能",
-    "heroAlt": "Yomigoyomi 的 macOS 閱讀頁，展示青空文庫節選、假名注音、朗讀工具和右欄中文譯文",
+    "heroAlt": "YomiGoYomi 的 macOS 閱讀頁，展示青空文庫節選、假名注音、朗讀工具和右欄中文譯文",
     "heroCaption": "在同一頁閱讀原文、查看假名與對照譯文。",
     "platform": "Apple 晶片與 Intel · macOS {os}+",
     "size": "單個安裝套件不到 10 MB",
@@ -187,8 +187,8 @@
       "按計畫複習",
       "閱讀完成後打卡"
     ],
-    "downloadTitle": "下載 Yomigoyomi Mac 版",
-    "downloadDescription": "免費開源。選擇對應機型的 DMG，開啟後將 Yomigoyomi 拖曳至「應用程式」。",
+    "downloadTitle": "下載 YomiGoYomi Mac 版",
+    "downloadDescription": "免費開源。選擇對應機型的 DMG，開啟後將 YomiGoYomi 拖曳至「應用程式」。",
     "apple": "Apple 晶片版",
     "intel": "Intel 版",
     "release": "版本說明和 SHA-256 驗證",
@@ -262,7 +262,7 @@
       "読書カレンダーに記録"
     ],
     "downloadTitle": "Mac版読みごよみをダウンロード",
-    "downloadDescription": "無料のオープンソースアプリです。Macに合ったDMGを開き、Yomigoyomiを「アプリケーション」にドラッグしてください。",
+    "downloadDescription": "無料のオープンソースアプリです。Macに合ったDMGを開き、YomiGoYomiを「アプリケーション」にドラッグしてください。",
     "apple": "Appleシリコン版",
     "intel": "Intel版",
     "release": "リリースノートとSHA-256チェックサム",

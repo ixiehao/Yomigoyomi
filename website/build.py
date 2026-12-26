@@ -1,4 +1,4 @@
-"""Generate the public Yomigoyomi site as static HTML using the standard library."""
+"""Generate the public YomiGoYomi site as static HTML using the standard library."""
 import argparse
 from calendar import month_name
 from hashlib import sha256
@@ -14,7 +14,7 @@ SOURCE = Path(__file__).resolve().parent
 ROOT = SOURCE.parent
 REPOSITORY = "https://github.com/ixiehao/Yomigoyomi"
 BASE = "https://ixiehao.github.io/Yomigoyomi/"
-BRAND = {"en": "Yomigoyomi", "ja": "読みごよみ", "zh-Hans": "日语每日一读"}
+BRAND = {"en": "YomiGoYomi", "ja": "読みごよみ", "zh-Hans": "日语每日一读"}
 ROUTES = {"en": "", "zh-Hans": "zh-hans/", "zh-Hant": "zh-hant/", "ja": "ja/"}
 # Companion app suggested in the songs card. zh-Hant links to the simplified Chinese site;
 # the link text says so.
@@ -147,7 +147,7 @@ def build(output):
             monthly_links.append(
                 f'<li><a href="{prefix}library/{filename}" download>'
                 f'<span class="issue-cover">'
-                f'<span class="issue-brand">読みごよみ <span aria-hidden="true">·</span> Yomigoyomi</span>'
+                f'<span class="issue-brand">読みごよみ <span aria-hidden="true">·</span> YomiGoYomi</span>'
                 f'<span class="issue-number" aria-hidden="true">{month:02}</span>'
                 f'<span class="issue-title">日本語の<br>時間</span>'
                 f'<span class="issue-year">{year} <span aria-hidden="true">/</span> {month:02}</span>'

@@ -1,16 +1,16 @@
 <p align="center"><img src="website/assets/optimized/logo-208.webp" width="104" height="104" alt="Sunrise over an open book"></p>
 
-# Yomigoyomi · 読みごよみ · 日语每日一读
+# YomiGoYomi · 読みごよみ · 日语每日一读
 
 English · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md)
 
-<p align="center"><img src="docs/promotion/yomigoyomi-overview-en.webp" width="790" alt="Yomigoyomi — Read Japanese with furigana, sentence audio and vocabulary in context."></p>
+<p align="center"><img src="docs/promotion/yomigoyomi-overview-en.webp" width="790" alt="YomiGoYomi — Read Japanese with furigana, sentence audio and vocabulary in context."></p>
 
 **Five minutes a day. Read Japanese with ease.**
 
 “Goyomi” evokes a calendar, and “go” brings to mind the number five. Take five minutes each day to make Japanese reading a habit.
 
-Yomigoyomi is a lightweight, native macOS app for learning Japanese. Read with furigana, listen to Japanese read aloud on your Mac, and practice shadowing one sentence at a time. Save words in context, review them, and track your daily reading in the calendar.
+YomiGoYomi is a lightweight, native macOS app for learning Japanese. Read with furigana, listen to Japanese read aloud on your Mac, and practice shadowing one sentence at a time. Save words in context, review them, and track your daily reading in the calendar.
 
 Use the built-in macOS voices for reading, or connect your local VOICEVOX engine for more character voices and singing. [Official website](https://ixiehao.github.io/Yomigoyomi/)
 
@@ -26,7 +26,7 @@ Use the built-in macOS voices for reading, or connect your local VOICEVOX engine
 
 ## Install
 
-Download the Apple silicon or Intel DMG, open it, and drag Yomigoyomi into Applications. Both versions require macOS 14 or later. [Download the latest release](https://github.com/ixiehao/Yomigoyomi/releases/latest)
+Download the Apple silicon or Intel DMG, open it, and drag YomiGoYomi into Applications. Both versions require macOS 14 or later. [Download the latest release](https://github.com/ixiehao/Yomigoyomi/releases/latest)
 
 ## Getting started
 
@@ -35,7 +35,7 @@ Download the Apple silicon or Intel DMG, open it, and drag Yomigoyomi into Appli
   - **Want to sing the song yourself?** [Sing Your Way Up](https://ixiehao.github.io/SingYourWayUp/) is a free, open-source Mac app from the same developer that helps you practise your own recording line by line: import your audio and lyrics, loop a line, slow it down and lower the key. It is a preview for Apple silicon Macs running macOS 14 or later.
 - **Import your own readings.** Use **File → Import Articles** to add PDFs, images, text, or HTML. Reading history, saved words, and imported materials are stored on your Mac.
 
-The installer includes a small selection of classic readings. The monthly library is available separately. Choose **Library → Import Monthly Issue** to add an issue and keep its readings and translations on your Mac. [December 2026 issue](library/Yomigoyomi-Library-2026-12.json)
+The installer includes a small selection of classic readings. The monthly library is available separately. Choose **Library → Import Monthly Issue** to add an issue and keep its readings and translations on your Mac. [December 2026 issue](library/Yomigoyomi-Library-2026-12.json) · [January 2027 issue](library/Yomigoyomi-Library-2027-01.json)
 
 Every bundled reading and song includes an offline translation. For imported text, choose **Translate on This Mac**. The first download is about 38 MB for English or 75 MB for Chinese. Translation runs on your Mac and works offline after setup.
 

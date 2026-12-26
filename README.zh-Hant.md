@@ -1,10 +1,10 @@
 <p align="center"><img src="website/assets/optimized/logo-208.webp" width="104" height="104" alt="從攤開的書頁上升起的朝陽"></p>
 
-# Yomigoyomi · 読みごよみ · 日語每日一讀
+# YomiGoYomi · 読みごよみ · 日語每日一讀
 
 [English](README.md) · [简体中文](README.zh-Hans.md) · 繁體中文
 
-<p align="center"><img src="docs/promotion/yomigoyomi-overview-zh-Hant.webp" width="790" alt="Yomigoyomi — 輕鬆讀日語 把生詞留在語境中 假名注音、逐句朗讀與語境詞彙複習。"></p>
+<p align="center"><img src="docs/promotion/yomigoyomi-overview-zh-Hant.webp" width="790" alt="YomiGoYomi — 輕鬆讀日語 把生詞留在語境中 假名注音、逐句朗讀與語境詞彙複習。"></p>
 
 **每天 5 分鐘，輕鬆讀日語。**
 
@@ -26,7 +26,7 @@
 
 ## 安裝
 
-下載對應的 Apple 晶片版或 Intel 版 DMG，開啟後將 Yomigoyomi 拖曳至「應用程式」。兩個版本皆需要 macOS 14 或更新版本。[下載最新版](https://github.com/ixiehao/Yomigoyomi/releases/latest)
+下載對應的 Apple 晶片版或 Intel 版 DMG，開啟後將 YomiGoYomi 拖曳至「應用程式」。兩個版本皆需要 macOS 14 或更新版本。[下載最新版](https://github.com/ixiehao/Yomigoyomi/releases/latest)
 
 ## 開始使用
 
@@ -35,7 +35,7 @@
   - **想把這首日語歌自己唱下來？** 同作者的 [Sing Your Way Up](https://ixiehao.github.io/SingYourWayUp/zh/)（簡體中文官網）可匯入自己的音檔和歌詞，在本機對齊後逐句循環、放慢、降調，直到能把這一句唱好。免費開源，目前是 Apple 晶片 Mac（macOS 14 或更新版本）的預覽版。
 - **匯入自己的材料。** 透過「檔案 → 匯入文章」加入 PDF、圖片、純文字或 HTML。閱讀記錄、生詞及匯入資料都儲存在本機。
 
-安裝包內建少量經典示例。月刊單獨下載，在「文庫 → 匯入月刊」新增後可離線閱讀原文與譯文。 [2026 年 12 月號](library/Yomigoyomi-Library-2026-12.json)
+安裝包內建少量經典示例。月刊單獨下載，在「文庫 → 匯入月刊」新增後可離線閱讀原文與譯文。 [2026 年 12 月號](library/Yomigoyomi-Library-2026-12.json) · [2027 年 1 月號](library/Yomigoyomi-Library-2027-01.json)
 
 內建文章與歌曲附有離線譯文。自行匯入的內容可在閱讀頁點選「本機翻譯」。首次依需求下載模型，日譯英約 38 MB，日譯中約 75 MB。原文在本機處理，下載完成後可離線使用。
 

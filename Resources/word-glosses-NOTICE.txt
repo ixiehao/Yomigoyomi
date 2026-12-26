@@ -1,4 +1,4 @@
-Offline word glosses for Yomigoyomi
+Offline word glosses for YomiGoYomi
 
 This app uses material from the JMdict dictionary files. These files are the property of the Electronic Dictionary Research and Development Group, and are used in conformance with the Group's licence. Copyright belongs to James William Breen and the Electronic Dictionary Research and Development Group.
 https://www.edrdg.org/edrdg/licence.html
@@ -13,4 +13,4 @@ https://github.com/tomoshi-app/tomoshi-dict-data/blob/main/NOTICE.md
 word-glosses.sqlite is distributed under Creative Commons Attribution-ShareAlike 4.0 International.
 https://creativecommons.org/licenses/by-sa/4.0/
 
-Yomigoyomi selected common entries and a few supplementary terms, shortened definitions to the first two distinct senses, omitted examples, normalized readings, rebuilt the lookup index, and supplied a short Japanese definition for 雨. The source version and checksum are recorded in the database. The source contributors do not endorse Yomigoyomi.
+YomiGoYomi selected common entries and a few supplementary terms, shortened definitions to the first two distinct senses, omitted examples, normalized readings, rebuilt the lookup index, and supplied a short Japanese definition for 雨. The source version and checksum are recorded in the database. The source contributors do not endorse YomiGoYomi.
