@@ -4,6 +4,8 @@
 
 在仓库根目录运行 `./scripts/check.sh`，再运行 `./scripts/package-dmg.sh`。脚本使用 Xcode 命令行工具、系统 `hdiutil` 和 `scripts/dmg-requirements.txt` 中固定版本的 Finder 镜像工具。首次制作时默认在 `.build/dmg-tools/` 安装这些工具。已有对应环境时，可将其 Python 路径传入 `YOMIGOYOMI_DMG_PYTHON`。
 
+若在受限 shell（例如自动化会话）中构建，SwiftUI 的宏插件服务可能返回 `produced malformed response`；此时给 `swiftc` 追加 `-Xfrontend -disable-sandbox`，或用一个包装脚本注入该参数后置于 `PATH` 前。
+
 默认构建本机架构。可用 `YOMIGOYOMI_ARCH=arm64` 或 `YOMIGOYOMI_ARCH=x86_64` 指定目标。文件名以 `-Mac-AppleSilicon.dmg` 或 `-Mac-Intel.dmg` 结尾，连同各自的 `.sha256` 保存在 `dist/`。符号保存在 `.build/symbols/<版本>-<架构>/<主程序 UUID>/`，主程序和语音辅助进程的 dSYM 都按 UUID 核验。
 
 ## 验包
@@ -13,6 +15,11 @@
 从镜像复制应用到一个隔离的安装目录，启动时使用 `YOMIGOYOMI_DATA_DIR` 指定测试资料目录，便于复验首次启动、重启和升级。生产文库位于用户的 Application Support 目录。移除安装的 App 后，文库保留在原处。
 
 验证安装包校验和时，进入 `dist/` 并运行 `shasum -a 256 -c 对应文件.dmg.sha256`。
+
+## 0.1.25 验收 · 2026-12-26
+
+- Apple 芯片与 Intel 安装包通过镜像布局、ad-hoc 签名、架构、macOS 14.0 部署目标和 SHA-256 核验，两包内各 61 个文件。从镜像复制到隔离目录、以 `YOMIGOYOMI_DATA_DIR` 指向空目录启动后，两包均保持运行并生成 `reading.sqlite3`。Intel 版经 Rosetta 启动，未在 Intel 实机验证。
+- 包内播放按钮使用独立的 `player-stop` 图标，停止播放与停止朗读的文案分开，四语齐备；31 首曲目带 `scoreLicense`，详情页显示乐谱许可链接。完整项目检查（含 `checks/provenance.test.cjs`）通过。测试包未经 Apple 公证。
 
 ## 0.1.23 验收 · 2026-12-11
 
