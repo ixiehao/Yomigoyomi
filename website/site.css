@@ -248,6 +248,10 @@ h2 { font: 600 clamp(1.8rem, 3.6vw, 2.85rem)/1.12 var(--display); letter-spacing
 
 .site-footer { border-top: 1px solid var(--line); background: var(--paper); }
 .footer-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .8rem 1.7rem; padding-block: 1.65rem; }
+.star-ask { padding-top: 1.4rem; }
+.star-ask a { display: inline-flex; gap: .45rem; align-items: flex-start; color: var(--accent); font-size: .9rem; font-weight: 650; text-decoration: none; }
+.star-ask a:hover { text-decoration: underline; }
+.star-ask svg { width: 1em; height: 1em; flex: none; margin-top: .26em; fill: currentColor; }
 .footer-row p { color: var(--muted); font-size: .9rem; }
 .footer-row nav { display: flex; flex-wrap: wrap; gap: .55rem 1.35rem; font-size: .9rem; }
 
