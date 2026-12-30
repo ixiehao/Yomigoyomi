@@ -61,7 +61,7 @@ Every bundled reading and song includes an offline translation. For imported tex
 
 ## Build from source
 
-Build with the Xcode command-line tools and Node.js.
+Build and check with the Xcode command-line tools, Node.js, and Python 3.9 or later.
 
 ```sh
 ./scripts/check.sh

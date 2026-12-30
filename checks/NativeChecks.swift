@@ -55,6 +55,7 @@ struct NativeChecks {
         } catch {
             check((error as? CocoaError)?.code == .fileReadCorruptFile, "rejects monthly issue with mismatched digest")
         }
+        print("Monthly catalogue passed: \(issues.count) issues, newest \(newest.month), download and digest validation.")
     }
 
     @MainActor
@@ -139,6 +140,9 @@ struct NativeChecks {
         midiPlayer.onProgress = { seconds, playing in
             if !playing && abs(seconds - 0.35) < 0.01 { reachedLyricEnd = true }
         }
+        midiPlayer.onError = {
+            check(false, "starts real MIDI playback (requires a macOS environment with working Core Audio)")
+        }
         midiPlayer.play(from: 0.1, until: 0.35)
         for _ in 0..<40 {
             if reachedLyricEnd { break }
@@ -146,6 +150,7 @@ struct NativeChecks {
         }
         check(reachedLyricEnd, "single-line MIDI playback stops at the selected lyric boundary")
         midiPlayer.close()
+        print("Real MIDI playback passed: KAR and MIDI opened; selected lyric stopped at 0.35 seconds.")
         let pianoXML = """
             <score-partwise><part id="P1"><measure number="1">
               <attributes><divisions>2</divisions><time><beats>2</beats><beat-type>4</beat-type></time></attributes>

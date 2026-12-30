@@ -61,7 +61,7 @@
 
 ## 從原始碼建置
 
-使用 Xcode 命令列工具與 Node.js 建置。
+使用 Xcode 命令列工具、Node.js 和 Python 3.9 或更新版本建置並檢查。
 
 ```sh
 ./scripts/check.sh

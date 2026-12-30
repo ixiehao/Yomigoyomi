@@ -9,19 +9,22 @@
 
 ## 本地预览
 
-在仓库根目录使用 Python 3.9 或更高版本。
+在仓库根目录使用 Python 3.9 或更高版本及 Node.js。
 
 ```sh
-python3 website/build.py .build/site-preview/Yomigoyomi
-python3 website/check.py .build/site-preview/Yomigoyomi
-python3 -m http.server 8641 --bind 127.0.0.1 --directory .build/site-preview
+mkdir -p .build
+preview="$(mktemp -d "$PWD/.build/site-preview.XXXXXXXX")"
+./scripts/check-website.sh "$preview/Yomigoyomi"
+python3 -m http.server 8641 --bind 127.0.0.1 --directory "$preview"
 ```
+
+构建入口要求输出目录为空或尚未存在；不指定目录时会生成独立验证目录。它也运行月刊结构、四语译文及来源许可检查。完整的 `./scripts/check.sh` 会自动生成网站，并用原生月刊下载逻辑校验目录和摘要。
 
 打开 [本机预览](http://127.0.0.1:8641/Yomigoyomi/)。页面文案在 `website/copy.json`，布局在 `website/page.html` 和 `website/site.css`。修改文案时同步检查四种语言。歌曲功能卡内的同作者应用推荐使用 `songsNoteBefore`、`songsNoteLink`、`songsNoteAfter` 三个文案键，链接地址由 `build.py` 的 `RELATED` 和 `RELATED_LANG` 映射；繁中页面链接到 Sing Your Way Up 的简体中文站，链接文字标明「簡體中文官網」。`check.py` 会校验每种语言恰有一条指向对应页面、`hreflang` 正确的推荐链接。
 
 ## 发布
 
-软件公开发布后，按 GitHub Release 的记录更新 `website/release.json` 中的版本、最低 macOS 版本和两个 DMG 的字节数。网站据此生成下载链接和版本信息。GitHub Actions 在相关变更合并到 `main` 后生成、检查并发布网页。
+软件公开发布后，使用 Git 和 GitHub CLI（`gh`）从对应的本地 Git tag 和 GitHub Release 生成 `website/release.json`。例如先用 `python3 scripts/release-metadata.py v0.1.25` 预览，确认版本后加 `--write` 本地更新。脚本要求正式 Release 包含两种架构 DMG 和校验文件；查询或校验失败时不会替换当前元数据。网站据此生成下载链接和版本信息。GitHub Actions 在相关变更合并到 `main` 后生成、检查并发布网页。
 
 各页独立提供搜索标题、摘要、分享图片、标准网址、多语言互链及 `SoftwareApplication` 数据。站点地图随网页生成，供搜索引擎发现。 [站点地图](https://ixiehao.github.io/Yomigoyomi/sitemap.xml)
 

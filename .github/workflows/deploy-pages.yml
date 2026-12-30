@@ -8,6 +8,7 @@ on:
       - 'library/**'
       - 'Assets/Logo.png'
       - 'Assets/screenshots/**'
+      - 'scripts/check-website.sh'
       - '.github/workflows/deploy-pages.yml'
   pull_request:
     branches: [main]
@@ -16,6 +17,7 @@ on:
       - 'library/**'
       - 'Assets/Logo.png'
       - 'Assets/screenshots/**'
+      - 'scripts/check-website.sh'
       - '.github/workflows/deploy-pages.yml'
   workflow_dispatch:
 
@@ -34,9 +36,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Build and verify the website
-        run: |
-          python3 website/build.py .build/website
-          python3 website/check.py .build/website
+        run: ./scripts/check-website.sh .build/website
       - name: Upload the verified website
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5
