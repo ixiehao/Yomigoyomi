@@ -2,7 +2,7 @@
 
 # YomiGoYomi · 読みごよみ · 日語每日一讀
 
-[English](README.md) · [简体中文](README.zh-Hans.md) · 繁體中文
+[English](README.md) · [简体中文](docs/i18n/README.zh-Hans.md) · 繁體中文
 
 <p align="center"><img src="docs/promotion/yomigoyomi-overview-zh-Hant.webp" width="790" alt="YomiGoYomi — 輕鬆讀日語 把生詞留在語境中 假名注音、逐句朗讀與語境詞彙複習。"></p>
 

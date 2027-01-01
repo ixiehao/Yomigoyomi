@@ -2,7 +2,7 @@
 
 # YomiGoYomi · 読みごよみ · 日语每日一读
 
-English · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md)
+English · [简体中文](docs/i18n/README.zh-Hans.md) · [繁體中文](docs/i18n/README.zh-Hant.md)
 
 <p align="center"><img src="docs/promotion/yomigoyomi-overview-en.webp" width="790" alt="YomiGoYomi — Read Japanese with furigana, sentence audio and vocabulary in context."></p>
 
