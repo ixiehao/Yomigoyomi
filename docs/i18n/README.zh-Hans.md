@@ -1,10 +1,10 @@
-<p align="center"><img src="website/assets/optimized/logo-208.webp" width="104" height="104" alt="从摊开的书页上升起的朝阳"></p>
+<p align="center"><img src="../../website/assets/optimized/logo-208.webp" width="104" height="104" alt="从摊开的书页上升起的朝阳"></p>
 
 # YomiGoYomi · 読みごよみ · 日语每日一读
 
-[English](README.md) · 简体中文 · [繁體中文](docs/i18n/README.zh-Hant.md)
+[English](../../README.md) · 简体中文 · [繁體中文](README.zh-Hant.md)
 
-<p align="center"><img src="docs/promotion/yomigoyomi-overview-zh-Hans.webp" width="790" alt="YomiGoYomi — 轻松读日语 把生词留在语境中 假名注音、逐句朗读和语境词汇复习。"></p>
+<p align="center"><img src="../promotion/yomigoyomi-overview-zh-Hans.webp" width="790" alt="YomiGoYomi — 轻松读日语 把生词留在语境中 假名注音、逐句朗读和语境词汇复习。"></p>
 
 **每天 5 分钟，轻松读日语。**
 
@@ -14,7 +14,7 @@
 
 朗读可使用 macOS 内置语音，也可以连接本机的 VOICEVOX，扩展人物音色和合成演唱功能。仅供日语学习使用。[访问官网](https://ixiehao.github.io/Yomigoyomi/zh-hans/)
 
-![日语文章阅读界面，展示假名注音、朗读控制、中文译文和阅读打卡](website/assets/optimized/v0.1.23/reader-zh-Hans.webp)
+![日语文章阅读界面，展示假名注音、朗读控制、中文译文和阅读打卡](../../website/assets/optimized/v0.1.23/reader-zh-Hans.webp)
 
 ## 可以做什么
 
@@ -35,7 +35,7 @@
   - **想把这首日语歌自己唱下来？** 同作者的 [Sing Your Way Up（歌王练成记）](https://ixiehao.github.io/SingYourWayUp/zh/) 可导入自己的音频和歌词，在本机对齐后逐句循环、放慢、降调，直到能把这一句唱下来。免费开源，目前是 Apple 芯片 Mac（macOS 14 或更高版本）的预览版。
 - **导入自己的材料。** 通过「文件 → 导入文章」添加 PDF、图片、纯文本或 HTML。阅读记录、生词和导入资料都保存在本机。
 
-安装包内置少量经典示例。月刊单独下载，在「文库 → 导入月刊」添加后可离线阅读原文和译文。 [2026 年 12 月号](library/Yomigoyomi-Library-2026-12.json) · [2027 年 1 月号](library/Yomigoyomi-Library-2027-01.json)
+安装包内置少量经典示例。月刊单独下载，在「文库 → 导入月刊」添加后可离线阅读原文和译文。 [2026 年 12 月号](../../library/Yomigoyomi-Library-2026-12.json) · [2027 年 1 月号](../../library/Yomigoyomi-Library-2027-01.json)
 
 内置文章和歌曲随附离线译文。自己导入的内容可在阅读页点击「本地翻译」。首次按需下载模型，日译英约 38 MB，日译中约 75 MB。原文在本机处理，下载完成后可离线使用。
 
@@ -43,21 +43,21 @@
 
 **歌曲逐行练习**
 
-![日语歌曲练习界面，展示假名注音、逐行播放和中文译文](website/assets/optimized/v0.1.23/lyrics-zh-Hans.webp)
+![日语歌曲练习界面，展示假名注音、逐行播放和中文译文](../../website/assets/optimized/v0.1.23/lyrics-zh-Hans.webp)
 
 ### 工具条
 
 **朗读**
 
-![朗读工具条，带语速、假名注音和译文控制](website/assets/optimized/v0.1.23/reading-zh-Hans.webp)
+![朗读工具条，带语速、假名注音和译文控制](../../website/assets/optimized/v0.1.23/reading-zh-Hans.webp)
 
 **歌曲播放**
 
-![歌曲播放工具条和演唱音色选择](website/assets/optimized/v0.1.23/song-zh-Hans.webp)
+![歌曲播放工具条和演唱音色选择](../../website/assets/optimized/v0.1.23/song-zh-Hans.webp)
 
 **声音选择**
 
-![设置中的日语朗读声音和试听按钮](website/assets/optimized/v0.1.23/voice-zh-Hans.webp)
+![设置中的日语朗读声音和试听按钮](../../website/assets/optimized/v0.1.23/voice-zh-Hans.webp)
 
 ## 从源码构建
 
@@ -69,8 +69,8 @@
 open .build/Yomigoyomi.app
 ```
 
-参见[开发文档](docs/README.md)和 [macOS 打包指南](docs/macos-packaging.md)。
+参见[开发文档](../README.md)和 [macOS 打包指南](../macos-packaging.md)。
 
 ## 许可
 
-代码、原创图标和文档采用 MIT 许可。阅读材料、乐谱和词典各有对应的出处和许可说明。[MIT 许可](LICENSE) · [内容与署名](docs/content.md) · [词典许可](docs/dictionary.md)
+代码、原创图标和文档采用 MIT 许可。阅读材料、乐谱和词典各有对应的出处和许可说明。[MIT 许可](../../LICENSE) · [内容与署名](../content.md) · [词典许可](../dictionary.md)
